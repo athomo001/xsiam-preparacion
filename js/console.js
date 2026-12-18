@@ -165,6 +165,26 @@
     execution('XQL-QUERY-1718972', 'dataset = xdr_dat\n| limit 10', { ts: DAY + 5.2 * HOUR }),
     execution('XQL-QUERY-1785655', C2, { id: 'qc_1791947100_477', sched: true, ts: DAY - 17 * HOUR, by: 'admin.soc' }),
   ];
+  // Inventario: lo que el curso muestra y el dataset endpoints no trae (SO completo, usuario, IPv6, licencia Pro)
+  const K8S = { endpoint_name: 'K8S-NODE-01', endpoint_type: 'AGENT_TYPE_KUBERNETES_NODE', os_type: 'AGENT_OS_LINUX', ip_address: '10.10.60.21', agent_version: '8.9.0.12345', endpoint_status: 'CONNECTED', operational_status: 'PROTECTED', is_isolated: 'AGENT_UNISOLATED', group_names: 'Kubernetes', last_seen: DAY + 14.98 * HOUR };
+  const OS_FULL = { 'WS-FIN-07': 'Windows 10 Enterprise', 'WS-HR-03': 'Windows 10 Enterprise', 'WS-IT-01': 'Windows 11 Pro', 'SRV-DC-01': 'Windows Server 2022', 'SRV-FILE-02': 'Windows Server 2019', 'SRV-WEB-01': 'Ubuntu 24.04 LTS', 'MAC-DEV-04': 'macOS 14 Sonoma', 'WS-VENTAS-11': 'Windows 10 Pro', 'WS-VENTAS-12': 'Windows 11 Pro', 'LAB-KIOSK-01': 'Windows 10 IoT Enterprise', 'K8S-NODE-01': 'Ubuntu 22.04 LTS' };
+  const EP_USER = { 'WS-FIN-07': 'ACME\\mrojas', 'WS-HR-03': 'ACME\\jperez', 'WS-IT-01': 'ACME\\admin.soc', 'MAC-DEV-04': 'ACME\\dvega', 'WS-VENTAS-11': 'ACME\\pmunoz', 'WS-VENTAS-12': 'ACME\\csoto' };
+  const epx = e => ({ ...e, isolated: false, alias: '', deleted: false, user: EP_USER[e.endpoint_name] || '', os_full: OS_FULL[e.endpoint_name] || OS[e.os_type], ipv6: `fe80::${e.ip_address.split('.').slice(2).map(n => (+n).toString(16)).join(':')}`, pro: e.agent_version >= '8' });
+  const ACTION_SEED = [
+    { id: 14, ts: DAY + 8.69 * HOUR, type: 'Malware Scan', target: 'SRV-DC-01', desc: 'Scan SRV-DC-01 for malware', status: 'Completed Successfully' },
+    { id: 13, ts: DAY + 7.92 * HOUR, type: 'Live Terminal', target: 'WS-VENTAS-11', desc: 'Initiate Live Terminal on WS-VENTAS-11', status: 'Expired' },
+    { id: 12, ts: DAY + 7.4 * HOUR, type: 'Retrieve Issue Data', target: 'WS-HR-03', desc: 'Retrieve issue data from WS-HR-03', status: 'Completed Successfully', files: 'issue_data_WS-HR-03.zip', params: 'Issue 1006 · process memory, related files and event logs' },
+    { id: 11, ts: DAY + 6.8 * HOUR, type: 'Add to EDL', target: '', desc: 'Add 2 IP addresses to the external dynamic list', status: 'Completed Successfully' },
+    { id: 10, ts: DAY + 6.1 * HOUR, type: 'Endpoint Script Execution', target: 'SRV-WEB-01', desc: 'Run get_process_list on SRV-WEB-01', status: 'Failed' },
+    { id: 9, ts: DAY + 5.5 * HOUR, type: 'Change Managing Server', target: 'SRV-FILE-02', desc: 'Change the managing server of SRV-FILE-02', status: 'In Progress (Sent)' },
+    { id: 8, ts: DAY + 4.2 * HOUR, type: 'Add to Allow List', target: '', desc: 'Add 1 file to the allow list', status: 'Completed Successfully' },
+    { id: 7, ts: DAY - 20 * HOUR, type: 'Cancel Endpoint Isolation', target: 'WS-IT-01', desc: 'Cancel the isolation of WS-IT-01', status: 'Completed Successfully' },
+    { id: 6, ts: DAY - 22 * HOUR, type: 'Isolate', target: 'WS-IT-01', desc: 'Isolate WS-IT-01', status: 'Completed Successfully' },
+    { id: 5, ts: DAY - 30 * HOUR, type: 'Retrieve Endpoint Files', target: 'SRV-FILE-02', desc: 'Retrieve 1 file from SRV-FILE-02', status: 'Completed Successfully', files: 'files_SRV-FILE-02.zip', params: 'C:\\Shares\\Finanzas\\Factura_Oct.docm' },
+    { id: 4, ts: DAY - 50 * HOUR, type: 'Upgrade Agent Version', target: 'LAB-KIOSK-01', desc: 'Upgrade the agent of LAB-KIOSK-01', status: 'Expired', archived: true },
+    { id: 3, ts: DAY - 60 * HOUR, type: 'Malware Scan', target: 'WS-VENTAS-12', desc: 'Scan WS-VENTAS-12 for malware', status: 'Completed Successfully', archived: true },
+  ];
+  const EFL0 = () => [{ k: 'status', op: '=', vs: ['Connected', 'Disconnected'] }];
   const blank = () => ({ name: '', text: '', time: 'Last 24H', res: null, tab: 'Query Results', view: 'Table', gcol: '', spl: null });
 
   const fresh = () => ({
@@ -174,8 +194,8 @@
     screen: 'dashboard', caseId: 214, tab: 'Overview', filter: 'active', issue: 1001, node: null,
     issues: [...DATA.alerts.rows, CLOUD].map(a => ({ ...a, status: 'New', assignee: 'Unassigned', excluded: false })), ichips: [], ires: true, isel: [], ipanel: null, pbruns: [{ issue: 1001, name: 'Endpoint Enrichment - Generic v2.1', st: 'Completed' }, { issue: 1004, name: 'Block IP - Generic v3', st: 'Completed' }],
     cases: CASES.map(c => ({ status: 'New', assignee: 'Unassigned', ...c, tags: c.tags.slice(), smart: c.score })), cview: 'table', ctag: '', csort: 'upd', cflt: true, cmine: false, ccol: false, tmore: {}, mx: false, mins: true, wf: {}, wtag: '', blocklist: [], allowlist: [],
-    endpoints: DATA.endpoints.rows.map(e => ({ ...e, isolated: false })),
-    actions: [{ time: '08:41:10', type: 'Malware Scan', target: 'SRV-DC-01', status: 'Completed Successfully' }, { time: '07:55:02', type: 'Live Terminal', target: 'WS-VENTAS-11', status: 'Expired' }],
+    endpoints: [...DATA.endpoints.rows, K8S].map(epx), efl: EFL0(), esaved: EFL0(), esel: [], esort: null, ecolv: { name: true, type: true, status: true, os: true, agent: true, ip: true, op: true }, ealias: '', efv: {}, efvals: [],
+    actions: ACTION_SEED.map(a => ({ archived: false, ...a })), anext: 15, aview: 'all', acopen: false, aarch: true, aflt: '', asel: [], adet: null, adsel: false, isosel: '', eisocv: '',
     stars: [{ name: 'Críticos', field: 'severity', value: 'critical' }], exclusions: [],
     ioc: [{ v: '185.220.101.47', type: 'IP', sev: 'High', hits: null }, { v: 'cdn-update-check.com', type: 'Domain', sev: 'High', hits: null }],
     bioc: [{ name: 'Memory dumping with comsvcs.dll', kind: 'Process', behavior: 'PROCESS [ Execution AND NAME = rundll32.exe AND PROCESS_NAME = rundll32.exe ]', type: 'Credential Access', sev: 'High', hits: 1, fp: 0, profiles: [] }],
@@ -201,9 +221,10 @@
     timeline: ['Timeline View', 'Lo mismo que la causalidad, pero ordenado por hora. Rojo: issues de Cortex. Naranja: BIOC y correlation. Azul: eventos e informativos.', ['m10-l7']],
     starred: ['Starred Issues', 'Reglas que ponen una estrella a los issues importantes para verlos primero. Destacan; no cambian la gravedad.', ['m10-l1', 'm7-l2']],
     exclusions: ['Issue Exclusions', 'Una exclusión esconde el aviso, pero el agente sigue protegiendo. Para que deje de bloquear se usa una excepción.', ['m10-l5']],
-    actions: ['Action Center', 'El historial de las acciones lanzadas a los equipos y cómo terminó cada una.', ['m10-l3']],
+    actions: ['Action Center', 'El historial de las acciones lanzadas a los equipos y cómo terminó cada una. A la izquierda, lo que sigue aplicado ahora (Currently Applied Actions).', ['m10-l3', 'm9-l1']],
+    adetail: ['Action Center', 'El detalle de una acción: sobre qué equipos corrió, cómo terminó y, si trajo archivos, Download files.', ['m10-l3']],
     rules: ['Detection Rules', 'IOC: un dato malo conocido. BIOC: una conducta. Correlation: varios eventos juntos, con XQL.', ['m10-l9', 'm10-l10']],
-    endpoints: ['All Endpoints', 'Los equipos con agente. Clic derecho o ⋮ para actuar sobre uno.', ['m9-l1', 'm10-l3', 'm12-l1']],
+    endpoints: ['All Endpoints', 'Los equipos con agente. Clic derecho sobre una fila (o ⋮) abre tres grupos: Endpoint Control, Security Operations y Endpoint Data. Al pasar el mouse por una fila aparecen atajos al final.', ['m9-l1', 'm10-l3', 'm12-l1']],
     terminal: ['Live Terminal', 'Una sesión en vivo con el equipo, incluso si está aislado. Puedes ver procesos, terminarlos y escribir comandos.', ['m10-l3']],
     policy: ['Prevention Policy Rules', 'Las reglas se leen de arriba abajo y gana la primera que coincide. Cambia el orden y mira qué política recibe el equipo.', ['m9-l5']],
     playbook: ['Work Plan', 'El playbook ejecutándose paso a paso en un issue. Las tareas pueden ser automáticas, condicionales o pedirte una respuesta.', ['m11-l1', 'm11-l2', 'm11-l5']],
@@ -213,11 +234,11 @@
     jobs: ['Jobs', 'Un Job ejecuta un playbook sin esperar un issue: por hora o cuando un feed trae cambios.', ['m11-l4']],
   };
   const NAV = [
-    ['Dashboards & Reports', ['dashboard']], ['Cases & Issues', ['cases', 'issues', 'starred', 'exclusions']], ['Investigation & Response', ['builder', 'queries', 'scheduled', 'actions', 'playbook', 'jobs']],
-    ['Threat Management', ['rules']], ['Inventory', ['endpoints', 'policy', 'profiles']], ['Settings', ['datasets']],
+    ['Dashboards & Reports', ['dashboard']], ['Cases & Issues', ['cases', 'issues', 'starred', 'exclusions']], ['Investigation & Response', ['#Search', 'builder', 'queries', 'scheduled', '#Automation', 'playbook', 'jobs', '#Response', 'actions']],
+    ['Threat Management', ['rules']], ['Inventory', ['#Endpoints', 'endpoints', 'policy', 'profiles']], ['Settings', ['datasets']],
   ];
   // Pantallas que no están en el menú → entrada del menú que se marca
-  const PARENT = { xql: 'builder', qform: 'builder', corr: 'rules', biocf: 'rules', prof: 'profiles' };
+  const PARENT = { adetail: 'actions', xql: 'builder', qform: 'builder', corr: 'rules', biocf: 'rules', prof: 'profiles' };
 
   // ---------------------------------------------------------------- misiones
   // at: selectores que se resaltan; gana el último visible (así el resaltado sigue al menú abierto)
@@ -464,6 +485,45 @@
     }), empty);
   }
 
+  // ---------------------------------------------------------------- All Endpoints y Action Center
+  const ECOLS = { name: 'Endpoint Name', type: 'Endpoint Type', status: 'Endpoint Status', os: 'Operating System', agent: 'Agent Version', ip: 'IP Address', ipv6: 'IPv6 Address', alias: 'Endpoint Alias', user: 'User', op: 'Operational Status', group: 'Group', seen: 'Last Seen' };
+  const ETYPE = { AGENT_TYPE_WORKSTATION: ['Workstation', '💻'], AGENT_TYPE_SERVER: ['Server', '▤'], AGENT_TYPE_KUBERNETES_NODE: ['Kubernetes Node', '☁'] };
+  const OSICO = { AGENT_OS_WINDOWS: '⊞', AGENT_OS_LINUX: '🐧', AGENT_OS_MAC: '⌘' };
+  const evalue = (e, k) => ({ name: e.endpoint_name, type: ETYPE[e.endpoint_type][0], status: cap(e.endpoint_status.toLowerCase()), os: e.os_full, agent: e.agent_version, ip: e.ip_address, ipv6: e.ipv6, alias: e.alias, user: e.user, op: cap(e.operational_status.toLowerCase().replace('_', ' ')), group: e.group_names, seen: fmtDate(e.last_seen) })[k];
+  const eAll = () => S.endpoints.filter(e => !e.deleted);
+  function eShown() {
+    const l = eAll().filter(e => S.efl.every(f => f.vs.includes(evalue(e, f.k)) === (f.op === '='))), o = S.esort;
+    return o ? l.slice().sort((a, b) => String(evalue(a, o.k)).localeCompare(String(evalue(b, o.k)), 'en', { numeric: true }) * o.dir) : l;
+  }
+  const ecols = () => Object.keys(ECOLS).filter(k => S.ecolv[k]);
+  function ecell(e, k) {
+    const v = esc(evalue(e, k) || '');
+    if (k === 'name') return `<b>${v}</b>${e.pro ? ' <span class="cx-pro" data-tip="Licencia Pro del agente">PRO</span>' : ''}${e.isolated ? ' <em class="bad">Isolated</em>' : ''}`;
+    if (k === 'type') return `<span aria-hidden="true">${ETYPE[e.endpoint_type][1]}</span> ${v}`;
+    if (k === 'status') return `<span class="cx-dotst ${e.endpoint_status === 'CONNECTED' ? 'on' : ''}"></span> ${v}`;
+    return k === 'os' ? `<span aria-hidden="true">${OSICO[e.os_type]}</span> ${v}` : v;
+  }
+  const APPLIED = ['File Quarantine', 'Block List', 'Allow List', 'Endpoint Isolation', 'External Dynamic List', 'Endpoint Blocked IP Addresses'];
+  const AGENT_SCRIPTS = [['get_process_list', 'Lista los procesos que corren en el equipo.', 'Windows, Linux, macOS'], ['list_directories', 'Lista el contenido de una carpeta.', 'Windows, Linux, macOS'], ['kill_process', 'Termina un proceso por nombre o PID.', 'Windows, Linux, macOS'], ['file_delete', 'Borra un archivo.', 'Windows, Linux, macOS'], ['registry_delete', 'Borra una clave o un valor del registro.', 'Windows'], ['execute_commands', 'Ejecuta comandos de shell.', 'Windows, Linux, macOS']];
+  const ast = s => /Success/.test(s) ? '<span class="ok" aria-hidden="true">✓</span>' : /Sent/.test(s) ? '<span class="cx-muted" aria-hidden="true">✓</span>' : /Failed/.test(s) ? '<span class="bad" aria-hidden="true">✕</span>' : '<span class="warn" aria-hidden="true">◷</span>';
+  const actById = id => S.actions.find(a => a.id === Number(id));
+  const aRows = () => S.actions.filter(a => !(S.aarch && a.archived) && (!S.aflt || a.target === S.aflt));
+  const isoRows = () => S.endpoints.filter(e => e.isolated && !e.deleted);
+  const selected = (n, a) => n ? `, ${n} Selected (${link(a, 'Clear Selection')})` : '';
+  // Texto "Found…" de cada tabla con selección; se actualiza sin redibujar al hacer clic derecho
+  const FOUND = {
+    ep: () => `Found ${eShown().length} out of ${eAll().length} results${selected(S.esel.length, 'eunsel')}`,
+    act: () => `Found ${aRows().length} out of ${S.actions.length} results${selected(S.asel.length, 'aunsel')}`,
+    eiso: () => { const n = isoRows().length; return `Found ${n} result${n === 1 ? '' : 's'}${selected(S.isosel ? 1 : 0, 'isounsel')}`; },
+    adep: () => { const a = actById(S.adet), n = a && a.target ? 1 : 0; return `Found ${n} out of ${n} results${selected(n && S.adsel ? 1 : 0, 'adunsel')}`; },
+  };
+  const FOUND_ON = { ep: 'endpoints', act: 'actions', eiso: 'actions', adep: 'adetail' };
+  const tipl = t => `data-tip="${t}" aria-label="${t}"`;
+  function acnav(body) {
+    const b = (v, l) => btn(`aview|${v}`, l, `cx-acl ${S.aview === v && S.screen === 'actions' ? 'on' : ''}`);
+    return `<div class="cx-acwrap"><nav class="cx-acnav" aria-label="Action Center"><h4>ACTION CENTER</h4>${b('all', 'All Actions')}${btn('acopen', `Currently Applied Actions ${S.acopen ? '▴' : '▾'}`, 'cx-acl', `aria-expanded="${S.acopen}"`)}${S.acopen ? `<div class="cx-acsub">${APPLIED.map(x => b(x, x)).join('')}</div>` : ''}${b('scripts', 'Agent Script Library')}</nav><div class="cx-acmain">${body}</div></div>`;
+  }
+
   // Comandos de XQL Helper: nombre, texto que inserta y para qué sirve
   const STAGES = [['dataset', 'dataset = xdr_data', 'De dónde salen los datos. Siempre va primero.'], ['datamodel', 'datamodel dataset = okta_sso_raw', 'Los mismos datos con nombres de campo comunes (XDM).'], ['filter', '\n| filter event_type = ENUM.PROCESS', 'Deja solo las filas que cumplen la condición.'],
     ['fields', '\n| fields _time, agent_hostname', 'Elige qué columnas ver.'], ['comp', '\n| comp count() as total by agent_hostname', 'Agrupa y calcula: contar, sumar, promediar.'], ['alter', '\n| alter host = lowercase(agent_hostname)', 'Crea o cambia una columna.'],
@@ -548,7 +608,7 @@
           ${panel(`Assets (${hosts.length + users.length})`, hosts.map(h => `<div class="cx-line">🖥 ${esc(h)}</div>`).join('') + users.map(u => `<div class="cx-line">👤 ${esc(u)}</div>`).join('') || '<p>Sin activos internos identificados.</p>')}</div>`,
         'Key Assets & Artifacts': () => `<div class="cx-cols"><section class="cx-panel"><h3>Artifacts (${arts.length}) ${arts.some(a => /Malware|Malicious/.test(a[1])) ? '<span class="bad" data-tip="Hay artefactos maliciosos">⚠</span>' : ''}</h3><input class="cx-in" data-fs placeholder="Search..." aria-label="Buscar artefacto">${arts.map((a, k) => art(a, k)).join('') || '<p>No Artifacts Data</p>'}<p class="cx-muted">Artefacto: lo que participó en el ataque (archivo, hash, IP, dominio).</p></section>
           <section class="cx-panel"><h3>Assets (${hosts.length + users.length})</h3>
-            <div class="cx-asub"><h4>Hosts (${hosts.length})</h4><input class="cx-in" data-fs placeholder="Search..." aria-label="Buscar host">${hosts.length ? '<label class="cx-muted"><input type="checkbox" data-cx-change="hall"> Select All</label>' : ''}${hosts.map(h => { const e = ep(h); return `<div class="cx-asset" data-flt="${esc(h.toLowerCase())}"><input type="checkbox" class="cxH" aria-label="Elegir ${esc(h)}"> <span aria-hidden="true">${e && e.os_type === 'AGENT_OS_LINUX' ? '🐧' : '🖥'}</span><span class="cx-dotst ${e && e.endpoint_status === 'CONNECTED' ? 'on' : ''}"></span> <b>${esc(h)}</b> <span class="cx-muted">${e ? e.ip_address : ''}</span> ${e ? `<span class="cx-tag"><b>EG</b> ${esc(e.group_names)}</span>` : ''}${e && e.isolated ? ' <em class="bad">Isolated</em>' : ''}<span class="cx-right">${sdots(list.filter(i => i.host_name === h))}${e ? btn(`menu|ep|${h}`, '⋮', 'cx-dots', `aria-label="Acciones de ${esc(h)}" aria-haspopup="menu"`) : ''}</span></div>`; }).join('') || '<p>Ninguno.</p>'}</div>
+            <div class="cx-asub"><h4>Hosts (${hosts.length})</h4><input class="cx-in" data-fs placeholder="Search..." aria-label="Buscar host">${hosts.length ? '<label class="cx-muted"><input type="checkbox" data-cx-change="hall"> Select All</label>' : ''}${hosts.map(h => { const e = ep(h); return `<div class="cx-asset" data-flt="${esc(h.toLowerCase())}"><input type="checkbox" class="cxH" aria-label="Elegir ${esc(h)}"> <span aria-hidden="true">${e && e.os_type === 'AGENT_OS_LINUX' ? '🐧' : '🖥'}</span><span class="cx-dotst ${e && e.endpoint_status === 'CONNECTED' ? 'on' : ''}"></span> <b>${esc(h)}</b> <span class="cx-muted">${e ? e.ip_address : ''}</span> ${e ? `<span class="cx-tag"><b>EG</b> ${esc(e.group_names)}</span>` : ''}${e && e.isolated ? ' <em class="bad">Isolated</em>' : ''}<span class="cx-right">${sdots(list.filter(i => i.host_name === h))}${e ? btn(`menu|chost|${h}`, '⋮', 'cx-dots', `aria-label="Acciones de ${esc(h)}" aria-haspopup="menu"`) : ''}</span></div>`; }).join('') || '<p>Ninguno.</p>'}</div>
             <div class="cx-asub"><h4>Users (${users.length})</h4><input class="cx-in" data-fs placeholder="Search..." aria-label="Buscar usuario">${users.map(u => `<div class="cx-asset" data-flt="${esc(u.toLowerCase())}"><span aria-hidden="true">👤</span> <b>${esc(u)}</b><span class="cx-right">${sdots(list.filter(i => i.user_name === u))}${btn('menu|cuser|x', '⋮', 'cx-dots', `aria-label="Acciones de ${esc(u)}" aria-haspopup="menu"`)}</span></div>`).join('') || '<p>Ninguno.</p>'}</div>
             <p class="cx-muted">Activo: lo que fue afectado y proteges (equipo, usuario).</p></section></div>`,
         'Issues & Insights': () => issueTable(all),
@@ -670,9 +730,37 @@
 
     starred: () => head('Starred Issues', `${S.stars.length} reglas`, btn('add-star', '+ Add Starring Configuration', 'primary')) + table(['Name', 'Condición', 'Issues que cumplen', 'Status'], S.stars.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.field)} = ${esc(r.value)}</td><td>${S.issues.filter(i => i[r.field] === r.value).length}</td><td>Enabled</td></tr>`)),
     exclusions: () => head('Issue Exclusions', `${S.exclusions.length} reglas`) + table(['Regla', 'Motivo', 'Issues escondidos'], S.exclusions.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.why)}</td><td>${r.n}</td></tr>`), 'Todavía no hay exclusiones. Se crean desde Issues: ⋮ → Manage Issue → Exclude Issue.') + `<div class="cx-cols"><section class="cx-panel"><h3>Exclusión</h3><p>Dejas de ver el aviso. El agente <b>sigue bloqueando</b>.</p></section><section class="cx-panel"><h3>Excepción</h3><p>El agente <b>deja de bloquear</b> ese caso. Baja tu seguridad: hazla lo más específica posible.</p></section></div>`,
-    actions: () => head('All Actions', `Found ${S.actions.length} results`) + table(['Creation time', 'Action type', 'Endpoint', 'Status'], S.actions.map(a => `<tr><td>${a.time}</td><td>${a.type}</td><td>${esc(a.target)}</td><td><span class="cx-st ${/Success/.test(a.status) ? 'ok' : /Expired|Failed/.test(a.status) ? 'bad' : ''}">${a.status}</span></td></tr>`)) + '<p class="cx-muted">Pending: el equipo está desconectado y la acción espera. Expired: pasó el plazo y nunca se conectó.</p>',
+    actions() {
+      const v = S.aview, chip = (t, a) => `<span class="cx-fchip">${esc(t)} ${btn(a, '×', 'cx-ico', 'aria-label="Quitar el filtro"')}</span>`;
+      if (v === 'all') return acnav(head('All Actions', `<span id="cxFound">${FOUND.act()}</span>`)
+        + `<div class="cx-fbar">${S.aarch ? chip('Archived = No', 'aarchx') : ''}${S.aflt ? chip(`Endpoint Name = ${S.aflt}`, 'afltx') : ''}${btn('eor', '+OR', 'cx-ico', tipl('Agregar una condición alternativa'))}${btn('aclear', '🗑', 'cx-ico', tipl('Borrar todos los filtros'))}${btn('esave', '💾', 'cx-ico', tipl('Save filter'))}</div>`
+        + table(['', 'CREATION TIME ↓', 'ACTION TYPE', 'DESCRIPTION', 'STATUS', ''], aRows().map(a => `<tr data-row="act|${a.id}" class="${S.asel.includes(a.id) ? 'on' : ''}"><td><label class="cx-ck"><input type="checkbox" data-cx="asel|${a.id}" ${S.asel.includes(a.id) ? 'checked' : ''} aria-label="Elegir la acción ${a.id}"></label></td><td>${fmtDate(a.ts)}</td><td>${esc(a.type)}</td><td>${esc(a.desc)}</td><td>${ast(a.status)} ${a.status}</td><td>${btn(`menu|act|${a.id}`, '⋮', 'cx-dots', `aria-label="Acciones de la acción ${a.id}" aria-haspopup="menu"`)}</td></tr>`), 'Ninguna acción cumple el filtro.')
+        + '<p class="cx-muted">Pending: el equipo está desconectado y la acción espera. Expired: pasó el plazo y nunca se conectó. Failed: llegó al equipo y falló. Clic derecho (o ⋮) → Additional data abre el detalle.</p>');
+      if (v === 'Endpoint Isolation') return acnav(head('Endpoint Isolation', `<span id="cxFound">${FOUND.eiso()}</span>`)
+        + table(['ENDPOINT NAME', 'ENDPOINT ISOLATED', 'ISOLATION DATE', 'ISOLATION COMMENT', ''], isoRows().map(e => `<tr data-row="eiso|${e.endpoint_name}" class="${S.isosel === e.endpoint_name ? 'on' : ''}"><td><b>${e.endpoint_name}</b></td><td>Isolated</td><td>${e.isoDate ? fmtDate(e.isoDate) : '—'}</td><td>${esc(e.isoComment || '')}</td><td>${btn(`menu|eiso|${e.endpoint_name}`, '⋮', 'cx-dots', `aria-label="Acciones de ${e.endpoint_name}" aria-haspopup="menu"`)}</td></tr>`), 'Ningún equipo está aislado ahora. Aísla uno desde All Endpoints: Security Operations → Isolate Endpoint.')
+        + '<p class="cx-muted">Clic derecho (o ⋮) sobre el equipo: Cancel Endpoint Isolation le devuelve la red. La otra forma es en el propio equipo, con Cytool.</p>');
+      if (v === 'scripts') return acnav(head('Agent Script Library', `Found ${AGENT_SCRIPTS.length} results`) + table(['NAME', 'DESCRIPTION', 'PLATFORMS'], AGENT_SCRIPTS.map(x => `<tr><td><code>${x[0]}</code></td><td>${x[1]}</td><td>${x[2]}</td></tr>`)) + '<p class="cx-muted">Scripts que el agente ejecuta en el equipo (acción Endpoint Script Execution).</p>');
+      const l = { 'Block List': S.blocklist, 'Allow List': S.allowlist, 'External Dynamic List': ['185.220.101.47', '45.83.12.9'], 'File Quarantine': [], 'Endpoint Blocked IP Addresses': [] }[v];
+      return acnav(head(v, `Found ${l.length} results`) + table(['VALUE', 'STATUS'], l.map(x => `<tr><td><code>${esc(x)}</code></td><td>Applied</td></tr>`), 'No hay nada aplicado aquí ahora.'));
+    },
+    adetail() {
+      const a = actById(S.adet), e = a.target && ep(a.target);
+      return acnav(`<p>${link('aview|all', '‹ All Actions')}</p>` + head(`Detailed Results - ${esc(a.type)} (ID ${a.id})`) + `<dl class="cx-kv"><dt>Action</dt><dd>${esc(a.type)}</dd><dt>Creation Time</dt><dd>${fmtDate(a.ts)}</dd><dt>Status</dt><dd>${ast(a.status)} ${a.status}</dd><dt>Action Parameters</dt><dd>${esc(a.params || a.desc)}</dd></dl>`
+        + `<h3>Actions</h3><p class="cx-muted" id="cxFound">${FOUND.adep()}</p>` + table(['ENDPOINT NAME', 'IP ADDRESSES', 'STATUS', 'ACTION LAST UPDATE', ''], e ? [`<tr data-row="adep|${a.id}" class="${S.adsel ? 'on' : ''}"><td><b>${e.endpoint_name}</b></td><td>${e.ip_address}</td><td>${ast(a.status)} ${a.status}</td><td>${fmtDate(a.ts + 95000)}</td><td>${btn(`menu|adep|${a.id}`, '⋮', 'cx-dots', `aria-label="Acciones de ${e.endpoint_name}" aria-haspopup="menu"`)}</td></tr>`] : [], 'Esta acción no corrió sobre equipos (por ejemplo, agregar a una lista).'));
+    },
 
-    endpoints: () => head('All Endpoints', `Found ${S.endpoints.length} results`) + table(['Name', 'Type', 'Endpoint Status', 'Operational Status', 'OS', 'Agent', 'Group', ''], S.endpoints.map(e => `<tr data-row="ep|${e.endpoint_name}"><td><b>${e.endpoint_name}</b>${e.isolated ? ' <em class="bad">Isolated</em>' : ''}</td><td>${/SERVER/.test(e.endpoint_type) ? 'Server' : 'Workstation'}</td><td><span class="cx-dotst ${e.endpoint_status === 'CONNECTED' ? 'on' : ''}"></span> ${cap(e.endpoint_status.toLowerCase())}</td><td>${cap(e.operational_status.toLowerCase().replace('_', ' '))}</td><td>${OS[e.os_type]}</td><td>${e.agent_version}</td><td>${esc(e.group_names)}</td><td>${btn(`menu|ep|${e.endpoint_name}`, '⋮', 'cx-dots', `aria-label="Acciones de ${e.endpoint_name}" aria-haspopup="menu"`)}</td></tr>`)),
+    endpoints() {
+      const cols = ecols(), rows = eShown(), all = rows.length && rows.every(e => S.esel.includes(e.endpoint_name));
+      const chips = S.efl.map((f, n) => `<span class="cx-fchip">${btn(`efunnel|${f.k}`, esc(`${ECOLS[f.k]} ${f.op} ${f.vs.join(', ')}`), 'cx-link', 'data-tip="Modify filter condition"')} ${btn(`eflx|${n}`, '×', 'cx-ico', 'aria-label="Quitar el filtro"')}</span>`).join('');
+      const th = k => { const o = S.esort && S.esort.k === k ? (S.esort.dir > 0 ? '↑' : '↓') : '↓↑', on = S.efl.some(f => f.k === k); return `${ECOLS[k].toUpperCase()} ${btn(`esort|${k}`, o, 'cx-ico', tipl('Click arrows to sort endpoints'))}${btn(`efunnel|${k}`, '⏷', `cx-ico cx-fun ${on ? 'on' : ''}`, tipl(on ? 'Hay un filtro activo en esta columna' : 'Filtrar esta columna'))}`; };
+      return head('All Endpoints', `<span id="cxFound">${FOUND.ep()}</span>`, btn('etokens', '🔑', 'cx-ico', tipl('Tokens and Passwords')) + btn('eexport', '⤓', 'cx-ico', tipl('Export to file')) + btn('erefresh', '⟳', 'cx-ico', tipl('Refresh')) + `<span class="cx-fcount" data-tip="Filtros activos">⏷ ${S.efl.length}</span>` + btn('ecols', '⋮', 'cx-dots', `${tipl('Column manager')} aria-haspopup="dialog"`))
+        + `<div class="cx-fbar">${chips}${btn('eor', '+OR', 'cx-ico', tipl('Agregar una condición alternativa'))}${btn('eclear', '🗑', 'cx-ico', tipl('Borrar todos los filtros'))}${btn('esave', '💾', 'cx-ico', tipl('Save filter'))}${btn('erevert', 'Revert', 'cx-link', 'data-tip="Volver al filtro guardado"')}</div>`
+        + table([`<label class="cx-ck"><input type="checkbox" data-cx="eselall" ${all ? 'checked' : ''} aria-label="Elegir todos"></label>`, ...cols.map(th), ''], rows.map(e => {
+          const n = e.endpoint_name, on = S.esel.includes(n), live = e.endpoint_status === 'CONNECTED';
+          return `<tr data-row="ep|${n}" class="${on ? 'on' : ''}"><td><label class="cx-ck"><input type="checkbox" data-cx="esel|${n}" ${on ? 'checked' : ''} aria-label="Elegir ${n}"></label></td>${cols.map(k => `<td class="cx-cell" data-k="${k}">${ecell(e, k)}</td>`).join('')}<td><span class="cx-hov">${btn(`qiso|${n}`, '⊘', 'cx-ico', `${tipl('Isolate Endpoint')} ${e.isolated ? 'disabled' : ''}`)}${btn(`qterm|${n}`, '▭', 'cx-ico', `${tipl('Initiate Live Terminal')} ${live ? '' : 'disabled'}`)}${btn(`qasset|${n}`, '‹›', 'cx-ico', tipl('Open Asset View'))}${btn(`eissues|${n}`, '🔍', 'cx-ico', tipl('View Related Issues'))}</span>${btn(`menu|ep|${n}`, '⋮', 'cx-dots', `aria-label="Acciones de ${n}" aria-haspopup="menu"`)}</td></tr>`;
+        }), 'Ningún equipo cumple el filtro. Mira los embudos negros: ahí hay filtros activos.')
+        + '<p class="cx-muted">Clic derecho sobre una fila (o ⋮): Endpoint Control, Security Operations y Endpoint Data. Al pasar el mouse por una fila aparecen atajos al final.</p>';
+    },
 
     terminal() {
       const ch = CHAINS[S.host], procs = ch ? ch.nodes : [];
@@ -752,9 +840,18 @@
     }
     if (kind === 'cuser') return item('tab|Issues & Insights', 'View Related Alerts');
     if (kind === 'went') { const w = S.war[id]; return item(`wnote|${id}`, w.note ? 'Unmark note' : 'Mark as note') + item(`wview|${id}`, 'View artifact in new tab') + item(`wtags|${id}`, 'Add Tags'); }
-    const e = ep(id);
-    return sub('control', 'Endpoint Control', [item(`act|Perform Heartbeat|${id}`, 'Perform Heartbeat'), item(`act|Upgrade Agent Version|${id}`, 'Upgrade Agent Version'), item(`act|Retrieve Support File|${id}`, 'Retrieve Support File')])
-      + sub('secops', 'Security Operations', [item(`act|Retrieve Endpoint Files|${id}`, 'Retrieve Endpoint Files'), item(`act|Malware Scan|${id}`, 'Initiate Malware Scan'), item(`terminal|${id}`, 'Initiate Live Terminal', e.endpoint_status !== 'CONNECTED'), e.isolated ? item(`unisolate|${id}`, 'Cancel Endpoint Isolation') : item(`isolate|${id}`, 'Isolate Endpoint')]);
+    if (kind === 'act') { const a = actById(id); return item(`adet|${id}`, 'Additional data') + item(`aarc|${id}`, a.archived ? 'Unarchive' : 'Archive') + '<hr>' + item(`acopy|${id}`, 'Copy text to clipboard') + item(`arow|${id}`, 'Copy entire row'); }
+    if (kind === 'adep') { const a = actById(id); return item(`adl|${id}`, 'Download files', !(a.files && a.status === 'Completed Successfully')) + '<hr>' + item(`acopy|${id}|ep`, 'Copy text to clipboard') + item(`arow|${id}|ep`, 'Copy entire row'); }
+    if (kind === 'eiso') return item(`eisoc|${id}`, 'Edit Isolation Comment') + item(`unisolate|${id}`, 'Cancel Endpoint Isolation') + '<hr>' + item(`ecopy|${id}|name`, 'Copy text to clipboard') + item(`erow|${id}`, 'Copy entire row');
+    const e = ep(id), live = e.endpoint_status === 'CONNECTED', iso = e.isolated ? item(`unisolate|${id}`, 'Cancel Endpoint Isolation') : item(`isolate|${id}`, 'Isolate Endpoint');
+    if (kind === 'chost') return sub('csec', '‹ Security Operations', [iso, item(`act|Malware Scan|${id}`, 'Initiate Malware Scan'), item(`eretr|${id}`, 'Retrieve Endpoint Files'), item(`terminal|${id}`, 'Initiate Live Terminal', !live)])
+      + sub('cview2', '‹ Open View', [item(`eql|${id}`, 'Open in Quick Launcher'), item(`easset|${id}`, 'Open Asset View'), item(`einv|${id}`, 'Open in Asset Inventory')]) + item('tab|Issues & Insights', 'View Related Alerts');
+    const k = S.icell && ECOLS[S.icell] ? S.icell : 'name', v = String(evalue(e, k) || ''), short = esc(v.length > 22 ? v.slice(0, 22) + '…' : v);
+    return sub('control', 'Endpoint Control', [item(`einter|${id}`, 'Open in interactive mode'), item(`act|Perform Heartbeat|${id}`, 'Perform Heartbeat'), item(`ealias|${id}`, 'Change Endpoint Alias'), item(`act|Upgrade Agent Version|${id}`, 'Upgrade Agent Version'), item(`act|Retrieve Support File|${id}`, 'Retrieve Support File'),
+      item(`act|Collect Detailed Host Firewall Logs|${id}`, 'Collect Detailed Host Firewall Logs'), item(`eproxy|${id}`, 'Set Agent Proxy'), item(`euninst|${id}`, 'Uninstall Agent', e.endpoint_status === 'UNINSTALLED'), item(`edel|${id}`, 'Delete Endpoint'), item(`ecap|${id}`, 'Disable Capabilities')])
+      + sub('secops', 'Security Operations', [item(`eretr|${id}`, 'Retrieve Endpoint Files'), item(`act|Malware Scan|${id}`, 'Initiate Malware Scan'), item(`terminal|${id}`, 'Initiate Live Terminal', !live), iso])
+      + sub('edata', 'Endpoint Data', [item(`easset|${id}`, 'Open Asset View ›'), item(`erisk|${id}`, 'Open Host Risk View ›'), item(`ecases|${id}`, 'View Cases ›'), item(`epol|${id}`, 'View Endpoint Policy'), item(`eacts|${id}`, 'View Actions'), item(`elogs|${id}`, 'View Endpoint Logs')])
+      + '<hr>' + item(`ecopy|${id}|${k}`, 'Copy text to clipboard') + item(`erow|${id}`, 'Copy entire row') + '<hr>' + item(`eshow|${id}|${k}|show`, `Show rows with '${short}'`) + item(`eshow|${id}|${k}|hide`, `Hide rows with '${short}'`);
   }
   const $ = s => document.querySelector(s);
   function closeMenu() { const m = $('#cxMenu'); if (m) m.hidden = true; }
@@ -766,6 +863,11 @@
       // Se marca la fila sin redibujar, para no perder el desplazamiento horizontal de la tabla
       document.querySelectorAll('#cxMain tr[data-row]').forEach(tr => tr.classList.toggle('on', tr.dataset.row === `${kind}|${id}`));
       $('#cxFound').innerHTML = found(kind);
+    }
+    if (FOUND[kind] && FOUND_ON[kind] === S.screen) {
+      if (kind === 'ep') S.esel = [id]; else if (kind === 'act') S.asel = [Number(id)]; else if (kind === 'eiso') S.isosel = id; else S.adsel = true;
+      document.querySelectorAll('#cxMain tr[data-row]').forEach(tr => { const me = tr.dataset.row === `${kind}|${id}`; tr.classList.toggle('on', me); const c = tr.querySelector('input[type=checkbox]'); if (c) c.checked = me; });
+      const f = $('#cxFound'); if (f) f.innerHTML = FOUND[kind]();
     }
     m.innerHTML = menuHTML(kind, id);
     m.hidden = false;
@@ -787,15 +889,16 @@
 
   // ---------------------------------------------------------------- acciones
   const now = () => new Date().toTimeString().slice(0, 8);
-  function remote(type, name, done) {
+  function addAction(type, target, status, desc) { const a = { id: S.anext++, ts: Date.now(), type, target, status, desc: desc || `${type} on ${target}`, archived: false }; S.actions.unshift(a); return a; }
+  function remote(type, name, done, desc) {
     const e = ep(name), on = e.endpoint_status === 'CONNECTED';
-    const a = { time: now(), type, target: name, status: on ? 'In Progress (Sent)' : 'Pending' };
-    S.actions.unshift(a);
-    if (!on) return api.toast(`${name} no está conectado: la acción queda Pending`);
+    const a = addAction(type, name, on ? 'In Progress (Sent)' : 'Pending', desc);
+    if (!on) { api.toast(`${name} no está conectado: la acción queda Pending`); return a; }
     if (done) done(e);
     const state = S; // si se reinicia la consola, la acción vieja no la redibuja
-    setTimeout(() => { a.status = 'Completed Successfully'; if (state === S && S.screen === 'actions') render(); }, 1800);
+    setTimeout(() => { a.status = 'Completed Successfully'; if (state === S && /^(actions|adetail)$/.test(S.screen)) render(); }, 1800);
     api.toast(`${type} enviado a ${name}`);
+    return a;
   }
   function go(screen) { S.screen = screen; render(); emit(`screen:${screen}`); }
 
@@ -932,10 +1035,101 @@
     time: id => { S.issue = Number(id); S.node = null; S.screen = 'timeline'; render(); emit(`timeline:${id}`); },
     node: id => { S.node = id; render(); emit(`node:${id}`); }, dot: id => { S.node = id; S.rowid = id; render(); emit('dot'); },
     act: (type, name) => { remote(type, name); emit(`act:${type}`); },
+    // All Endpoints: selección, orden, filtros, iconos de arriba y atajos de la fila
+    esel: n => { const i = S.esel.indexOf(n); if (i < 0) S.esel.push(n); else S.esel.splice(i, 1); render(); emit(`esel:${n}`); emit(`esel:${S.esel.length}`); },
+    eselall: () => { const l = eShown().map(e => e.endpoint_name); S.esel = l.every(n => S.esel.includes(n)) ? [] : l; render(); },
+    eunsel: () => { S.esel = []; render(); },
+    esort: k => { S.esort = { k, dir: S.esort && S.esort.k === k ? -S.esort.dir : 1 }; render(); emit('esort'); },
+    efunnel: k => {
+      const f = S.efl.find(x => x.k === k && x.op === '=');
+      S.efvals = [...new Set(eAll().map(e => String(evalue(e, k) || '')).filter(Boolean))].sort();
+      S.efv = Object.fromEntries(S.efvals.map((v, i) => [i, f ? f.vs.includes(v) : true]));
+      dialog(`${ECOLS[k]} =`, `<p class="cx-muted">Marca los valores que quieres ver. Si marcas todos, la columna queda sin filtro.</p>${S.efvals.map((v, i) => `<label class="cx-chk"><input type="checkbox" data-cx-f="efv.${i}" ${S.efv[i] ? 'checked' : ''}> ${esc(v)}</label>`).join('')}`, `do-efunnel|${k}`, 'Apply');
+      emit('ask:efunnel');
+    },
+    'do-efunnel': k => {
+      const vs = S.efvals.filter((v, i) => S.efv[i]), n = S.efl.findIndex(x => x.k === k && x.op === '=');
+      if (n >= 0) S.efl.splice(n, 1);
+      if (vs.length && vs.length < S.efvals.length) S.efl.splice(n < 0 ? S.efl.length : n, 0, { k, op: '=', vs });
+      closeDialog(); render(); emit('efilter');
+    },
+    eflx: n => { S.efl.splice(Number(n), 1); render(); emit('efilter'); },
+    eclear: () => { S.efl = []; render(); emit('efilter'); },
+    esave: () => { if (S.screen === 'endpoints') S.esaved = S.efl.map(f => ({ ...f, vs: f.vs.slice() })); api.toast('Filtro guardado: Revert vuelve a él'); emit('esave'); },
+    erevert: () => { S.efl = S.esaved.map(f => ({ ...f, vs: f.vs.slice() })); render(); emit('erevert'); },
+    eor: () => api.toast('+OR agrega una condición alternativa: se ven las filas que cumplen una u otra. En el simulador, usa el embudo ⏷ de cada columna.'),
+    etokens: () => { dialog('Tokens and Passwords', `<p>Aquí se generan contraseñas y tokens temporales para el agente: por ejemplo, para desinstalarlo o para tareas de soporte en el propio equipo. Así nadie los necesita guardar.</p><p>Token generado: <code>${hexOf('token-' + S.anext, 24)}</code> · válido 24 horas.</p>`, 'cancel', 'Close'); emit('ask:tokens'); },
+    eexport: () => {
+      const cols = ecols(), csv = [cols.map(k => ECOLS[k]), ...eShown().map(e => cols.map(k => evalue(e, k)))].map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'endpoints.csv'; a.click();
+      api.toast('endpoints.csv descargado: solo las filas y columnas que se ven'); emit('export');
+    },
+    erefresh: () => { render(); api.toast('Tabla actualizada'); emit('refresh'); },
+    ecols: () => { dialog('Column manager', `<p class="cx-muted">Marca las columnas que quieres ver.</p>${Object.entries(ECOLS).map(([k, l]) => `<label class="cx-chk"><input type="checkbox" data-cx-f="ecolv.${k}" data-cx-r ${S.ecolv[k] ? 'checked' : ''} ${k === 'name' ? 'disabled' : ''}> ${l}</label>`).join('')}`, 'cancel', 'Close'); emit('ask:ecols'); },
+    qiso: n => ACT.isolate(n), qterm: n => ACT.terminal(n), qasset: n => ACT.easset(n),
+    eissues: n => { S.ichips = [{ k: 'host_name', op: '=', v: n }]; S.filter = 'active'; go('issues'); emit('edata:issues'); },
+    // Endpoint Control: administra el agente
+    einter: n => api.toast(`Open in interactive mode: abre ${n} en una vista interactiva de la consola.`),
+    ealias: n => { S.ealias = ep(n).alias; dialog('Change Endpoint Alias', `<p>El alias es un nombre fácil de recordar. No cambia el nombre real del equipo.</p><label>Alias <input class="cx-in" data-cx-f="ealias" value="${esc(S.ealias)}" placeholder="Notebook de Finanzas"></label>`, `do-ealias|${n}`, 'Save'); emit('ask:alias'); },
+    'do-ealias': n => { ep(n).alias = S.ealias.trim(); S.ecolv.alias = true; closeDialog(); render(); api.toast('Alias guardado: mira la columna Endpoint Alias'); emit('alias'); },
+    eproxy: n => dialog('Set Agent Proxy', `<p>El agente de <b>${esc(n)}</b> saldrá a Cortex a través de este proxy.</p><label>Proxy (dirección:puerto) <input id="cxProxy" class="cx-in" value="proxy.acme.local:8080"></label>`, `do-eproxy|${n}`, 'Save'),
+    'do-eproxy': n => { const p = val('cxProxy'); closeDialog(); remote('Set Agent Proxy', n, null, `Set proxy ${p} on ${n}`); render(); },
+    ecap: n => dialog('Disable Capabilities', `<p>Apaga funciones del agente en <b>${esc(n)}</b> sin quitar la protección.</p>${['Live Terminal', 'Script Execution', 'File Retrieval'].map(c => `<label class="cx-chk"><input type="checkbox" class="cxCap" value="${c}"> ${c}</label>`).join('')}`, `do-ecap|${n}`, 'Save'),
+    'do-ecap': n => { const c = [...document.querySelectorAll('#cxDlg .cxCap:checked')].map(x => x.value); closeDialog(); if (!c.length) return api.toast('No marcaste ninguna función'); remote('Disable Capabilities', n, null, `Disable ${c.join(', ')} on ${n}`); render(); },
+    euninst: n => { dialog('Uninstall Agent', `<p>Se desinstalará el agente de <b>${esc(n)}</b>. El equipo queda <b>sin protección</b> y pasa a Uninstalled.</p><p class="cx-muted">Con el filtro Endpoint Status = Connected, Disconnected deja de verse en la tabla.</p>`, `do-euninst|${n}`, 'Uninstall'); emit('ask:uninstall'); },
+    'do-euninst': n => { closeDialog(); remote('Uninstall Agent', n, e => { e.endpoint_status = 'UNINSTALLED'; e.operational_status = 'UNPROTECTED'; e.isolated = false; }); S.esel = S.esel.filter(x => x !== n); render(); emit('uninstalled'); },
+    edel: n => { dialog('Delete Endpoint', `<p><b>${esc(n)}</b> desaparece de la consola. No desinstala el agente: si vuelve a conectarse, aparece otra vez.</p>`, `do-edel|${n}`, 'Delete'); emit('ask:delete'); },
+    'do-edel': n => { ep(n).deleted = true; S.esel = S.esel.filter(x => x !== n); closeDialog(); render(); api.toast(`${n} borrado de la consola`); emit('deleted'); },
+    // Security Operations: Retrieve Endpoint Files pide qué traer
+    eretr: n => {
+      const e = ep(n), mine = OS[e.os_type], def = n === 'WS-FIN-07' ? 'C:\\Users\\mrojas\\AppData\\Roaming\\upd.dll' : '';
+      dialog('Retrieve Endpoint Files', `<p>Escribe la ruta completa de cada archivo que quieres traer de <b>${esc(n)}</b>, en el campo de su sistema operativo (uno por línea).</p>${['Windows', 'Linux', 'macOS'].map(o => `<label>${o} <textarea class="cx-in cxPath" rows="2" ${o === mine ? '' : 'disabled'}>${o === mine ? esc(def) : ''}</textarea></label>`).join('')}<p class="cx-muted">Cuando termine, el archivo se baja desde Action Center → Additional data → Download files.</p>`, `do-eretr|${n}`, 'Retrieve');
+      emit('ask:retrieve');
+    },
+    'do-eretr': n => {
+      const p = [...document.querySelectorAll('#cxDlg .cxPath')].flatMap(x => x.value.split('\n')).map(x => x.trim()).filter(Boolean);
+      closeDialog();
+      if (!p.length) return api.toast('Escribe al menos una ruta');
+      const a = remote('Retrieve Endpoint Files', n, null, `Retrieve ${p.length} file${p.length > 1 ? 's' : ''} from ${n}`);
+      a.params = p.join('; '); a.files = `files_${n}.zip`; render(); emit('act:Retrieve Endpoint Files');
+    },
+    // Endpoint Data: solo mirar
+    easset: n => {
+      const e = ep(n), p = policyFor(e);
+      dialog(`Asset View · ${esc(n)}`, `<dl class="cx-kv">${[['Endpoint Type', evalue(e, 'type')], ['Endpoint Status', evalue(e, 'status')], ['Operational Status', evalue(e, 'op')], ['Operating System', e.os_full], ['IP Address', e.ip_address], ['User', e.user || '—'], ['Group', e.group_names], ['Agent Version', e.agent_version], ['Policy', p ? p.name : '—'], ['Last Seen', fmtDate(e.last_seen)]].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="cx-muted">Solo lectura: mirar el activo no cambia nada en el equipo.</p>`, 'cancel', 'Close');
+      emit('edata:asset');
+    },
+    erisk: n => {
+      const l = S.issues.filter(i => i.host_name === n), w = { critical: 40, high: 25, medium: 10, low: 5 }, score = Math.min(100, l.reduce((t, i) => t + (w[i.severity] || 2), 0));
+      dialog(`Host Risk View · ${esc(n)}`, `<p>Risk score: <b class="${score >= 70 ? 'bad' : ''}">${score}</b> / 100</p>${l.length ? `<p>Lo sube:</p><ul>${l.map(i => `<li>${sev(i.severity)} ${esc(i.alert_name)}</li>`).join('')}</ul>` : '<p>Sin issues recientes: riesgo bajo.</p>'}<p class="cx-muted">Solo lectura.</p>`, 'cancel', 'Close');
+      emit('edata:risk');
+    },
+    ecases: n => { const ids = [...new Set(S.issues.filter(i => i.host_name === n).map(i => i.incident_id))].filter(id => caseById(id)); dialog(`Cases · ${esc(n)}`, ids.length ? `<ul>${ids.map(id => `<li>${link(`case|${id}`, `Case ID-${id}`)} ${esc(caseById(id).name)}</li>`).join('')}</ul>` : '<p>Este equipo no está en ningún caso.</p>', 'cancel', 'Close'); emit('edata:cases'); },
+    epol: n => { const e = ep(n), p = policyFor(e); dialog(`Endpoint Policy · ${esc(n)}`, p ? `<p>Recibe la política <b>${esc(p.name)}</b> (${esc(p.target)}).</p><p>Malware: ${esc(p.malware)} · Restrictions: ${esc(p.restr)}</p>` : `<p>Ninguna regla del simulador apunta a ${esc(OS[e.os_type])}: recibe la política por defecto de su plataforma.</p>`, 'cancel', 'Close'); emit('edata:policy'); },
+    eacts: n => { S.aview = 'all'; S.aflt = n; S.aarch = true; go('actions'); emit('edata:actions'); },
+    elogs: n => { openQuery({ name: `Endpoint logs ${n}`, xql: `dataset = xdr_data\n| filter agent_hostname = "${n}"\n| sort desc _time\n| limit 100` }); emit('edata:logs'); },
+    ecopy: (n, k) => copy(String(evalue(ep(n), k) || ''), 'Texto'),
+    erow: n => { const e = ep(n); copy(ecols().map(k => evalue(e, k)).join('\t'), 'Fila'); },
+    eshow: (n, k, how) => { S.efl.push({ k, op: how === 'show' ? '=' : '!=', vs: [String(evalue(ep(n), k) || '')] }); render(); emit(`eshow:${how}`); },
+    eql: n => api.toast(`Quick Launcher (Ctrl+Shift+X) abierto con "${n}": desde ahí se busca o se actúa sobre el equipo`),
+    einv: n => { S.efl = [{ k: 'name', op: '=', vs: [n] }]; go('endpoints'); emit('edata:inventory'); },
+    // Action Center
+    acopen: () => { S.acopen = !S.acopen; render(); emit('acopen'); },
+    aview: v => { S.aview = v; S.acopen = S.acopen || APPLIED.includes(v); S.screen = 'actions'; render(); emit(`aview:${v}`); },
+    asel: id => { id = Number(id); const i = S.asel.indexOf(id); if (i < 0) S.asel.push(id); else S.asel.splice(i, 1); render(); },
+    aunsel: () => { S.asel = []; render(); }, isounsel: () => { S.isosel = ''; render(); }, adunsel: () => { S.adsel = false; render(); },
+    aarchx: () => { S.aarch = false; render(); emit('aarch'); }, afltx: () => { S.aflt = ''; render(); }, aclear: () => { S.aarch = false; S.aflt = ''; render(); },
+    adet: id => { S.adet = Number(id); S.adsel = false; S.screen = 'adetail'; render(); emit(`adet:${id}`); },
+    aarc: id => { const a = actById(id); a.archived = !a.archived; S.asel = []; render(); api.toast(a.archived ? 'Acción archivada: con el filtro Archived = No deja de verse' : 'Acción restaurada'); emit('archive'); },
+    acopy: (id, w) => { const a = actById(id); copy(w ? a.target : a.desc, 'Texto'); },
+    arow: (id, w) => { const a = actById(id), e = a.target && ep(a.target); copy(w && e ? [e.endpoint_name, e.ip_address, a.status].join('\t') : [fmtDate(a.ts), a.type, a.desc, a.status].join('\t'), 'Fila'); },
+    adl: id => { api.toast(`${actById(id).files} descargado: trae lo que la acción sacó del equipo`); emit('download'); },
+    eisoc: n => { S.eisocv = ep(n).isoComment || ''; dialog('Edit Isolation Comment', `<label>Comment <input class="cx-in" data-cx-f="eisocv" value="${esc(S.eisocv)}" placeholder="Por qué se aisló"></label>`, `do-eisoc|${n}`, 'Save'); emit('ask:isocomment'); },
+    'do-eisoc': n => { ep(n).isoComment = S.eisocv.trim(); closeDialog(); render(); emit('isocomment'); },
     isolate: name => { dialog('Isolate Endpoint', `<p><b>${esc(name)}</b> quedará sin red. Solo podrá comunicarse con Cortex.</p><p>${ep(name).endpoint_status === 'CONNECTED' ? 'La persona que lo usa perderá la conexión.' : 'Está desconectado: la acción esperará hasta que vuelva.'}</p>`, `do-isolate|${name}`, 'Isolate'); emit('ask:isolate'); },
-    'do-isolate': name => { closeDialog(); remote('Isolate', name, e => { e.isolated = true; }); render(); emit(`isolated:${name}`); },
-    unisolate: name => { remote('Cancel Endpoint Isolation', name, e => { e.isolated = false; }); render(); emit('unisolated'); },
-    terminal: name => { S.host = name; S.term = []; S.actions.unshift({ time: now(), type: 'Live Terminal', target: name, status: 'Completed Successfully' }); go('terminal'); },
+    'do-isolate': name => { closeDialog(); remote('Isolate', name, e => { e.isolated = true; e.isoDate = Date.now(); e.isoComment = ''; }); render(); emit(`isolated:${name}`); },
+    unisolate: name => { remote('Cancel Endpoint Isolation', name, e => { e.isolated = false; }); if (S.isosel === name) S.isosel = ''; render(); emit('unisolated'); },
+    terminal: name => { S.host = name; S.term = []; addAction('Live Terminal', name, 'Completed Successfully', `Initiate Live Terminal on ${name}`); go('terminal'); },
     kill: id => { S.killed[`${S.host}|${id}`] = true; render(); emit(`kill:${id}`); },
     exclude: id => { dialog('Create Exclusion', `<p>Se esconderán los issues <b>${esc(issue(id).alert_name)}</b>, los actuales y los futuros. El agente sigue protegiendo igual.</p><label>Motivo <input id="cxWhy" class="cx-in" value="Actividad normal: solo lista impresoras"></label>`, `do-exclude|${id}`, 'Create'); emit('ask:exclude'); },
     'do-exclude': id => { const name = issue(id).alert_name, why = val('cxWhy'); const hit = S.issues.filter(i => i.alert_name === name); hit.forEach(i => { i.excluded = true; }); S.exclusions.push({ name: `Issue name = ${name}`, why, n: hit.length }); closeDialog(); render(); emit('excluded'); },
@@ -998,7 +1192,7 @@
       const a = ARTIFACTS[id.split('.')[0]][id.split('.')[1]], to = which === 'block' ? S.blocklist : S.allowlist, other = which === 'block' ? S.allowlist : S.blocklist;
       if (other.includes(a[0])) other.splice(other.indexOf(a[0]), 1);
       to.push(a[0]);
-      S.actions.unshift({ time: now(), type: which === 'block' ? 'Add to Block List' : 'Add to Allow List', target: a[0], status: 'Completed Successfully' });
+      addAction(which === 'block' ? 'Add to Block List' : 'Add to Allow List', '', 'Completed Successfully', `Add ${a[0]} to the ${which} list`);
       wpush('Sistema', `${a[0]} added to the ${which === 'block' ? 'Block' : 'Allow'} list.`); render();
       api.toast(which === 'block' ? `${a[0]} quedó en la Block list: los agentes lo bloquearán en todos los equipos` : `${a[0]} quedó en la Allow list: no se bloqueará ni generará prevención`); emit(`alist:${which}`);
     },
@@ -1191,7 +1385,7 @@
     closeMenu();
     hideTip();
     const [title, text, lessons] = INFO[S.screen];
-    $('#cxNav').innerHTML = NAV.map(([g, items]) => `<div><h3>${g}</h3>${items.map(s => `<button type="button" data-cx="go|${s}" class="${s === (PARENT[S.screen] || S.screen) ? 'on' : ''}" ${s === (PARENT[S.screen] || S.screen) ? 'aria-current="page"' : ''}>${INFO[s][0]}</button>`).join('')}</div>`).join('');
+    $('#cxNav').innerHTML = NAV.map(([g, items]) => `<div><h3>${g}</h3>${items.map(s => s[0] === '#' ? `<h4>${s.slice(1)}</h4>` : `<button type="button" data-cx="go|${s}" class="${s === (PARENT[S.screen] || S.screen) ? 'on' : ''}" ${s === (PARENT[S.screen] || S.screen) ? 'aria-current="page"' : ''}>${INFO[s][0]}</button>`).join('')}</div>`).join('');
     $('#cxMain').innerHTML = SCREENS[S.screen]();
     $('#cxInfo').innerHTML = `<p><b>${title}.</b> ${text}</p><div class="row">${lessons.map(l => `<button type="button" class="btn btn-sm" data-lesson-open="${l}">📘 ${esc(lesson(l) ? lesson(l).title : l)}</button>`).join('')}${shotsOf(S.screen).length ? '<button type="button" class="btn btn-sm" data-cx="shots">🖼 Ver capturas reales</button>' : ''}</div>`;
     if (used) { const e = [...document.querySelectorAll('#cxMain [data-cx-f]')].find(x => x.dataset.cxF === used); if (e) e.focus({ preventScroll: true }); }

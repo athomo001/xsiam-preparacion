@@ -461,7 +461,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** En menuHTML (console.js, rama del equipo) agregar sub('data','Endpoint Data',[...]) con 'Open Asset View', 'Open Host Risk View', 'View Cases', 'View Endpoint Policy', 'View Actions' (lleva a Action Center filtrado por el equipo), 'View Endpoint Logs' (abre Query Builder con dataset=xdr_data | filter agent_hostname=...), más el bloque común '<hr> Copy text to clipboard / Copy entire row / Show rows with '…' / Hide rows with '…''. Convertir la tabla All Endpoints al componente grid() con barra de filtro (chip 'Endpoint Status = Connected, Disconnected', '+OR', papelera, disquete, 'Revert'), casillas, 'Found X out of Y results, 1 Selected (Clear Selection)' y columnas ENDPOINT TYPE, ENDPOINT STATUS, OPERATING SYSTEM, AGENT VERSION con embudo.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ### 0c26ac0ba17b5c · distinta · prioridad 1 · lección m9-l1
 
@@ -483,7 +483,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** Completar sub('control','Endpoint Control') con las 10 opciones en este orden: 'Open in interactive mode', 'Perform Heartbeat', 'Change Endpoint Alias' (diálogo con campo Alias que actualiza la fila), 'Upgrade Agent Version', 'Retrieve Support File', 'Collect Detailed Host Firewall Logs', 'Set Agent Proxy', 'Uninstall Agent' (estado pasa a Uninstalled), 'Delete Endpoint' (confirmación y quita la fila), 'Disable Capabilities'; cada una registra una entrada en Action Center vía remote(). Aplicar además los cambios comunes de la tabla All Endpoints (barra de filtro, casillas, columnas, Endpoint Data, opciones de copia).
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ### 7055973e5f89af · distinta · prioridad 1 · lección m4-l3
 
@@ -506,7 +506,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** En la cabecera de All Endpoints agregar a la derecha botones con tooltip: 'Tokens and Passwords' (diálogo con token de desinstalación), 'Export to file' (descarga CSV de las filas visibles), 'Refresh' (re-render + toast), indicador de filtros activos con número, y ⋮ 'Column manager' con casillas para mostrar/ocultar columnas (incluir IP ADDRESS, IPV6 ADDRESS, ENDPOINT ALIAS, USER). Agregar la barra de filtro y columnas en mayúsculas con embudo.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ### 8516086129e432 · distinta · prioridad 1 · lección m4-l3
 
@@ -530,7 +530,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** Usar para All Endpoints el mismo grid() con filtros que ya existe en console.js (S.flt, chips), agregando: filtro inicial 'Endpoint Status = Connected, Disconnected' que deja fuera Lost/Uninstalled (Found 7 out of 10 results), editor del chip al hacer clic, '+OR', papelera, disquete 'Save filter', 'Revert'; embudo en cada encabezado que abre el filtro de esa columna y se pinta negro si está activo; flechas ↓↑ que ordenan; casillas de selección con contador 'N Selected (Clear Selection)'.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ## pantalla parecida: cases
 
@@ -912,7 +912,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** Mantener Security Operations como está; agregar el grupo 'Endpoint Data' y las opciones comunes de copia/filtrado al menú del equipo, y que el clic derecho en la fila (no solo ⋮) lo abra con la fila marcada. 'Retrieve Endpoint Files' debería abrir un diálogo con rutas de archivo por SO antes de enviar la acción. Aplicar los cambios comunes de la tabla All Endpoints (barra de filtro, casillas, columnas en inglés en mayúsculas).
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ### d719e7a625dd3c · distinta · prioridad 1 · lección m4-l3
 
@@ -931,7 +931,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** En la tabla All Endpoints añadir en cada fila un contenedor flotante a la derecha, visible con :hover/:focus-within, con 4 botones con tooltip: 'Isolate Endpoint' (isolate|name), 'Initiate Live Terminal' (terminal|name, deshabilitado si no está Connected), 'Open Asset View' y 'View Related Cases/Issues' (go a issues filtrado por host), más '›'. Agregar a la misión aislar una alternativa: aceptar también el atajo de hover.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ### f86146fa5caee1 · distinta · prioridad 1 · lección m10-l3
 
@@ -950,7 +950,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** Mismo cambio que d719e7a625dd3c (barra de iconos al pasar el mouse con 'Isolate Endpoint', 'Initiate Live Terminal', 'Open Asset View', 'View Related Issues'), más columnas opcionales IP ADDRESS, IPV6 ADDRESS, USER, ENDPOINT ALIAS y el menú Inventory agrupado en Assets / Endpoints.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ### fdd34e625d3216 · distinta · prioridad 1 · lección m10-l2
 
@@ -974,7 +974,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** En la vista del caso (console.js, sección cx-panel 'Hosts (n)') convertir cada host en una fila con casilla, punto de estado, SO, nombre y un botón ⋮ que abra menú con sub '‹ Security Operations' (Isolate Endpoint, Initiate Malware Scan, Retrieve Endpoint Files, Initiate Live Terminal — reusar las acciones existentes), sub '‹ Open View' (Open in Quick Launcher, Open Asset View, Open in Asset Inventory) y 'View Related Alerts'. Agregar 'Search...' y 'Select All' arriba, y lo mismo para 'USERS (n)'. El botón del simulador para esta imagen debe abrir un caso con su panel Hosts.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ## guía activos
 
@@ -1437,7 +1437,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** Rehacer la pantalla actions: agregar un panel intermedio titulado 'ACTION CENTER' con enlaces 'All Actions', 'Currently Applied Actions' ▾ (File Quarantine, Block List, Allow List, Endpoint Isolation, External Dynamic List, Endpoint Blocked IP Addresses) y 'Agent Script Library'. La tabla All Actions debe usar grid() con chip 'Archived = No', '+OR', papelera, disquete, casillas y columnas CREATION TIME, ACTION TYPE, DESCRIPTION, STATUS. Agrupar el menú izquierdo en 'Search', 'Automation' y 'Response' (Action Center, Live Terminal, EDL).
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ### ac5906e814a31f · parecida · prioridad 2 · lección m10-l3
 
@@ -1459,7 +1459,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** En S.actions sembrar más filas con fecha completa y tipos 'Live Terminal', 'Malware Scan', 'Retrieve Issue Data', 'Change Managing Server', 'Isolate', 'Cancel Endpoint Isolation', con al menos un 'Failed' y un 'In Progress (Sent)'. Mostrar el estado con icono (✓ verde, ✕ rojo). Cambiar columnas a CREATION TIME, ACTION TYPE, DESCRIPTION, STATUS con embudo y chip 'Archived = No'. Las acciones nuevas deben mostrar 'In Progress (Sent)' antes de 'Completed Successfully'.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ### db8d16e900a07f · distinta · prioridad 1 · lección m10-l3
 
@@ -1481,7 +1481,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** Hacer que All Actions use grid() con menú de fila: 'Additional data' (abre pantalla 'Detailed Results - <tipo> (ID n)'), 'Archive' (marca archived y desaparece con el filtro Archived = No), 'Copy text to clipboard', 'Copy entire row'. La pantalla de detalle muestra Action / Creation Time / Status / Action Parameters y una tabla 'Actions' con ENDPOINT NAME, IP ADDRESSES, STATUS, ACTION LAST UPDATE; su menú de fila tiene 'Download files' (descarga un .zip ficticio o toast 'files.zip descargado'), habilitado solo si el estado es Completed Successfully. Extender la guía acciones con estos pasos usando 'Retrieve Endpoint Files'.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ## guía vistas
 
@@ -2205,7 +2205,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** Crear la pantalla 'Endpoint Isolation' (accesible desde Action Center > Currently Applied Actions > Endpoint Isolation) que liste los equipos con isolated=true con columnas ENDPOINT NAME, ENDPOINT ISOLATED, ISOLATION DATE (guardar fecha al aislar). Su menú de fila: 'Edit Isolation Comment' (diálogo de texto), 'Cancel Endpoint Isolation' (reusa unisolate), 'Copy text to clipboard', 'Copy entire row'. En la guía desaislar, el paso 4 debe ir a Action Center > Endpoint Isolation y usar ese menú.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ## misión terminal
 
@@ -2227,7 +2227,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** Reusar el bloque 'common' que ya existe en menuHTML para grids (Copy text to clipboard, Copy entire row, Show rows with '…', Hide rows with '…') también en el menú del equipo, agregar sub 'Endpoint Data', y que el clic derecho sobre la fila marque la casilla y abra el menú en la posición del cursor.
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ## misión bioc
 
@@ -3291,7 +3291,7 @@ Prioridad 1: la pantalla no se parece o no deja practicar lo que enseña. 2: fal
 
 **Arreglo:** Renombrar columnas a ENDPOINT NAME, ENDPOINT TYPE, ENDPOINT STATUS, OPERATING SYSTEM, AGENT VERSION (mover Operational Status y Group a columnas opcionales), mostrar la versión de SO completa, iconos de tipo y la marca 'PRO'; añadir un equipo 'Kubernetes Node'. Reagrupar el menú Inventory en 'Assets' y 'Endpoints' con los nombres de la imagen (los que no se usan pueden abrir una pantalla vacía).
 
-- [ ] arreglado
+- [x] arreglado (tanda 3: Endpoints y respuesta)
 
 ## guía datasets
 

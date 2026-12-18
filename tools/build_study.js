@@ -18,6 +18,10 @@ const crypto = require('crypto');
 const clean = require('./text_clean');
 const PROGRAMA = require('./programa');
 const EXTRA_CARDS = require('../data/cards_extra.json');
+// Alternativas incorrectas en inglés (mismo orden que en kc_opciones.txt) y por qué la correcta es correcta
+const KC_EN = require('../data/kc_en_porque.json');
+// qEn/aEn en ese archivo corrigen el inglés que el material trae vacío o dañado
+const enFix = id => { const x = KC_EN[id] || {}; return { ...(x.qEn ? { qEn: x.qEn } : {}), ...(x.aEn ? { aEn: x.aEn } : {}) }; };
 // Alternativas incorrectas de cada tarjeta y arreglos de las que el material trae dañadas (data/kc_opciones.txt)
 const KC = {};
 for (const l of fs.readFileSync(path.join(__dirname, '..', 'data', 'kc_opciones.txt'), 'utf-8').split(/\r?\n/)) {
@@ -242,12 +246,14 @@ function mdToBlocks(md, prefix, moduleTitle) {
           const id = `kc-${crypto.createHash('sha1').update(en.q).digest('hex').slice(0, 10)}`;
           kcCount++;
           const fc = kcFix({ id, m: prefix, b: cur.id, q: clean.cleanLine(es.q, FREQ), a: clean.cleanLine(es.a, FREQ), qEn: en.q, aEn: en.a });
+          Object.assign(fc, enFix(id));
           if (!FLASHCARDS.some(x => x.id === id)) FLASHCARDS.push(fc); // la misma pregunta puede repetirse entre módulos
+          // Como en el examen: primero en inglés y debajo en español; la respuesta y su porqué se arman al responder (app.js)
           return `<div class="kc-card" data-kc="${id}">
-  <div class="kc-q">${inline(fc.q)}</div>
-  <div class="kc-en" lang="en">${esc(fc.qEn)}</div>
+  <div class="kc-q kc-en" lang="en">${esc(fc.qEn)}</div>
+  <div class="kc-es">${inline(fc.q)}</div>
   <div class="kc-opts"></div>
-  <div class="kc-a" hidden><div><b>Respuesta:</b> ${inline(fc.a)}</div><div class="kc-en" lang="en">${esc(fc.aEn)}</div></div>
+  <div class="kc-a" role="status" hidden></div>
 </div>`;
         });
         pushHtml(`<div class="kc"><div class="kc-head">🧠 Mini cuestionario · ${cards.length} preguntas <span class="faint">Elige una alternativa: te dice al momento si acertaste.</span></div>${cards.join('')}</div>`);
@@ -406,6 +412,9 @@ for (const c of FLASHCARDS) {
   const w = (KC[c.id] || {}).w;
   if (!w) throw new Error(`A la tarjeta ${c.id} le faltan alternativas en data/kc_opciones.txt: ${c.q}`);
   c.w = w.map(s => fixText(s, c.m));
+  const x = KC_EN[c.id];
+  if (!x || !x.why || !Array.isArray(x.wEn) || x.wEn.length !== c.w.length) throw new Error(`A la tarjeta ${c.id} le falta el inglés o el porqué en data/kc_en_porque.json: ${c.q}`);
+  c.wEn = x.wEn; c.why = x.why; Object.assign(c, enFix(c.id));
   if (new Set([c.a, ...c.w].map(s => s.toLowerCase())).size !== c.w.length + 1) throw new Error(`Alternativas repetidas en la tarjeta ${c.id}`);
   delete KC[c.id];
 }

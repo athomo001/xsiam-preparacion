@@ -374,8 +374,8 @@
         <span class="spacer"></span>
         <span class="faint">${st.counter || ''}</span>
       </div>
-      <div class="qtext">${mdInline(q.qES || q.qEN)}</div>
-      ${q.qEN && q.qEN !== q.qES ? `<div class="qalt"><span class="tip-label">EN</span>${mdInline(q.qEN)}</div>` : ''}
+      <div class="qtext" lang="en">${mdInline(q.qEN || q.qES)}</div>
+      ${q.qES && q.qES !== q.qEN ? `<div class="qalt"><span class="tip-label">ES</span>${mdInline(q.qES)}</div>` : ''}
       ${q.exhibit ? `<div class="exhibit"><div class="exhibit-label">Exhibit</div><pre>${esc(q.exhibit)}</pre></div>` : ''}
       ${q.image ? `<div class="exhibit"><div class="exhibit-label">Exhibit</div><img src="${esc(q.image)}" alt="${esc(q.imageAlt || 'Imagen del enunciado')}"></div>` : ''}
       ${chooseTxt}
@@ -1235,12 +1235,22 @@
         deb = setTimeout(() => { study.query = e.target.value.trim(); renderStudyNav(); }, 200);
       });
       initStudyTools();
+      if (!store.prefs.markedBefore) {
+        const lastDone = STUDY.filter(m => m.section && moduleProgress(m).pct === 100).pop();
+        if (lastDone) markBefore(lastDone);
+        store.prefs.markedBefore = 1;
+        save();
+      }
       // Retomar donde quedó la última vez
       const last = store.prefs.lastStudy;
       // Antes cada sección era un solo módulo (m10): se busca la lección que hoy contiene ese bloque
       const lastMod = last && ((BLOCKS.get(last.b) || {}).m || STUDY.find(m => m.id === last.m || m.id.startsWith(`${last.m}-l`)));
       if (lastMod) openModule(lastMod.id, last.b, null, true);
       else if (STUDY.length) openModule(STUDY[0].id);
+    } else {
+      // Al volver de una evaluación u otra pestaña, show() subió al inicio: bajar a la sección donde quedaste
+      const last = store.prefs.lastStudy;
+      if (last && last.m === study.module && last.b) openModule(last.m, last.b, null, true);
     }
     renderStudyNav();
     updateStudyBadges();
@@ -1262,19 +1272,23 @@
     const item = m => {
       const p = moduleProgress(m);
       const open = study.module === m.id;
+      const here = (store.prefs.lastStudy || {}).b;
       return `<button class="snav-mod ${open ? 'active' : ''} ${m.curated ? 'curated' : ''}" data-smod="${m.id}">
         <span class="snav-icon">${m.curated ? '⭐' : p.pct === 100 ? '✅' : '📘'}</span>
         <span class="snav-text">${esc(m.title)}
+          <span class="snav-count faint">${p.done}/${p.total} secciones</span>
           <span class="snav-prog" title="${p.done} de ${p.total} apartados marcados como entendidos"><span style="width:${p.pct}%"></span></span>
         </span>
       </button>
-      ${open ? `<div class="snav-toc">${m.blocks.filter(b => b.title !== 'Introducción').map(b => `<button class="l${b.level} ${store.read[b.id] ? 'done' : ''}" data-sblock="${b.id}" data-smodule="${m.id}">${store.read[b.id] ? '<span class="tick">✓</span>' : ''}${esc(b.title)}${store.notes[b.id] ? ' <span title="Tiene nota">📝</span>' : ''}</button>`).join('')}</div>` : ''}`;
+      ${open ? `<div class="snav-toc">${m.blocks.filter(b => b.title !== 'Introducción').map(b => `<button class="l${b.level} ${store.read[b.id] ? 'done' : ''}" data-sblock="${b.id}" data-smodule="${m.id}">${store.read[b.id] ? '<span class="tick">✓</span>' : ''}${here === b.id ? '<span title="Aquí quedaste">📍 </span>' : ''}${esc(b.title)}${store.notes[b.id] ? ' <span title="Tiene nota">📝</span>' : ''}</button>`).join('')}</div>` : ''}`;
     };
     const navItems = [...new Set(mods.map(m => m.phase))].map(phase => {
       const group = mods.filter(m => m.phase === phase);
-      const done = group.filter(m => moduleProgress(m).pct === 100).length;
+      const ps = group.map(moduleProgress);
+      const done = ps.filter(p => p.pct === 100).length;
+      const secs = ps.reduce((n, p) => n + p.done, 0), all = ps.reduce((n, p) => n + p.total, 0);
       return `<details class="snav-sec" name="snav" ${group.some(m => m.id === study.module) ? 'open' : ''}>
-        <summary>${esc(phase)} <span class="faint">${done}/${group.length}</span></summary>${group.map(item).join('')}</details>`;
+        <summary>${esc(phase)} <span class="faint" title="${done} de ${group.length} lecciones completas · ${secs} de ${all} secciones">${done}/${group.length} · ${pct(secs, all)} %</span></summary>${group.map(item).join('')}</details>`;
     }).join('');
 
     $('#sNav').innerHTML = navItems || '<p class="faint">No hay módulos para este dominio.</p>';
@@ -1355,6 +1369,12 @@
           ${m.outOfScope ? '<span class="badge warn">Está en el programa de estudios, pero no en el blueprint del examen</span>' : ''}
         </div>
         <div class="mod-progress" id="sModProg">${modProgressHTML(p)}</div>
+        <div class="row" style="margin:6px 0 0"><button class="btn btn-sm" data-read-all="${m.id}">${p.pct === 100 ? '↺ Desmarcar lección' : '✓ Marcar lección completa'}</button>${(() => {
+          const n = STUDY.slice(0, STUDY.indexOf(m)).filter(x => moduleProgress(x).pct < 100).length;
+          const k = STUDY.slice(0, STUDY.indexOf(m)).filter(x => moduleProgress(x).done).length;
+          return (n ? `<button class="btn btn-sm" data-read-before="${m.id}">⏮ Marcar como listo todo lo anterior (${n} lecciones)</button>` : '')
+            + (k ? `<button class="btn btn-sm" data-unread-before="${m.id}">↺ Desmarcar todo lo anterior (${k} lecciones)</button>` : '');
+        })()}</div>
         <div class="row" style="margin:10px 0 4px">
           ${cards ? `<button class="btn btn-sm" data-cards-start="${m.id}">🃏 Practicar las ${cards} tarjetas de ${m.section ? 'esta lección' : 'este módulo'}</button>` : ''}
           ${m.section ? (usable(m).length ? `<button class="btn btn-sm btn-primary" data-lesson-test="${m.id}">✅ Evaluación: ${usable(m).length} preguntas</button>` : '<span class="faint">Evalúate con las tarjetas: el banco no tiene preguntas verificadas de esta lección.</span>') : ''}
@@ -1439,7 +1459,68 @@
     const m = STUDY.find(x => x.id === study.module);
     if (m && $('#sModProg')) $('#sModProg').innerHTML = modProgressHTML(moduleProgress(m));
     renderStudyNav();
-    if (store.read[id] && m && moduleProgress(m).pct === 100) toast('🎉 ¡Lección completa! Repásalo con sus tarjetas.');
+    if (store.read[id] && m && moduleProgress(m).pct === 100) { toast('🎉 ¡Lección completa! Repásalo con sus tarjetas.'); autoMarkBefore(m); }
+  }
+
+  // Marca (o desmarca, si ya estaba completa) todas las secciones de la lección
+  function readAll(mid) {
+    const m = STUDY.find(x => x.id === mid);
+    if (!m) return;
+    const bs = m.blocks.filter(readable);
+    const full = moduleProgress(m).pct === 100;
+    bs.forEach(b => { if (full) delete store.read[b.id]; else if (!store.read[b.id]) store.read[b.id] = Date.now(); });
+    // Desmarcar es el espejo de marcar: ofrece deshacer también todo lo anterior (Cancelar = solo esta lección)
+    const prev = full ? STUDY.slice(0, STUDY.indexOf(m)).filter(x => moduleProgress(x).done) : [];
+    const back = prev.length && confirm(`¿Desmarcar también las ${prev.length} lecciones anteriores?\n\nAceptar = sí, todo hacia atrás.\nCancelar = solo esta lección.`);
+    if (back) prev.forEach(x => x.blocks.forEach(b => { delete store.read[b.id]; }));
+    save();
+    bs.forEach(b => { const sec = document.getElementById(b.id); if (sec) sec.classList.toggle('is-read', !full); refreshBlockTools(b.id); });
+    if ($('#sModProg')) $('#sModProg').innerHTML = modProgressHTML(moduleProgress(m));
+    renderStudyNav();
+    const btn = document.querySelector(`[data-read-all="${mid}"]`);
+    if (btn) btn.textContent = full ? '✓ Marcar lección completa' : '↺ Desmarcar lección';
+    toast(full ? (back ? `Lección y ${prev.length} anteriores desmarcadas.` : 'Lección desmarcada.') : '🎉 Lección marcada como completa.');
+    if (!full) autoMarkBefore(m);
+  }
+
+  // Marca como entendidas todas las lecciones que van antes de esta en el programa
+  function markBefore(m) {
+    const prev = STUDY.slice(0, STUDY.indexOf(m)).filter(x => moduleProgress(x).pct < 100);
+    prev.forEach(x => x.blocks.filter(readable).forEach(b => { if (!store.read[b.id]) store.read[b.id] = Date.now(); }));
+    return prev.length;
+  }
+
+  // Al completar una lección del programa, todo lo anterior queda listo
+  function autoMarkBefore(m) {
+    if (!m || !m.section || moduleProgress(m).pct < 100) return;
+    const n = markBefore(m);
+    if (!n) return;
+    save();
+    renderStudyNav();
+    toast(`✓ También quedaron listas las ${n} lecciones anteriores.`);
+  }
+
+  function readBefore(mid, btn) {
+    const m = STUDY.find(x => x.id === mid);
+    const n = STUDY.slice(0, STUDY.indexOf(m)).filter(x => moduleProgress(x).pct < 100).length;
+    if (!n || !confirm(`¿Marcar como listas las ${n} lecciones anteriores a "${m.title}"?`)) return;
+    markBefore(m);
+    save();
+    btn.remove();
+    renderStudyNav();
+    toast(`✓ ${prev.length} lecciones anteriores marcadas como listas.`);
+  }
+
+  // Deshace lo anterior: deja sin marcar todas las lecciones que van antes de esta
+  function unreadBefore(mid, btn) {
+    const m = STUDY.find(x => x.id === mid);
+    const prev = STUDY.slice(0, STUDY.indexOf(m)).filter(x => moduleProgress(x).done);
+    if (!prev.length || !confirm(`¿Desmarcar las ${prev.length} lecciones anteriores a "${m.title}"? Esta lección queda como está.`)) return;
+    prev.forEach(x => x.blocks.forEach(b => { delete store.read[b.id]; }));
+    save();
+    btn.remove();
+    renderStudyNav();
+    toast(`↺ ${prev.length} lecciones anteriores desmarcadas.`);
   }
 
   function openNoteEditor(id, append) {
@@ -1755,11 +1836,13 @@
   const cards = { list: [], i: 0, opts: null, pick: null, scope: null, ok: 0, bad: 0 };
 
   // Alternativas de una tarjeta, en orden al azar: [{ t: texto, ok: es la correcta }]
-  const kcOptions = c => shuffle([{ t: c.a, ok: true }, ...c.w.map(t => ({ t, ok: false }))]);
+  // t: español (lector de voz); en: inglés, que se muestra primero como en el examen
+  const kcOptions = c => shuffle([{ t: c.a, en: c.aEn, ok: true }, ...c.w.map((t, i) => ({ t, en: (c.wEn || [])[i] || t, ok: false }))]);
+  const kcAnswerHTML = c => `<div class="kc-en kc-ans" lang="en"><b>Answer:</b> ${mdInline(c.aEn)}</div><div class="kc-es ${c.a === c.aEn ? 'kc-same' : ''}"><b>Respuesta:</b> ${mdInline(c.a)}</div>${c.why ? `<div class="kc-why"><b>Por qué:</b> ${mdInline(c.why)}</div>` : ''}`;
   const kcOptionsHTML = (opts, pick, attr) => `<div class="options">${opts.map((o, i) => {
     const cls = pick === null ? '' : o.ok ? 'right' : i === pick ? 'wrong' : '';
     const tag = !cls ? '' : `<b class="kc-tag">${o.ok ? '✓ Correcta' : '✗ Tu respuesta'}</b>`;
-    return `<button class="opt ${cls}" ${attr}="${i}" ${pick === null ? '' : 'aria-disabled="true"'}><span class="L">${i + 1}</span><span class="T">${mdInline(o.t)}${tag}</span></button>`;
+    return `<button class="opt ${cls}" ${attr}="${i}" ${pick === null ? '' : 'aria-disabled="true"'}><span class="L">${i + 1}</span><span class="T"><span class="opt-en ${o.en === o.t ? '' : 'kc-en'}" lang="en">${mdInline(o.en || o.t)}</span>${o.en && o.en !== o.t ? `<span class="kc-es opt-es">${mdInline(o.t)}</span>` : ''}${tag}</span></button>`;
   }).join('')}</div>`;
 
   // Mini cuestionarios dentro de las lecciones
@@ -1791,7 +1874,9 @@
     const opts = card.querySelector('.kc-opts');
     opts.innerHTML = kcOptionsHTML(card._opts, pick, 'data-kc-pick');
     opts.querySelectorAll('.opt')[pick].focus({ preventScroll: true });
-    card.querySelector('.kc-a').hidden = false;
+    const a = card.querySelector('.kc-a');
+    a.innerHTML = kcAnswerHTML(FLASH.find(c => c.id === card.dataset.kc));
+    a.hidden = false;
     card.classList.add(ok ? 'rated-ok' : 'rated-bad');
     const all = [...kc.querySelectorAll('.kc-card')];
     const done = all.filter(c => c._pick !== null).length;
@@ -1799,6 +1884,11 @@
     const end = done === all.length;
     kc.querySelector('.kc-score').textContent = `${ok ? '✓ Correcto' : '✗ Incorrecto'}. ${end ? 'Resultado' : 'Llevas'}: ${good} de ${done} bien${end ? '' : ` · faltan ${all.length - done}`}.`;
     if (end) {
+      const sec = kc.closest('.study-block');
+      if (sec && BLOCKS.has(sec.id)) {
+        if (!store.read[sec.id] && readable(BLOCKS.get(sec.id).b)) toggleRead(sec.id);
+        else { store.prefs.lastStudy = { m: study.module, b: sec.id }; save(); renderStudyNav(); }
+      }
       const m = STUDY.find(x => x.id === study.module);
       kc.querySelector('.kc-next').innerHTML = `<button class="btn btn-sm" data-kc-again>↻ Repetir</button>${m && m.section && usable(m).length
         ? `<button class="btn btn-sm btn-primary" data-lesson-test="${m.id}">✅ Evaluación: ${usable(m).length} preguntas</button>` : ''}`;
@@ -1840,10 +1930,10 @@
       <div class="dbar" style="margin:10px 0 14px"><span style="width:${pct(cards.i, n)}%;background:var(--accent)"></span></div>
       <div class="flashcard">
         <div class="fc-src faint">${esc(mod ? mod.title : '')}</div>
-        <div class="fc-q" tabindex="-1">${esc(c.q)}</div>
-        <div class="kc-en fc-en" lang="en">${esc(c.qEn)}</div>
+        <div class="fc-q kc-en" lang="en" tabindex="-1">${esc(c.qEn)}</div>
+        <div class="kc-es fc-es">${esc(c.q)}</div>
         ${kcOptionsHTML(cards.opts, cards.pick, 'data-cards-pick')}
-        ${done ? `<div class="fc-a" role="status"><b>${cards.opts[cards.pick].ok ? '✓ ¡Correcto!' : '✗ No era esa. Saldrá otra vez.'}</b> Respuesta: ${esc(c.a)}<div class="kc-en" lang="en">${esc(c.aEn)}</div></div>` : ''}
+        ${done ? `<div class="fc-a" role="status"><b>${cards.opts[cards.pick].ok ? '✓ ¡Correcto!' : '✗ No era esa. Saldrá otra vez.'}</b> ${kcAnswerHTML(c)}</div>` : ''}
       </div>
       <div class="row fc-actions">
         ${done ? `<button class="btn btn-primary" data-cards-next>${cards.i + 1 < n ? 'Siguiente' : 'Ver resultado'} → <kbd>Enter</kbd></button>` : ''}
@@ -1894,6 +1984,9 @@
   function studyClick(t) {
     const d = t.dataset;
     if (d.readToggle) { toggleRead(d.readToggle); return true; }
+    if (d.readAll) { readAll(d.readAll); return true; }
+    if (d.readBefore) { readBefore(d.readBefore, t); return true; }
+    if (d.unreadBefore) { unreadBefore(d.unreadBefore, t); return true; }
     if (d.noteEdit) { openNoteEditor(d.noteEdit); return true; }
     if (d.noteSave) { saveNote(d.noteSave); return true; }
     if (d.noteDel) { saveNote(d.noteDel, true); return true; }
@@ -2550,7 +2643,7 @@
   // pronuncia mal), el editor de notas y las transcripciones de imágenes cerradas
   const TTS_SKIP = 'button, .cx-try, .study-tools, .kc-en, [hidden], .note-editor, .img-text-note, summary, textarea';
   // Elementos de bloque: al pasar de uno a otro se agrega una pausa (punto) si el texto no la tenía
-  const TTS_BLOCK = 'p, li, td, th, h1, h2, h3, h4, h5, h6, figcaption, blockquote, pre, .callout-study, .kc-q, .kc-a > div, .note-text, details > p, .hl-quote';
+  const TTS_BLOCK = 'p, li, td, th, h1, h2, h3, h4, h5, h6, figcaption, blockquote, pre, .callout-study, .kc-q, .kc-es, .kc-a > div, .note-text, details > p, .hl-quote';
 
   function sectionSpeechText(section) {
     let text = '';

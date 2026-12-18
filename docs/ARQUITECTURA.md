@@ -45,7 +45,8 @@ simulador_v2/
 │   ├── study.js            Lecciones del curso en HTML (generado por tools/build_study.js).
 │   ├── study_img/          Imágenes del material, nombradas por hash (deduplicadas).
 │   ├── resumen_esencial.md Resumen por blueprint escrito a mano.
-│   ├── cards_extra.json, kc_opciones.txt   Tarjetas y alternativas de autoevaluación.
+│   ├── cards_extra.json, kc_opciones.txt   Tarjetas y alternativas de autoevaluación (en español).
+│   ├── kc_en_porque.json   Alternativas en inglés y el porqué de cada respuesta de las tarjetas.
 │   ├── ocr_images.json     Texto transcrito de las imágenes.
 │   ├── img_explica.md      Explicación de imágenes por lección.
 │   ├── exhibits/, translations/, new/      Imágenes de escenarios, traducciones, preguntas nuevas.

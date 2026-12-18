@@ -30,14 +30,12 @@ Todo el avance queda guardado en el navegador (localStorage) y se puede exportar
 
 | | |
 |---|---|
-| **550 preguntas** | En español e inglés, con explicación y referencia. Repartidas por los 6 dominios del blueprint. |
 | **8 modos de práctica** | Libre, Rápido 10, Contrarreloj, Supervivencia, Solo difíciles, Escenarios con imágenes, Choose Two y Mis débiles. |
 | **Examen simulado** | 60 preguntas ponderadas por dominio, 90 min (+30 ESL), marcar para revisar, se retoma si cierras la ventana. |
 | **Repaso espaciado** | Lo que fallas vuelve a los 1, 3, 7, 16 y 35 días. |
 | **Lab XQL** | Un motor XQL que corre en el navegador sobre datos sintéticos, con 18 retos de investigación. |
 | **Consola simulada** | Casos, issues, causalidad, timeline, War Room, endpoints, Live Terminal, reglas BIOC/IOC, correlaciones, políticas, playbooks y Query Builder. 15 misiones guiadas. |
-| **Guías desde las imágenes** | Más de 670 capturas del material de estudio tienen el botón **Practicar esto en el simulador**, que abre la pantalla equivalente con los pasos de esa imagen. |
-| **Estudio accesible** | 59 lecciones, resumen esencial por blueprint, lector de voz, notas, resaltados, 365 tarjetas, glosario y ajustes de lectura (OpenDyslexic, Lexend, fondo crema, regla de lectura). |
+| **Estudio accesible** | 59 lecciones, resumen esencial, lector de voz, notas, resaltados, 365 tarjetas, glosario y ajustes de lectura (OpenDyslexic, Lexend, fondo crema, regla de lectura). |
 | **Tu ruta** | Hitos y recomendaciones de qué estudiar hoy según tus resultados. |
 
 ## Capturas

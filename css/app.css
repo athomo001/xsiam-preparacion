@@ -1028,3 +1028,31 @@ body:has(#view-console.active) main { max-width: none; }
 .cx-line em.ok { color: #0b7a4b; } .cx-line em.warn { color: #a05a00; }
 @media (max-width: 1100px) { .cx-cgrid, .cx-isplit { grid-template-columns: minmax(0, 1fr); } }
 .cx-table td[data-k="alert_name"] { min-width: 210px; } .cx-table td[data-k="host_name"], .cx-table td[data-k="cgo"] { white-space: nowrap; }
+
+/* Tanda 3: All Endpoints, Action Center */
+.cx-hov { opacity: 0; transition: opacity .12s; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); background: #fff; border: 1px solid var(--cx-line); border-radius: 6px; padding: 2px 4px; white-space: nowrap; pointer-events: none; } .cx-table tr:hover .cx-hov, .cx-table tr:focus-within .cx-hov, .cx-table tr.on .cx-hov { opacity: 1; pointer-events: auto; }
+.cx-pro { font-size: 10px; font-weight: 700; border: 1px solid #7a8a9c; border-radius: 3px; padding: 0 3px; color: #55657a; }
+.cx-btn.cx-fun.on { color: #111; font-weight: 700; }
+.cx-fcount { font-size: 12px; color: var(--cx-mut); padding: 0 6px; }
+.cx-ck { display: inline-flex; cursor: pointer; } .cx-chk { display: block; margin: 4px 0; }
+.cx-acwrap { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 14px; }
+.cx-acnav { border-right: 1px solid var(--cx-line); padding-right: 10px; } .cx-acnav h4 { font-size: 11px; color: var(--cx-mut); margin: 4px 0 8px; }
+.cx-btn.cx-acl { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 6px 8px; } .cx-btn.cx-acl.on { background: #e4f4ec; font-weight: 600; } .cx-acsub { padding-left: 12px; }
+.cx-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0 14px; } .cx-kv dt { color: var(--cx-mut); } .cx-kv dd { margin: 0; }
+#cxNav h4 { font-size: 11px; color: var(--cx-mut); margin: 8px 0 2px 10px; font-weight: 600; }
+
+/* Mini cuestionarios y tarjetas: inglés primero (como el examen), español debajo, y el porqué al responder */
+.kc-q.kc-en, .fc-q.kc-en { font-size: 1em; color: inherit; margin: 0; }
+.flashcard .fc-q.kc-en { font-size: 1.3em; }
+.kc-es { font-size: 0.9em; color: var(--text-muted); margin: 2px 0 6px; }
+.opt .opt-en { display: block; } .opt .opt-es { display: block; margin: 2px 0 0; }
+.kc-ans { font-size: 1em; color: inherit; margin: 0 0 2px; }
+.kc-same { display: none; }
+.kc-why { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+body.hide-en .kc-same { display: block; }
+body.hide-en .kc-es { font-size: 1em; color: inherit; }
+body.hide-en .kc-card > .kc-es, body.hide-en .fc-es { font-weight: 600; }
+.opt .opt-en.kc-en { font-size: 1em; color: inherit; margin: 0; }
+/* Estudio: secciones hechas por lección */
+.snav-count { display: block; font-size: 11px; margin-top: 3px; }
+.snav-sec summary .faint { white-space: nowrap; }

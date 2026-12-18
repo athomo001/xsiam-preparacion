@@ -1,0 +1,2963 @@
+{
+ "kc-1b7c7b2a6f": {
+  "wEn": [
+   "A known malicious hash that matches a file",
+   "Several events joined by a scheduled XQL query",
+   "A block done by the agent before a file runs"
+  ],
+  "why": "Analytics BIOC mira un solo evento y lo compara con la línea base que Cortex aprendió de tu red. El hash conocido es un IOC, no un análisis de comportamiento."
+ },
+ "kc-fda70ba213": {
+  "wEn": [
+   "Starred issues",
+   "Issue exclusions",
+   "Layout rules"
+  ],
+  "why": "Featured fields marca con una bandera los hosts, usuarios o IP que tú defines, como los de ejecutivos. Starred issues sirve para priorizar issues, no para marcar activos importantes."
+ },
+ "kc-58e294d8ce": {
+  "wEn": [
+   "Parsing rules",
+   "Layout rules",
+   "Issue exclusions"
+  ],
+  "why": "Las Scoring rules suman puntos a un incidente cuando se cumplen las condiciones que tú defines. Las Parsing rules solo transforman los datos al ingerirlos y las exclusiones ocultan issues; ninguna suma puntos."
+ },
+ "kc-32a8085868": {
+  "wEn": [
+   "In the IT domain",
+   "In the Health domain",
+   "Equally in all domains"
+  ],
+  "why": "SmartScore puntúa los incidentes del dominio Security, que es donde se agrupan las alertas de seguridad. Los dominios IT o Health no usan esta puntuación de riesgo."
+ },
+ "kc-d62bdffa95": {
+  "wEn": [
+   "Python",
+   "Standard SQL",
+   "YARA"
+  ],
+  "why": "Las correlation rules se escriben como consultas XQL, el lenguaje de consulta propio de Cortex. Python se usa en scripts de automatización, no en reglas de correlación."
+ },
+ "kc-369cd8cdb8": {
+  "wEn": [
+   "An IOC (static data)",
+   "It can be both",
+   "Neither: it only works in correlation rules"
+  ],
+  "why": "Una clave de registro describe algo que un proceso hace en el sistema (crear o cambiar la clave), y eso es comportamiento: BIOC. Un IOC es un dato estático conocido, como un hash, una IP o un dominio."
+ },
+ "kc-9f21b72f53": {
+  "wEn": [
+   "They are saved, but with Low severity",
+   "They close themselves as false positives inside the incident",
+   "They are sent to the War Room for manual review"
+  ],
+  "why": "Una exclusión descarta la alerta: no se guarda y no se suma a ningún incidente. No es lo mismo que bajar la severidad, que sí guarda la alerta."
+ },
+ "kc-5526be6925": {
+  "wEn": [
+   "Only Critical",
+   "All of them, including Low and Informational",
+   "Low, Medium and High"
+  ],
+  "why": "Solo las alertas Medium, High y Critical pueden abrir un incidente nuevo. Las Low e Informational no lo abren; como mucho se agregan a un incidente que ya existe."
+ },
+ "kc-7816592025": {
+  "wEn": [
+   "Open, Pending and Closed",
+   "New, Escalated and Closed",
+   "Active, On Hold and Resolved"
+  ],
+  "why": "En XSIAM un incidente pasa por New, luego Under Investigation y termina en Resolved. Las otras listas mezclan estados que suenan bien pero no existen en la consola."
+ },
+ "kc-506d79e4b6": {
+  "wEn": [
+   "The last process that ran in the chain",
+   "The user logged in to the machine",
+   "The process that generated the most alerts"
+  ],
+  "why": "CGO significa Causality Group Owner: es el proceso raíz que originó toda la cadena de causalidad. No es el último proceso ni el que más alertas generó."
+ },
+ "kc-ae9711ede2": {
+  "wEn": [
+   "Prefetch",
+   "Shimcache",
+   "Amcache"
+  ],
+  "why": "WordWheelQuery es la clave del registro que guarda los términos buscados en el Explorador de Windows. Prefetch, Shimcache y Amcache muestran programas ejecutados, no búsquedas."
+ },
+ "kc-a1e48fe82a": {
+  "wEn": [
+   "No, it has no connection at all",
+   "Only if the user authorizes it on the device",
+   "Only after rebooting the device"
+  ],
+  "why": "Isolate Endpoint corta el tráfico de red del equipo, pero deja abierta la comunicación con Cortex. Así puedes seguir usando Live Terminal, recuperar archivos o quitar el aislamiento."
+ },
+ "kc-4913a4007b": {
+  "wEn": [
+   "Alerts of different types inside the same incident",
+   "Several incidents inside one monthly report",
+   "IOC and BIOC rules in a single rule"
+  ],
+  "why": "El data stitching une datos crudos de distintas fuentes (endpoint, firewall, nube) que hablan del mismo evento. Agrupar alertas en un incidente es otra función, no stitching."
+ },
+ "kc-dff2314c17": {
+  "wEn": [
+   "Raw logs from several sources about the same event",
+   "Endpoints with the same policy",
+   "Indicators with the same verdict"
+  ],
+  "why": "La agrupación junta alertas distintas que están relacionadas en un solo incidente. Unir registros crudos de varias fuentes es la tarea de stitching, no de la agrupación."
+ },
+ "kc-3714c7234f": {
+  "wEn": [
+   "Playbooks are always launched manually",
+   "The incident had no assigned analyst",
+   "A section header was missing"
+  ],
+  "why": "Un playbook sugerido solo corre solo si tiene un playbook trigger que lo lance. Sin trigger, queda como sugerencia y hay que ejecutarlo a mano."
+ },
+ "kc-68fc3f4a1b": {
+  "wEn": [
+   "Standard task",
+   "Section header",
+   "Data collection task"
+  ],
+  "why": "La tarea condicional abre varias ramas y, en modo manual, el analista elige qué camino sigue el playbook. Una tarea estándar solo ejecuta una acción, y el section header solo ordena visualmente."
+ },
+ "kc-503279a6f2": {
+  "wEn": [
+   "Analyst permissions",
+   "Alert severity",
+   "Retries on error"
+  ],
+  "why": "Un section header agrupa tareas del playbook y además puede iniciar o detener timers para medir tiempos. No controla permisos ni severidad."
+ },
+ "kc-d109f89292": {
+  "wEn": [
+   "In the incident War Room",
+   "In the Action Center",
+   "In the Query Center"
+  ],
+  "why": "El Playground es un espacio de prueba sin incidente real: ahí ejecutas comandos y scripts sin tocar ningún caso. La War Room sí pertenece a un incidente concreto."
+ },
+ "kc-4544627a87": {
+  "wEn": [
+   "With files saved on the endpoint",
+   "With comments in the War Room",
+   "They cannot exchange data"
+  ],
+  "why": "El playbook padre pasa datos al sub-playbook como inputs, y el sub-playbook devuelve outputs al contexto. Así ambos comparten la información sin archivos ni comentarios."
+ },
+ "kc-d3d48bb8fc": {
+  "wEn": [
+   "Stop on error",
+   "Continue on error",
+   "Retry on error, with a wait"
+  ],
+  "why": "Continue on error path envía el flujo a una rama especial para manejar el error. Continue on error solo sigue adelante por el camino normal, sin rama aparte."
+ },
+ "kc-9010fc489e": {
+  "wEn": [
+   "xdr_",
+   "dataset.",
+   "ds."
+  ],
+  "why": "Todos los campos del modelo XDM empiezan con xdm., por ejemplo xdm.source.ipv4. El prefijo xdr_ aparece en nombres de datasets como xdr_data, no en campos XDM."
+ },
+ "kc-341cf6cadc": {
+  "wEn": [
+   "filter",
+   "alter",
+   "dedup"
+  ],
+  "why": "La etapa comp agrupa y calcula agregaciones, como count() by host. filter solo deja pasar filas, alter crea campos y dedup quita duplicados, pero ninguna agrega."
+ },
+ "kc-49b8176b98": {
+  "wEn": [
+   "fields",
+   "comp",
+   "sort"
+  ],
+  "why": "La etapa alter crea o modifica un campo calculado. fields solo elige columnas, comp agrega resultados y sort los ordena."
+ },
+ "kc-84a923d54c": {
+  "wEn": [
+   "With the LIKE operator",
+   "With the dedup stage",
+   "With the search_text() function"
+  ],
+  "why": "En XQL, contains busca un texto dentro de un campo (por ejemplo, filter cmd contains \"powershell\"). LIKE es de SQL y dedup sirve para quitar filas repetidas, no para buscar texto."
+ },
+ "kc-53314bad84": {
+  "wEn": [
+   "With the comp stage",
+   "With the dedup stage",
+   "With the and operator"
+  ],
+  "why": "La etapa union junta en una sola tabla los resultados de dos consultas. comp sirve para agregar (contar, sumar) y dedup para quitar filas repetidas."
+ },
+ "kc-8473a69326": {
+  "wEn": [
+   "The query must be scheduled",
+   "The query must have run today",
+   "You must have the Account Admin role"
+  ],
+  "why": "La etapa call inserta una consulta guardada dentro de la consulta activa. Por eso esa consulta tiene que existir antes en la Query Library."
+ },
+ "kc-a2d52d0f1a": {
+  "wEn": [
+   "Hot storage",
+   "Lookup dataset",
+   "Broker VM cache"
+  ],
+  "why": "Cold storage guarda datos antiguos a menor costo, pero las búsquedas son más lentas. Hot storage es lo contrario: rápido y totalmente buscable, pero más caro."
+ },
+ "kc-664493e415": {
+  "wEn": [
+   "Bottom to top, last match wins",
+   "All matching policies are merged",
+   "By creation date, newest wins"
+  ],
+  "why": "Las políticas de endpoint se revisan de arriba hacia abajo y se aplica la primera que coincide; las demás se ignoran. Por eso el orden de la lista importa y no se combinan."
+ },
+ "kc-1bf4072acd": {
+  "wEn": [
+   "The Restrictions profile",
+   "The Agent Settings profile",
+   "The Exceptions profile"
+  ],
+  "why": "La protección contra robo de credenciales (como el volcado de LSASS) está en el perfil de Malware. Restrictions limita ejecuciones por ruta o medio, no protege LSASS."
+ },
+ "kc-01555e6010": {
+  "wEn": [
+   "7 days",
+   "90 days",
+   "180 days"
+  ],
+  "why": "Por defecto, un agente que pasa 30 días sin contactar a Cortex queda en estado Connection Lost. Es el valor que indica la lección para este estado."
+ },
+ "kc-54e078b8bc": {
+  "wEn": [
+   "Yes, when the computer is turned off",
+   "Yes, after 30 days without contact",
+   "Yes, but only on servers"
+  ],
+  "why": "Offline no existe como estado del agente. Tras 30 días sin contacto el estado es Connection Lost, por eso ese distractor confunde."
+ },
+ "kc-bd7d3fc8fa": {
+  "wEn": [
+   "Up to 5 files and 100 MB",
+   "Up to 100 files and 2 GB",
+   "There is no limit"
+  ],
+  "why": "Con Retrieve File puedes pedir hasta 20 archivos y 500 MB en total por solicitud. Sí existe un límite, así que \"no hay límite\" es falso."
+ },
+ "kc-f4fcfbf7ec": {
+  "wEn": [
+   "Isolate Endpoint",
+   "Retrieve Support File",
+   "Malware Scan"
+  ],
+  "why": "Live Terminal abre una sesión remota en el endpoint con consola de comandos y administrador de procesos. Isolate Endpoint corta la red del equipo, pero no te da una shell."
+ },
+ "kc-cc5dd4e77b": {
+  "wEn": [
+   "Malware, Grayware, Benign and Phishing",
+   "High, Medium, Low and Informational",
+   "True Positive, False Positive and Unknown"
+  ],
+  "why": "En TIM cada indicador recibe un veredicto: Malicious, Suspicious, Benign o Unknown. Malware y Grayware son veredictos de WildFire, y High/Medium/Low son severidades, no veredictos."
+ },
+ "kc-4186f2014c": {
+  "wEn": [
+   "Malicious, Suspicious, Benign and Unknown",
+   "Critical, High, Medium and Low",
+   "Allowed, Blocked and Quarantined"
+  ],
+  "why": "WildFire clasifica cada archivo o enlace como Benign, Grayware, Malware o Phishing. Critical, High, Medium y Low son niveles de severidad, no veredictos."
+ },
+ "kc-e94c15acf8": {
+  "wEn": [
+   "An IOC rule",
+   "An alert exclusion",
+   "The incident severity"
+  ],
+  "why": "La allow list se revisa primero y manda sobre el veredicto de WildFire y del análisis local. Si el archivo está permitido, se ejecuta. Una exclusión de alertas solo oculta alertas, no cambia el veredicto."
+ },
+ "kc-b455ad8f8e": {
+  "wEn": [
+   "Only the MD5 is kept",
+   "They remain two unrelated indicators",
+   "Both are marked as Unknown"
+  ],
+  "why": "Si el MD5 y el SHA256 son del mismo archivo, Cortex los fusiona en un solo indicador. Así no tienes dos registros separados para el mismo archivo."
+ },
+ "kc-efafcb3ef0": {
+  "wEn": [
+   "Any asset with a public IP address",
+   "An asset with an assigned owner",
+   "An asset found by the network scanner"
+  ],
+  "why": "Un activo es gestionado cuando tiene instalado el agente Cortex XDR. Un activo solo descubierto por un escáner no tiene agente, así que es no gestionado."
+ },
+ "kc-736f6236e4": {
+  "wEn": [
+   "In the endpoint Action Center",
+   "In the team's Query Library",
+   "In the War Room Playground"
+  ],
+  "why": "El Attack Surface Threat Response Center muestra amenazas emergentes y qué activos de tu organización afectan. El Action Center solo sigue las acciones lanzadas sobre endpoints."
+ },
+ "kc-156c0c8f4b": {
+  "wEn": [
+   "Malware running on endpoints",
+   "Role changes of console users",
+   "Errors in parsing rules"
+  ],
+  "why": "Las attack surface rules vienen de ASM y detectan exposiciones en activos externos, los que se ven desde internet. El malware en endpoints lo detecta el agente, no estas reglas."
+ },
+ "kc-48e021861d": {
+  "wEn": [
+   "Triggers",
+   "Timers",
+   "Section headers"
+  ],
+  "why": "Las listas se crean y gestionan en un playbook mediante scripts (por ejemplo, comandos de listas). Triggers inician el playbook y timers miden tiempos; no manejan listas."
+ },
+ "kc-ad7043066f": {
+  "wEn": [
+   "Export",
+   "Duplicate",
+   "Pin"
+  ],
+  "why": "En la página Lists, la opción Edit sirve para modificar el contenido y la configuración de la lista. Las demás acciones del menú (Duplicate, Download, Delete) copian, descargan o borran la lista, pero no la modifican."
+ },
+ "kc-b93b968f84": {
+  "wEn": [
+   "createList",
+   "setList",
+   "getList"
+  ],
+  "why": "addToList agrega un elemento nuevo a una lista que ya existe. setList reemplaza todo el contenido, createList crea la lista y getList solo la lee."
+ },
+ "kc-1993c65c27": {
+  "wEn": [
+   "addToList",
+   "getList",
+   "appendList"
+  ],
+  "why": "setList reemplaza todo el contenido de la lista por el valor nuevo. addToList solo añade un elemento y getList solo lee la lista."
+ },
+ "kc-6954b679ad": {
+  "wEn": [
+   "showWarRoom",
+   "setList",
+   "addToList"
+  ],
+  "why": "El comando getList devuelve el contenido de una lista en la War Room. setList y addToList cambian la lista; no la muestran."
+ },
+ "kc-7fc75f3db5": {
+  "wEn": [
+   "Time triggered",
+   "Triggered by a user",
+   "Triggered by severity"
+  ],
+  "why": "Un job feed triggered se lanza cuando el feed recibe indicadores nuevos, así reacciona justo cuando llega una vulnerabilidad. Un job time triggered corre por horario, aunque no haya nada nuevo."
+ },
+ "kc-314e3efa84": {
+  "wEn": [
+   "Feed triggered",
+   "Triggered by a critical issue",
+   "Triggered by the agent"
+  ],
+  "why": "Un chequeo periódico de salud se hace con un job time triggered, que corre según un horario. Un job feed triggered depende de la llegada de datos de un feed, no del reloj."
+ },
+ "kc-c74f5e507b": {
+  "wEn": [
+   "Archive",
+   "Duplicate",
+   "Export"
+  ],
+  "why": "Pause detiene un job en ejecución y lo deja listo para reanudarlo después. Archive, Duplicate y Export no detienen la ejecución."
+ },
+ "kc-63902c0448": {
+  "wEn": [
+   "Table View",
+   "Causality View",
+   "Timeline View"
+  ],
+  "why": "La Detailed View tiene dos paneles: a la izquierda los jobs y a la derecha los incidentes generados por el job, su playbook y la última y próxima ejecución. La Table View muestra los jobs en columnas."
+ },
+ "kc-f23fe7d567": {
+  "wEn": [
+   "Run History",
+   "Schedule",
+   "Notifications"
+  ],
+  "why": "En Basic Information se pone el nombre del job y el playbook que va a ejecutar. Schedule solo define cuándo se ejecuta, no qué playbook usa."
+ },
+ "kc-02e4f85b6a": {
+  "wEn": [
+   "Create roles, assign them to console users and define which datasets each analyst can access",
+   "Install agents on the organization's endpoints and keep them updated",
+   "Design the playbooks that respond to incidents and test them before publishing"
+  ],
+  "why": "El Query Builder sirve para buscar amenazas en los datasets de Cortex, con formularios o con XQL. Roles, agentes y playbooks se gestionan en otras partes de la consola."
+ },
+ "kc-350514db23": {
+  "wEn": [
+   "Only queries written in standard SQL",
+   "Only hand-written XQL queries, no forms",
+   "Simple queries in Python and PowerShell"
+  ],
+  "why": "Query Builder ofrece formularios simples para buscar sin escribir código y también el editor XQL. No usa SQL estándar ni Python; su lenguaje es XQL."
+ },
+ "kc-4afe315f06": {
+  "wEn": [
+   "To show which user created the query",
+   "To sort queries by severity",
+   "To show how many rows the query returned"
+  ],
+  "why": "El Execution ID es un identificador único de cada ejecución de consulta en el Query Center. Permite distinguir dos ejecuciones de la misma consulta."
+ },
+ "kc-0bd297d48a": {
+  "wEn": [
+   "In the Query Library",
+   "In the Action Center",
+   "On the Issues page"
+  ],
+  "why": "Las consultas programadas para correr más tarde se ven en la página Scheduled Queries. La Query Library guarda consultas, pero no muestra su programación."
+ },
+ "kc-fde4be2c78": {
+  "wEn": [
+   "The query returned no results.",
+   "The query uses a dataset other than xdr_data.",
+   "The Query Center only shows queries with errors."
+  ],
+  "why": "El Query Center muestra consultas que ya se ejecutaron. Si la programaste y todavía no corrió, aún no aparece. Una consulta sin resultados sí aparece igual."
+ },
+ "kc-c542cbebd2": {
+  "wEn": [
+   "It translates queries into other languages.",
+   "It runs queries without needing permissions.",
+   "It turns each query into a BIOC rule."
+  ],
+  "why": "Query Builder ofrece plantillas con campos para rellenar. Así puedes crear consultas útiles sin escribir XQL a mano."
+ },
+ "kc-b617a77159": {
+  "wEn": [
+   "An incident already confirmed, contained and closed by the team",
+   "An automatic block performed by the agent on the endpoint",
+   "A monthly report with SOC metrics"
+  ],
+  "why": "Un lead es una pista: un posible indicador que todavía hay que investigar. Un incidente cerrado ya está confirmado, así que no es una pista."
+ },
+ "kc-1cde3e17d2": {
+  "wEn": [
+   "Dashboard",
+   "Detection Rules",
+   "All Endpoints"
+  ],
+  "why": "Query Center guarda el historial de consultas y desde ahí puedes ver resultados, volver a ejecutar o editar una consulta. Detection Rules y All Endpoints no guardan consultas."
+ },
+ "kc-821cd145ba": {
+  "wEn": [
+   "Building custom dashboards with charts and widgets",
+   "Scheduling playbooks to run every day",
+   "Isolating compromised endpoints from the network"
+  ],
+  "why": "El Legacy Query Builder permite buscar sobre entidades concretas, como archivos, procesos o conexiones de red, sin escribir XQL. Dashboards y aislamiento se hacen en otras partes de la consola."
+ },
+ "kc-bfc5b577af": {
+  "wEn": [
+   "Exclusion rule",
+   "Scoring rule",
+   "Parsing rule"
+  ],
+  "why": "Las reglas BIOC detectan comportamientos sospechosos y generan alertas de tipo detección. Una regla de exclusión hace lo contrario: suprime alertas."
+ },
+ "kc-5885bc90d6": {
+  "wEn": [
+   "XQL code",
+   "Time zone",
+   "Agent version"
+  ],
+  "why": "Una regla IOC describe un indicador (hash, IP, dominio) con atributos como su reputación. El código XQL es propio de las reglas BIOC, no de las IOC."
+ },
+ "kc-311b535d33": {
+  "wEn": [
+   "Encrypting lookup datasets",
+   "Turning datasets into dashboards",
+   "Emailing the datasets"
+  ],
+  "why": "Una regla de correlación puede guardar sus resultados como entradas nuevas en un lookup dataset. Así ese dataset se actualiza solo con lo que la regla encuentra."
+ },
+ "kc-4374fa26ff": {
+  "wEn": [
+   "Severity",
+   "Comment",
+   "Creation date"
+  ],
+  "why": "Cada regla IOC se define por su Indicator, como un hash, una IP o un dominio, y ese valor la identifica. Severidad, comentario y fecha pueden repetirse entre muchas reglas."
+ },
+ "kc-274fa18d6c": {
+  "wEn": [
+   "All dashboards",
+   "User's browser",
+   "Tenant time zone"
+  ],
+  "why": "Una regla de supresión IOC/BIOC se puede limitar a un BIOC específico para no tocar las demás detecciones. Dashboards, navegador o zona horaria no son alcances de supresión."
+ },
+ "kc-bf17dc36e9": {
+  "wEn": [
+   "Scoring rule",
+   "Layout rule",
+   "Exclusion rule"
+  ],
+  "why": "Las reglas IOC buscan indicadores conocidos (hashes, IP, dominios), que pueden venir de feeds de threat intelligence confiables. Scoring y layout no usan indicadores de amenaza."
+ },
+ "kc-145086352e": {
+  "wEn": [
+   "Store analyst logins.",
+   "Store quarantined files.",
+   "Log license changes."
+  ],
+  "why": "El dataset correlations_auditing registra cómo se ejecutan las reglas de correlación y sus resultados. Sirve para revisar si esas reglas funcionan bien."
+ },
+ "kc-40e802cefc": {
+  "wEn": [
+   "correlations_auditing",
+   "host_inventory",
+   "va_cves"
+  ],
+  "why": "Las reglas BIOC se escriben sobre datasets de eventos como xdr_data y cloud_audit_log. Los otros son datasets de auditoría o inventario, no de eventos."
+ },
+ "kc-ef5e0e5f64": {
+  "wEn": [
+   "Parsing, modeling and layout rules",
+   "Exclusion, scoring and notification rules",
+   "Firewall, NAT and routing rules"
+  ],
+  "why": "IOC, BIOC y las reglas de correlación son las reglas que detectan amenazas en Cortex. Las de parsing y modelado preparan los datos, pero no detectan nada."
+ },
+ "kc-f69734fc61": {
+  "wEn": [
+   "License billing and user management",
+   "Backups and disk encryption",
+   "Report design and text translation"
+  ],
+  "why": "Las analíticas de Cortex aprenden el comportamiento normal y detectan desviaciones, lo que sirve para threat hunting y detección avanzada de amenazas. Las otras opciones son tareas administrativas, no de análisis.",
+  "aEn": "Insightful threat hunting and advanced threat detection"
+ },
+ "kc-bafa8bb3b7": {
+  "wEn": [
+   "Broker VM",
+   "Query Library",
+   "Live Terminal"
+  ],
+  "why": "Analytics usa datos, algoritmos y machine learning para aprender la línea base y detectar anomalías. Broker VM recoge datos, Query Library guarda consultas y Live Terminal es una consola remota."
+ },
+ "kc-abbad2e035": {
+  "wEn": [
+   "By requiring a fresh installation every year",
+   "By limiting the amount of data analyzed",
+   "By delegating detection to end users"
+  ],
+  "why": "Cortex se adapta a la naturaleza cambiante de cada organización, escalando con su crecimiento. Las otras opciones van en contra de crecer."
+ },
+ "kc-744e306e44": {
+  "wEn": [
+   "Lower license costs by grouping low-activity endpoints.",
+   "Replace the SOC analyst team in decision-making.",
+   "Keep logs indefinitely to meet audit requirements."
+  ],
+  "why": "Threat Intelligence aporta información actual sobre amenazas e indicadores. Con ella la organización detecta y frena ataques nuevos a medida que cambian. No reemplaza a los analistas."
+ },
+ "kc-073dc0b108": {
+  "wEn": [
+   "To compare files against a list of known hashes",
+   "To measure the performance of SOC analysts",
+   "To block IP addresses based on their country of origin"
+  ],
+  "why": "Un BIOC detecta lo que hace el atacante (comportamiento y acciones), no qué archivo usa. Comparar con hashes conocidos es el trabajo de un IOC."
+ },
+ "kc-71a575972d": {
+  "wEn": [
+   "Issues are created by analysts, while Cases are created by the agent.",
+   "Issues are always false positives, while Cases are real attacks.",
+   "There is no difference: they are two names for the same thing."
+  ],
+  "why": "Un Issue es un evento de seguridad individual. Un Case agrupa varios Issues relacionados para investigarlos juntos."
+ },
+ "kc-fcbdb7d723": {
+  "wEn": [
+   "An Office process that opens PowerShell",
+   "A user who logs in at an unusual time",
+   "A gradual increase in network traffic"
+  ],
+  "why": "Un IOC es un dato concreto que ya se sabe malo, como el hash de un malware. Un Office que abre PowerShell es un comportamiento, más propio de un BIOC."
+ },
+ "kc-bc83041a00": {
+  "wEn": [
+   "License consumption",
+   "Dashboard design",
+   "Network speed"
+  ],
+  "why": "El curso destaca que el motor de Analytics detecta tácticas MITRE ATT&CK como el movimiento lateral. Licencias, paneles o velocidad de red no son aspectos de detección de amenazas."
+ },
+ "kc-e083a30e24": {
+  "wEn": [
+   "By sorting each issue name alphabetically",
+   "By opening a new case for every issue, never grouping them",
+   "Only when an analyst merges them manually in the console"
+  ],
+  "why": "Cortex agrupa issues en cases con reglas predefinidas que miran atributos comunes, como el mismo host, usuario o causalidad. Lo hace de forma automática, sin esperar al analista."
+ },
+ "kc-3c6369903f": {
+  "wEn": [
+   "Timeline view",
+   "Hash view",
+   "Policy view"
+  ],
+  "why": "La vista de dirección IP junta en un solo lugar todo lo que Cortex sabe de esa IP: reputación, alertas, incidentes y actividad relacionada. La vista de hash hace lo mismo, pero para archivos."
+ },
+ "kc-9d223a7224": {
+  "wEn": [
+   "By automatically deleting issues that have no assigned analyst",
+   "By installing the agent on computers that are not yet protected",
+   "By changing the passwords of users who appear in the case"
+  ],
+  "why": "Las integraciones externas suman información, como el veredicto de WildFire de cada Key Artifact del Case. Eso ayuda al analista a decidir rápido si algo es malicioso."
+ },
+ "kc-e91291f4be": {
+  "wEn": [
+   "7 days after the case was created and 1 day since the last issue was detected",
+   "90 days after the case was created and 60 days since the last issue was detected",
+   "24 hours after the case was created and 12 hours since the last issue was detected"
+  ],
+  "why": "Un caso deja de recibir issues nuevos al pasar 30 días desde su creación o 14 días desde su último issue. Después, los issues nuevos abren otro caso.",
+  "aEn": "30 days after the case was created and 14 days since the last issue in the case was detected"
+ },
+ "kc-a45585c5b1": {
+  "wEn": [
+   "The change history of prevention policies",
+   "The agent versions available for download",
+   "The code of the playbooks run in the case"
+  ],
+  "why": "La pestaña Assets and Artifacts reúne los hosts, usuarios y artefactos clave (hashes, IPs, dominios) del caso. Políticas, versiones de agente y código de playbooks se ven en otras vistas."
+ },
+ "kc-e3dea25a03": {
+  "wEn": [
+   "To reduce the number of installed agents and resource usage on endpoints",
+   "To stop users from changing their password without IT approval",
+   "To increase the storage space available for logs"
+  ],
+  "why": "La gestión de casos ordena la investigación y respuesta para proteger la confidencialidad, integridad y disponibilidad (CIA) de datos y sistemas. No tiene que ver con agentes, contraseñas ni almacenamiento."
+ },
+ "kc-31059f803b": {
+  "wEn": [
+   "Correlation rules",
+   "Parsing rules",
+   "Scoring rules"
+  ],
+  "why": "Las layout rules eligen qué layout mostrar según las condiciones del case. Las correlation rules generan issues y las parsing rules transforman datos; no cambian la vista."
+ },
+ "kc-63173412cb": {
+  "wEn": [
+   "It shows the list of playbooks available to respond to the issue",
+   "It shows which analysts opened the issue and how long they took",
+   "It shows the scheduled XQL queries in the tenant"
+  ],
+  "why": "La pestaña Executions muestra la cadena de procesos (padre, hijo, etc.) que llevó al issue. Así el analista ve cómo empezó el ataque y qué se ejecutó después."
+ },
+ "kc-e43a33e7f6": {
+  "wEn": [
+   "To install content packs and integrations from the Marketplace",
+   "To configure the prevention policies applied to endpoints",
+   "To review the connection status of the agents"
+  ],
+  "why": "La War Room es el espacio del Case donde ejecutas comandos y colaboras por ChatOps. Instalar packs se hace en el Marketplace, no en la War Room."
+ },
+ "kc-b013b9503f": {
+  "wEn": [
+   "XML",
+   "CSV",
+   "YAML"
+  ],
+  "why": "Los datos de contexto se guardan en formato JSON, con pares clave-valor. Por eso los playbooks los leen con rutas como Key.Subkey."
+ },
+ "kc-8f962747d8": {
+  "wEn": [
+   "Licenses War Room",
+   "Endpoints War Room",
+   "Reports War Room"
+  ],
+  "why": "Cortex tiene una War Room por issue (y por caso) para registrar comandos, notas y resultados de la investigación. No existen War Rooms de licencias, endpoints o informes."
+ },
+ "kc-a3964ab6b7": {
+  "wEn": [
+   "Store analysts' passwords",
+   "Define the order of prevention policies",
+   "Encrypt agent communications"
+  ],
+  "why": "El context data guarda en formato estructurado los datos del issue y las salidas de los comandos, para que el playbook y otras tareas los reutilicen. No guarda contraseñas ni define políticas."
+ },
+ "kc-ef49f54a81": {
+  "wEn": [
+   "In the agent settings menu",
+   "At the top of the Query Center",
+   "In the default dashboard"
+  ],
+  "why": "La CLI para ejecutar comandos y scripts está en la parte inferior de la War Room del case. El Query Center es para XQL, no para comandos."
+ },
+ "kc-d38da4efea": {
+  "wEn": [
+   "@",
+   "/",
+   "#"
+  ],
+  "why": "En la CLI de la War Room o del Playground, los comandos y scripts de automatización empiezan con ! (por ejemplo, !ip). La barra / se usa para comandos del sistema, no para scripts."
+ },
+ "kc-26d630550e": {
+  "wEn": [
+   "All cases share a single Case War Room.",
+   "Only critical cases have a War Room.",
+   "The Case War Room is created manually in each case."
+  ],
+  "why": "Cada Case activo tiene su propia War Room, creada sola. No se comparte entre Cases ni depende de la severidad."
+ },
+ "kc-b38b6e8d72": {
+  "wEn": [
+   "The local time zone of each endpoint",
+   "The time zone of the investigating analyst",
+   "The time zone of the company headquarters"
+  ],
+  "why": "UTC es igual en todo el mundo y no cambia con el horario de verano. Así todos los eventos quedan en una sola línea de tiempo, aunque vengan de países distintos."
+ },
+ "kc-643bf4370d": {
+  "wEn": [
+   "Hunt collection",
+   "Agent support file",
+   "Malware scan"
+  ],
+  "why": "Una Triage collection recoge información detallada de endpoints concretos, como listados de archivos y registry hives. Una Hunt collection busca artefactos en muchos endpoints a la vez, no un análisis profundo de pocos."
+ },
+ "kc-aedf660683": {
+  "wEn": [
+   "Another investigation with the same name already exists",
+   "The endpoints you want to investigate are connected",
+   "The XQL query has a syntax error"
+  ],
+  "why": "Si no ves la opción para crear una investigación, lo más probable es que tu rol no tenga permisos de Forensics de view o edit. Un nombre repetido o un endpoint conectado no ocultan el botón."
+ },
+ "kc-c129c68e10": {
+  "wEn": [
+   "Take screenshots of each results table",
+   "Leave the investigation open indefinitely",
+   "Copy the data manually into the case War Room"
+  ],
+  "why": "Los datos forenses de una recopilación se guardan con los iconos de descarga o exportación. Así quedan completos para retención o análisis offline; las capturas pierden datos."
+ },
+ "kc-cdda46339d": {
+  "wEn": [
+   "Bring Your Own Key encryption (BYOK)",
+   "Peer-to-Peer Distribution (P2P)",
+   "Data Source Onboarder"
+  ],
+  "why": "SBAC (Scope-Based Access Control) permite limitar qué puede ver y hacer cada usuario según su ámbito. Si no está activado, no puedes definir esos permisos por usuario. BYOK es para cifrado, no para permisos."
+ },
+ "kc-7f30084cce": {
+  "wEn": [
+   "The Schema, XQL Helper and Query Library tabs.",
+   "The IOC, BIOC and Correlation tabs.",
+   "The Layout, Filters and Columns tabs."
+  ],
+  "why": "Issues, Timeline y Key Assets and Artifacts resumen la investigación: alertas marcadas, línea de tiempo y endpoints, usuarios o malware clave. Las otras pestañas son de consultas o reglas."
+ },
+ "kc-d4b7f21d2e": {
+  "wEn": [
+   "It is deleted at once with all collected data, and only technical support can recover it in the next 7 days.",
+   "It moves to \"archived\" status and is kept forever in read-only mode, with no option to reopen or delete it.",
+   "It becomes read-only and is deleted after 30 days, with no option to reopen it."
+  ],
+  "why": "Al cerrarla, la investigación queda en estado \"closed pending\" durante 24 horas. En ese plazo puedes reabrirla; después se elimina sola."
+ },
+ "kc-14e0f1efa1": {
+  "wEn": [
+   "The severity level the analyst assigned to each collected artifact",
+   "The WildFire verdict for each file: benign, grayware or malware",
+   "Whether the endpoint is connected, disconnected or isolated"
+  ],
+  "why": "En la lista de acciones de la colección, Status indica si la acción se ingirió y si terminó bien, falló o se agotó su tiempo. No muestra veredictos de WildFire ni el estado de conexión del endpoint."
+ },
+ "kc-52c9628f14": {
+  "wEn": [
+   "Delete the file from the endpoint and rerun the Hunt collection to confirm it no longer appears in the results",
+   "Close the investigation so the other analysts get a notification with the finding",
+   "Isolate the endpoint from Action Center so the finding is highlighted"
+  ],
+  "why": "Con clic derecho y \"add to investigation timeline\" el hallazgo queda marcado con una etiqueta en la línea de tiempo que comparten los analistas. Borrar el archivo destruye evidencia y aislar el endpoint no resalta nada."
+ },
+ "kc-ebc9a0fdd3": {
+  "wEn": [
+   "Triage collection",
+   "Support file collection",
+   "License collection"
+  ],
+  "why": "Una hunt collection busca un artefacto o actividad concreta en muchos hosts a la vez para ver dónde y cuándo ocurrió. La triage collection, en cambio, recoge a fondo pocos equipos."
+ },
+ "kc-97cbd290de": {
+  "wEn": [
+   "Completely removes the need for analysts.",
+   "Reduces the amount of security data collected.",
+   "Replaces physical endpoints with virtual machines."
+  ],
+  "why": "Cortex XSIAM junta SIEM, EDR, SOAR y otras herramientas en una sola plataforma. Pagar y mantener menos productos baja los costos. No elimina a los analistas: automatiza parte de su trabajo."
+ },
+ "kc-bcdb30cc5b": {
+  "wEn": [
+   "Keeps a daily backup of the affected computers",
+   "Limits how many users can see each incident",
+   "Closes incidents that have had no activity for days"
+  ],
+  "why": "Unir datos de muchas fuentes en una sola historia le ahorra al analista buscar y correlacionar a mano. Eso es lo que más baja el tiempo de investigación."
+ },
+ "kc-b69c3a1722": {
+  "wEn": [
+   "Inventory of office hardware",
+   "Design of the company wireless network",
+   "Purchase and renewal of software licenses"
+  ],
+  "why": "Automatizar la respuesta al phishing ahorra mucho trabajo repetitivo al SOC, porque es una de las alertas más frecuentes. Las otras opciones no son tareas de seguridad."
+ },
+ "kc-e8b2b6de0e": {
+  "wEn": [
+   "Having very little data to review each day",
+   "Finding analysts who work without tools",
+   "Receiving only real, well-explained alerts"
+  ],
+  "why": "Con herramientas tradicionales, los datos quedan repartidos en silos y el analista debe revisarlos a mano para encontrar amenazas. El problema real es el exceso de datos y alertas, no la falta.",
+  "qEn": "Which statement describes the main challenge most Security Operations Centers (SOCs) face when using traditional SOC tools?",
+  "aEn": "Manually sorting through multiple data silos to identify threats"
+ },
+ "kc-92e123d479": {
+  "wEn": [
+   "It writes reports for management on its own and decides the security team's budget for next year",
+   "It replaces analysts in every decision, including high-level ones, so nobody has to review incidents",
+   "It translates alerts into several languages for international teams"
+  ],
+  "why": "El ML y la IA de XSIAM reconocen patrones en grandes volúmenes de datos ingeridos y dejan al analista las decisiones importantes. No reemplazan al analista, lo apoyan."
+ },
+ "kc-cffb7640be": {
+  "wEn": [
+   "Buying licenses, opening support cases and downloading firewall software",
+   "Developing custom apps, testing them and publishing them to the company cloud",
+   "Storing device backups and restoring them after an attack"
+  ],
+  "why": "En la consola de Cortex se investigan incidentes, se gestionan políticas, se actualizan agentes y se generan informes. Licencias y descargas se manejan en el Customer Support Portal."
+ },
+ "kc-bc3018a6a6": {
+  "wEn": [
+   "Write XQL queries, schedule them and save the results to datasets to share with the team.",
+   "Analyze suspicious files in an isolated environment and return a verdict.",
+   "Run playbooks, isolate endpoints and respond to security incidents."
+  ],
+  "why": "El Customer Support Portal (CSP) es el portal de cuenta: usuarios, permisos, casos de soporte y activos como licencias y tenants. Las consultas XQL y los playbooks se manejan en la consola de Cortex, no en el CSP."
+ },
+ "kc-0b8b5c9d5f": {
+  "wEn": [
+   "Query Center",
+   "WildFire",
+   "Broker VM"
+  ],
+  "why": "Cortex Gateway es el portal donde se activan y administran los tenants nuevos. Broker VM recoge logs en tu red; no activa instancias."
+ },
+ "kc-f77481e553": {
+  "wEn": [
+   "Collecting logs from local network devices and sending them to Cortex.",
+   "Analyzing unknown files in a sandbox and issuing verdicts.",
+   "Building, testing and scheduling analysts' XQL queries."
+  ],
+  "why": "Cortex Gateway es el portal central para activar instancias y gestionar roles con RBAC. Recoger registros locales es tarea de la Broker VM, y el sandbox es WildFire."
+ },
+ "kc-e334b68944": {
+  "wEn": [
+   "Stateful",
+   "Connection-oriented",
+   "Peer-to-peer (P2P)"
+  ],
+  "why": "En un protocolo stateless, como HTTP, cada solicitud viaja sola y el servidor no recuerda las anteriores. Un protocolo stateful sí guarda el estado de la sesión."
+ },
+ "kc-b1a05eaf81": {
+  "wEn": [
+   "WildFire and AutoFocus",
+   "Broker VM and Cytool",
+   "Marketplace and Playground"
+  ],
+  "why": "Los permisos de instance admin se asignan en Cortex Gateway y dentro de la consola de la instancia. WildFire, Broker VM o Marketplace no gestionan roles de usuario."
+ },
+ "kc-9e89563b0e": {
+  "wEn": [
+   "Investigate cases, issues and artifacts, and assign them to analysts",
+   "Isolate endpoints, terminate processes and quarantine files",
+   "Create dashboards, widgets and reports"
+  ],
+  "why": "El Customer Support Portal sirve para casos de soporte, licencias y descargas de software. Investigar y responder a amenazas se hace en la consola de Cortex, no en el CSP."
+ },
+ "kc-f69fc77ccf": {
+  "wEn": [
+   "The Customer Support Portal, email and support chat.",
+   "The endpoint agent, WildFire and the Broker VM.",
+   "The firewall, Panorama and GlobalProtect."
+  ],
+  "why": "Los usuarios trabajan con su instancia de tres formas: la consola web, la API y las integraciones con otras herramientas. El agente y la Broker VM recogen datos, pero no son formas de manejar la instancia."
+ },
+ "kc-af525fef72": {
+  "wEn": [
+   "Having the agent installed on the analyst's computer",
+   "Having created at least one XQL query",
+   "Having an active Broker VM"
+  ],
+  "why": "Para entrar a un tenant primero necesitas acceso en Cortex Gateway, donde se gestionan usuarios y tenants. El agente o la Broker VM no dan acceso a la consola."
+ },
+ "kc-08d076d756": {
+  "wEn": [
+   "Detecting network threats and blocking malicious files.",
+   "Storing logs sent by on-premises firewalls.",
+   "Distributing agent content updates."
+  ],
+  "why": "Cortex Gateway sirve para activar instancias y administrar los roles de usuario con RBAC. No detecta amenazas ni guarda registros."
+ },
+ "kc-d25e40f895": {
+  "wEn": [
+   "https://wildfire.paloaltonetworks.com",
+   "https://docs-cortex.paloaltonetworks.com",
+   "https://live.paloaltonetworks.com"
+  ],
+  "why": "Los tenants se ven y activan en Cortex Gateway, en cortex-gateway.paloaltonetworks.com. Las otras direcciones son WildFire, la documentación y la comunidad LIVE."
+ },
+ "kc-0db15531d3": {
+  "wEn": [
+   "Managing support cases, renewing licenses, downloading firewall software and registering devices bought from Palo Alto Networks",
+   "Analyzing unknown files in an isolated environment and returning a verdict to the agent, the firewall and other products",
+   "Collecting logs from the local network and forwarding them to Cortex over a secure connection"
+  ],
+  "why": "La consola de administración es donde navegas por dashboards, informes, incidentes, reglas de detección, activos y endpoints. Analizar archivos es tarea de WildFire y reenviar registros es tarea de Broker VM."
+ },
+ "kc-b5691d6661": {
+  "wEn": [
+   "Filters",
+   "Schema",
+   "Timeline"
+  ],
+  "why": "En la pestaña Layout de una tabla eliges qué columnas mostrar u ocultar. Filters reduce las filas, no las columnas."
+ },
+ "kc-76d0464440": {
+  "wEn": [
+   "By uploading an image from the computer.",
+   "By creating an exclusion rule.",
+   "By requesting it in the Customer Support Portal."
+  ],
+  "why": "Un widget personalizado se basa en una consulta XQL: la creas, eliges cómo mostrar el resultado y la guardas como widget. Después lo agregas al dashboard."
+ },
+ "kc-400dc83065": {
+  "wEn": [
+   "Limits the number of XQL queries per day",
+   "Defines how many endpoints can be isolated",
+   "Sets the duration of scheduled reports"
+  ],
+  "why": "Allowed Sessions limita desde qué direcciones IP o dominios pueden iniciar sesión los usuarios. Es un ajuste de seguridad de sesión, no de consultas ni de endpoints."
+ },
+ "kc-a6459d80a4": {
+  "wEn": [
+   "Query Center",
+   "Cases",
+   "All Endpoints"
+  ],
+  "why": "Al abrir la consola de Cortex, la primera página que ves es el Dashboard. Las demás páginas se abren desde el menú."
+ },
+ "kc-d5549d8ec6": {
+  "wEn": [
+   "Saving the page as a widget",
+   "Creating a scheduled query",
+   "Marking the page as a starred issue"
+  ],
+  "why": "Al agregar una página a Favorites, aparece como acceso directo en el panel de navegación. Un widget o una consulta programada no crean atajos de menú."
+ },
+ "kc-ab29f88e63": {
+  "wEn": [
+   "Changing the user's role so fewer rows are shown",
+   "Exporting the table, editing it and importing it again",
+   "Deleting the unwanted rows from the dataset"
+  ],
+  "why": "En las tablas de la consola puedes hacer pivot desde el valor de una celda para filtrar por ese dato al instante. Cambiar el rol o borrar filas del dataset no son formas de filtrar."
+ },
+ "kc-6915a379af": {
+  "wEn": [
+   "Script Library",
+   "Detection rules",
+   "Action Center"
+  ],
+  "why": "La Widget Library es parte de Dashboards & Reports: de ahí salen los widgets que armas en tus paneles. Action Center pertenece a la respuesta, no a los informes."
+ },
+ "kc-aa77c66c64": {
+  "wEn": [
+   "IOC rules",
+   "Prevention profiles",
+   "Cytool commands"
+  ],
+  "why": "Los widgets nuevos se crean a partir de consultas XQL, que entregan los datos del gráfico o la tabla. Las reglas IOC y los perfiles de prevención sirven para detectar y proteger, no para crear widgets."
+ },
+ "kc-1085dacf5f": {
+  "wEn": [
+   "Widget Library",
+   "Dashboard Manager",
+   "Query Center"
+  ],
+  "why": "Las plantillas de informes se editan en Reports Templates. La Widget Library solo guarda los widgets que luego pones en la plantilla."
+ },
+ "kc-ff581a10ec": {
+  "wEn": [
+   "Widget Library",
+   "Report Templates",
+   "Action Center"
+  ],
+  "why": "En Dashboard Manager gestionas los dashboards y eliges cuál es el predeterminado. Widget Library solo guarda los widgets que pones dentro de ellos."
+ },
+ "kc-e0fd36e3ab": {
+  "wEn": [
+   "Widget Library",
+   "Report Templates",
+   "Dashboard Manager"
+  ],
+  "why": "En Reports ves los informes que ya se ejecutaron. Report Templates sirve para diseñar informes, y la Widget Library guarda los widgets que los componen."
+ },
+ "kc-ddf9c46279": {
+  "wEn": [
+   "Report template",
+   "Reports",
+   "Detection Rules"
+  ],
+  "why": "Los widgets personalizados se crean y editan en Widget Library; después se agregan a dashboards o informes. Las plantillas de informes usan widgets, pero no los editan."
+ },
+ "kc-9f8c189efd": {
+  "wEn": [
+   "Action Center",
+   "Policy rules",
+   "Script Library"
+  ],
+  "why": "Los Dashboards reúnen widgets que resumen datos de endpoints en gráficos o tablas. El Action Center muestra acciones de respuesta, no resúmenes gráficos."
+ },
+ "kc-8b9c0bb998": {
+  "wEn": [
+   "End users",
+   "Internet service providers",
+   "The product developers"
+  ],
+  "why": "Las normas de cumplimiento las verifican auditores certificados, que revisan si la organización cumple los controles exigidos. Ni los usuarios ni el fabricante pueden certificar ese cumplimiento."
+ },
+ "kc-833141a300": {
+  "wEn": [
+   "Query Center",
+   "Cortex Gateway",
+   "War Room"
+  ],
+  "why": "El contenido de compliance viene en content packs, y esos se descargan del Marketplace. Cortex Gateway gestiona tenants, no contenido."
+ },
+ "kc-744c75898f": {
+  "wEn": [
+   "More licenses, better support and discounts",
+   "Device reboots, loss of Wi-Fi and schedule changes",
+   "New employees, more offices and a bigger budget"
+  ],
+  "why": "No cumplir la normativa puede traer multas, cárcel para los responsables y la salida forzosa de directivos. Las demás opciones no son sanciones."
+ },
+ "kc-85c1697b33": {
+  "wEn": [
+   "Number of employees with system access",
+   "Countries where the company has offices",
+   "Number of endpoints with the agent installed"
+  ],
+  "why": "PCI DSS clasifica a los comercios por cuántas transacciones con tarjeta procesan al año, y ese nivel define cuán estricta es la auditoría. Empleados, países o endpoints no cambian el nivel."
+ },
+ "kc-0e051aee5c": {
+  "wEn": [
+   "False"
+  ],
+  "why": "Es verdadero: cada auditor fija qué evidencia acepta, y lo reunido para uno puede no servirle a otro. Por eso conviene preparar la evidencia según el auditor y la norma.",
+  "qEn": "True or false? The auditor determines what evidence is acceptable, and evidence collected for one auditor may not meet the needs of another.",
+  "aEn": "True"
+ },
+ "kc-8970a8a333": {
+  "wEn": [
+   "Live Terminal",
+   "Query Center",
+   "Playground"
+  ],
+  "why": "Según el material del curso, ese formulario para pedir informes de cumplimiento de seguridad sobre Palo Alto Networks está en el Enterprise Portal. Las demás opciones son herramientas de la consola, no portales de cliente."
+ },
+ "kc-b858ca4e7b": {
+  "wEn": [
+   "Ethical hackers",
+   "Cloud providers",
+   "End users"
+  ],
+  "why": "Los auditores certificados revisan y validan que se cumplan las normas. Los hackers éticos prueban la seguridad, pero no certifican el cumplimiento."
+ },
+ "kc-68c780859c": {
+  "wEn": [
+   "Next-generation firewalls",
+   "Scheduled XQL queries",
+   "WildFire sensors"
+  ],
+  "why": "CIE usa agentes de Windows instalados en tu red local para conectarse a los controladores de dominio. Desde ahí envía los datos de Active Directory a la instancia en la nube."
+ },
+ "kc-d4ad2d67b3": {
+  "wEn": [
+   "By user seniority and working hours",
+   "By device brand and model",
+   "By number of queries run"
+  ],
+  "why": "SBAC limita lo que ve cada usuario según el área funcional de la consola y el ámbito asignado, por ejemplo un grupo de endpoints."
+ },
+ "kc-2958db5075": {
+  "wEn": [
+   "Write a correlation rule",
+   "Isolate all new endpoints",
+   "Download the Broker VM logs"
+  ],
+  "why": "El Instance Administrator configura el tenant, y una tarea central es asignar roles de Cortex a las cuentas de usuario. Escribir reglas o aislar endpoints son tareas de operación, no de configuración del tenant."
+ },
+ "kc-1389c85947": {
+  "wEn": [
+   "Broker VM",
+   "Cytool",
+   "WildFire"
+  ],
+  "why": "Cortex Gateway administra roles y permisos de todas las instancias Cortex vinculadas a la misma cuenta CSP. Broker VM recoge datos, Cytool es una herramienta del agente y WildFire analiza archivos."
+ },
+ "kc-34358dfe4b": {
+  "wEn": [
+   "WildFire",
+   "Marketplace",
+   "Network Mapper"
+  ],
+  "why": "Cloud Identity Engine (CIE) es el servicio regional que sincroniza usuarios, grupos y unidades organizativas desde el directorio hacia Cortex. WildFire analiza archivos, no identidades."
+ },
+ "kc-d6cebede04": {
+  "wEn": [
+   "They must be in different regions so the data always has a backup copy.",
+   "They can be in any region, with no restrictions or effect on the data.",
+   "They must be in the region where the support team works."
+  ],
+  "why": "La instancia de Cortex y sus servicios asociados se despliegan en la misma región elegida. Así los datos se quedan en esa región, como piden muchas normas de residencia de datos."
+ },
+ "kc-b2751847a1": {
+  "wEn": [
+   "Passwords",
+   "MAC addresses",
+   "XQL queries"
+  ],
+  "why": "En SBAC el alcance (scope) de cada usuario se define con tags. Así el usuario solo ve los endpoints, Cases e issues que tienen esas etiquetas."
+ },
+ "kc-e2081008fd": {
+  "wEn": [
+   "Cortex Copilot works offline and without a tenant.",
+   "Cortex Copilot fully replaces SOC analysts.",
+   "Cortex Copilot ignores user permissions when it answers."
+  ],
+  "why": "Cortex Copilot está conectado al backend de Cortex XSIAM, así que responde con los datos reales de tu tenant. Un asistente LLM genérico no tiene ese acceso."
+ },
+ "kc-ca1020f10d": {
+  "wEn": [
+   "The Help Center deletes conversations at the end of each session, and the user needs to keep them in the tenant for audits",
+   "The Help Center only answers in English, even if the tenant is set to another language",
+   "The Help Center uses the storage reserved for tenant logs"
+  ],
+  "why": "En regiones donde Cortex Copilot no está disponible, los prompts pueden procesarse fuera de la región del tenant. Quien necesita que sus datos no salgan de una región desactiva esas funciones."
+ },
+ "kc-b0f4a5722b": {
+  "wEn": [
+   "None: Copilot runs actions automatically as soon as it suggests them",
+   "An administrator must approve each action Copilot proposes by email",
+   "The endpoint must be isolated and the action must be scheduled in advance"
+  ],
+  "why": "Copilot solo ejecuta una acción si el usuario la confirma y si su rol RBAC en XSIAM le permite hacerla. Nunca actúa por su cuenta sin esa confirmación."
+ },
+ "kc-ea7b0b3a41": {
+  "wEn": [
+   "Buy, Install and Uninstall",
+   "Create, Copy and Paste",
+   "Filter, Sort and Group"
+  ],
+  "why": "Cortex Copilot sugiere acciones en tres categorías: Investigate, Respond y Navigate. Filtrar u ordenar son acciones de tabla, no categorías de Copilot."
+ },
+ "kc-486f660f1a": {
+  "wEn": [
+   "Cortex Copilot can close high-severity incidents on its own, without any analyst reviewing them or getting notified first.",
+   "Cortex Copilot can install the agent on network devices that are not protected yet.",
+   "Cortex Copilot can extend the log retention period when it detects an incident."
+  ],
+  "why": "Cortex Copilot es un asistente de IA: puede escribir consultas XQL a partir de una pregunta en lenguaje natural. Eso acelera la investigación. No cierra incidentes solo ni instala agentes."
+ },
+ "kc-853cb9963e": {
+  "wEn": [
+   "XQL query generation",
+   "Incident summary",
+   "Console navigation"
+  ],
+  "why": "En regiones no compatibles, el acceso al Help Center mediante chat viene deshabilitado por defecto. El usuario puede activarlo o desactivarlo manualmente."
+ },
+ "kc-79e86b42b8": {
+  "wEn": [
+   "By downloading the Cortex Copilot daily report from the company's Customer Support Portal.",
+   "By typing a Cortex Copilot command in a Live Terminal session.",
+   "By creating a Cortex Copilot query on the Scheduled Queries page."
+  ],
+  "why": "El Daily Recap aparece dentro del panel de Cortex Copilot, que se abre con su botón en la interfaz de XSIAM. No se descarga ni se pide con comandos."
+ },
+ "kc-ccacdb216a": {
+  "wEn": [
+   "WildFire and the Broker VM",
+   "Cytool and Live Terminal",
+   "Marketplace and Playground"
+  ],
+  "why": "Para el cifrado, Cortex agrupa los servicios que guardan datos del tenant en dos: BigQuery y otros servicios. WildFire o el Broker VM no son esos grupos de cifrado.",
+  "aEn": "BigQuery and other services"
+ },
+ "kc-89152a3eb6": {
+  "wEn": [
+   "2048-bit asymmetric key, Base64-encoded",
+   "Password of at least 12 characters, in plain text",
+   "Signed X.509 certificate, in PEM format"
+  ],
+  "why": "Para BYOK la clave debe ser simétrica, de 32 bytes, sin codificar y en formato binario. Una clave Base64 o un certificado PEM están codificados, por eso no sirven."
+ },
+ "kc-7cf5043311": {
+  "wEn": [
+   "Removes the need for external audits",
+   "Shares keys across all customers",
+   "Disables encryption to speed up queries"
+  ],
+  "why": "Con BYOK la organización usa su propia clave, puede rotarla y deja registros de auditoría. Eso ayuda a cumplir normas; no elimina auditorías ni desactiva el cifrado."
+ },
+ "kc-07c9920607": {
+  "wEn": [
+   "It has no effect until the following month.",
+   "It only prevents creating new users.",
+   "It decrypts the data and makes it public."
+  ],
+  "why": "Con BYOK, tus claves cifran los datos del tenant. Si desactivas las claves, Cortex ya no puede leer esos datos y el tenant queda inaccesible e inoperativo."
+ },
+ "kc-dd9fbe3a57": {
+  "wEn": [
+   "1",
+   "5",
+   "10"
+  ],
+  "why": "BYOK usa dos claves: una para BigQuery y otra para el resto de servicios del tenant. Se podría usar una sola para ambos, pero se recomienda generar dos claves separadas por seguridad."
+ },
+ "kc-66ee1661c1": {
+  "wEn": [
+   "By copying the keys to every endpoint.",
+   "By sending the keys by encrypted email.",
+   "By deleting all logs every day."
+  ],
+  "why": "Con BYOK la organización guarda sus propias claves en un KMS dedicado. Así controla quién puede descifrar sus datos y reduce el riesgo externo."
+ },
+ "kc-a9f534ea4d": {
+  "wEn": [
+   "It reduces license costs",
+   "It speeds up XQL queries",
+   "It removes the need to install agents"
+  ],
+  "why": "Con BYOK la organización usa y rota sus propias claves de cifrado, así controla quién puede leer sus datos. Eso pide la regulación; BYOK no baja costos ni acelera consultas."
+ },
+ "kc-680231fc06": {
+  "wEn": [
+   "A model where all customers share the same data and users in a single tenant with no separation",
+   "A feature that splits a single endpoint into several independent virtual machines",
+   "A license type that prevents managing more than one tenant at a time"
+  ],
+  "why": "Multitenancy permite que un tenant principal (parent) gestione las operaciones de seguridad de uno o más child tenants. Cada tenant mantiene sus datos separados; no se mezclan en uno solo."
+ },
+ "kc-1275d5b46d": {
+  "wEn": [
+   "It is an agent installed on each child tenant",
+   "It is a dataset that stores logs from both tenants",
+   "It is a playbook that runs on the parent tenant"
+  ],
+  "why": "Cortex Gateway es la página web desde donde se inicia el emparejamiento de tenants. No es un agente ni un dataset."
+ },
+ "kc-b26e78b448": {
+  "wEn": [
+   "A small store with a single office.",
+   "A home user with a single computer.",
+   "A hardware manufacturer with no security team."
+  ],
+  "why": "Un parent tenant sirve para administrar varios child tenants desde un solo lugar. Eso es justo lo que necesita un MSSP, que da servicio de seguridad a muchos clientes."
+ },
+ "kc-252e8c2d00": {
+  "wEn": [
+   "The child tenant administrator can view and edit the data of all other child tenants in the company.",
+   "The child tenant administrator can delete the main tenant without approval.",
+   "The main tenant administrator cannot change anything in the child tenants."
+  ],
+  "why": "En multi-tenant el tenant principal administra a sus tenants secundarios, por ejemplo sus roles de usuario. Un tenant secundario no ve a los otros ni controla al principal."
+ },
+ "kc-6f155bd326": {
+  "wEn": [
+   "It forces each subsidiary to buy, activate and renew its own licenses separately every year.",
+   "It removes the data limit each subsidiary can ingest.",
+   "It lets subsidiaries use Cortex XSIAM without any license."
+  ],
+  "why": "Con la licencia central, los administradores reparten esa licencia entre las filiales y la ajustan cuando cambian las necesidades. No elimina los límites de ingesta."
+ },
+ "kc-071bcfe239": {
+  "wEn": [
+   "The area disappears from the child tenant's console",
+   "The child tenant is deactivated",
+   "The child tenant becomes the parent"
+  ],
+  "why": "Cuando el tenant principal administra una configuración, el tenant secundario todavía la ve, pero en modo solo lectura. No desaparece ni se desactiva el tenant."
+ },
+ "kc-13981e6ad7": {
+  "wEn": [
+   "Support cases, license contracts, invoices and software downloads from the customer portal",
+   "Personal notes, console language, time zone and color theme",
+   "User passwords, email accounts and Active Directory permissions"
+  ],
+  "why": "Desde el parent tenant se pueden enviar configuraciones de seguridad a los child tenants: reglas BIOC, alert policies, perfiles de prevención y listas allow/block. Preferencias personales o contraseñas no se heredan."
+ },
+ "kc-e0e370c61c": {
+  "wEn": [
+   "Severity",
+   "Event_type",
+   "Agent_version"
+  ],
+  "why": "Al consultar varios child tenants se puede agregar el campo Tenant para saber de qué tenant viene cada fila. Severity o Event_type no indican el origen."
+ },
+ "kc-b28955b744": {
+  "wEn": [
+   "Active or archived",
+   "Public or private",
+   "Critical or informational"
+  ],
+  "why": "Desde el parent tenant, cada configuración de un child tenant puede ser managed (la controla el parent) o unmanaged (la controla el propio child)."
+ },
+ "kc-48984878f4": {
+  "wEn": [
+   "Only the number of available licenses",
+   "Users' emails, calendars and documents",
+   "Only the reports that the child tenant sends by email"
+  ],
+  "why": "El tenant padre puede ver los datos de seguridad de sus hijos: incidentes, alertas, causality, consultas y forense. No ve correos ni documentos de los usuarios."
+ },
+ "kc-dd8078b4e6": {
+  "wEn": [
+   "Storing endpoint backups.",
+   "Selling licenses to the child tenants.",
+   "Analyzing files instead of WildFire."
+  ],
+  "why": "El parent tenant supervisa y gestiona las operaciones de sus child tenants desde un solo lugar, por ejemplo contenido y políticas compartidas."
+ },
+ "kc-766873a3a4": {
+  "wEn": [
+   "Dataset",
+   "Function",
+   "Comment"
+  ],
+  "why": "Una consulta XQL es una cadena de stages separadas por |, como filter o fields, y cada una refina los datos. Un dataset es la fuente de datos, no el paso que la filtra."
+ },
+ "kc-2a0c11e98c": {
+  "wEn": [
+   "endpoints",
+   "correlations_auditing",
+   "host_inventory"
+  ],
+  "why": "xdr_data es el dataset principal de XQL: guarda la telemetría de los endpoints y es el dataset por defecto si no indicas otro. Los demás son datasets más específicos."
+ },
+ "kc-a21f1989bd": {
+  "wEn": [
+   "License presets",
+   "User presets",
+   "Policy presets"
+  ],
+  "why": "Los story presets ordenan campos en esquemas o narrativas comunes para contar qué pasó. Los otros tipos no son presets de XQL."
+ },
+ "kc-1f5f62097e": {
+  "wEn": [
+   "Schedule agent updates",
+   "Design the console pages",
+   "Encrypt communications between endpoints"
+  ],
+  "why": "XQL es el lenguaje de consulta de Cortex. Sirve para buscar, filtrar y transformar los datos de seguridad guardados en los datasets."
+ },
+ "kc-c20712b386": {
+  "wEn": [
+   "Converts queries into playbooks",
+   "Translates queries into other languages",
+   "Deletes queries every 24 hours"
+  ],
+  "why": "El Query Center reúne las consultas XQL ejecutadas: puedes ver resultados, volver a correrlas y programarlas. No crea playbooks ni borra consultas solo."
+ },
+ "kc-79777dfaa1": {
+  "wEn": [
+   "Backups",
+   "License management",
+   "Dashboard design"
+  ],
+  "why": "En threat hunting el analista usa XQL para buscar en los datos señales de amenazas que aún no generaron alertas."
+ },
+ "kc-c216d84df8": {
+  "wEn": [
+   "Action Center",
+   "Policy Management",
+   "Causality View"
+  ],
+  "why": "En el Query Builder escribes, ejecutas, guardas y programas consultas XQL. El Action Center sigue acciones sobre endpoints y la Causality View muestra la cadena de procesos."
+ },
+ "kc-9f17e7125c": {
+  "wEn": [
+   "It is a stage",
+   "It is a dataset",
+   "It is an aggregation function"
+  ],
+  "why": "«in» compara un campo con una lista de valores, así que es un operador dentro de filter. La etapa en esa línea es filter, no «in»."
+ },
+ "kc-441b876cbd": {
+  "wEn": [
+   "The query has more than three stages.",
+   "The query uses the xdr_data dataset.",
+   "The query has already run once."
+  ],
+  "why": "El botón de ejecutar se desactiva cuando la consulta tiene errores de sintaxis. Usar xdr_data o muchas etapas es válido."
+ },
+ "kc-a139cd7a4c": {
+  "wEn": [
+   "Settings > Agent Settings",
+   "Endpoints > Policy Management",
+   "Dashboards > Widget Library"
+  ],
+  "why": "El Query Builder está en el menú Incident Response, porque se usa para investigar. Las rutas de Endpoints y Settings son para configurar agentes y políticas, no para consultar datos.",
+  "aEn": "Incident Response > Query Builder"
+ },
+ "kc-5001438222": {
+  "wEn": [
+   "#",
+   "--",
+   "%"
+  ],
+  "why": "En XQL el texto después de // es un comentario y el editor lo ignora. El -- es comentario en SQL, no en XQL."
+ },
+ "kc-4af5cf27df": {
+  "wEn": [
+   "Schema",
+   "Dataset",
+   "Preset"
+  ],
+  "why": "La sintaxis define la gramática del lenguaje: cómo se escriben y ordenan las etapas, funciones y operadores. Un dataset es solo la fuente de datos que consultas."
+ },
+ "kc-b510609e85": {
+  "wEn": [
+   "Copy and Paste",
+   "Isolate and Scan",
+   "Merge and Split"
+  ],
+  "why": "Una consulta se puede ejecutar ya con Run o dejar programada con Schedule. Isolate y Scan son acciones de respuesta sobre endpoints, no formas de ejecutar consultas.",
+  "aEn": "Run and Schedule Query"
+ },
+ "kc-1a540d0b26": {
+  "wEn": [
+   "limit",
+   "sort",
+   "comp"
+  ],
+  "why": "La etapa config ajusta parámetros de la consulta, como la sensibilidad a mayúsculas, por eso debe ir primero si se usa. limit, sort y comp trabajan sobre los datos ya leídos."
+ },
+ "kc-931a8543fe": {
+  "wEn": [
+   "fields",
+   "sort",
+   "alter"
+  ],
+  "why": "La etapa filter deja solo los registros que cumplen una condición. fields elige columnas y sort ordena; ninguna descarta filas."
+ },
+ "kc-f34fd7bd4b": {
+  "wEn": [
+   "filter",
+   "limit",
+   "dedup"
+  ],
+  "why": "La etapa fields elige qué campos aparecen como columnas en la tabla de resultados. filter elige filas, no columnas, y limit solo corta la cantidad de filas."
+ },
+ "kc-331ca74e43": {
+  "wEn": [
+   "It must be the last stage.",
+   "Right after the filter stage.",
+   "In any position."
+  ],
+  "why": "La etapa config ajusta cómo corre la consulta (por ejemplo, case_sensitive), así que va primero, antes de leer los datos. Ponerla después no tendría efecto sobre las etapas previas."
+ },
+ "kc-bcb5ca26b8": {
+  "wEn": [
+   "It sets how long the query is kept in the library before it is deleted.",
+   "It sets how many seconds the query can run before it is canceled.",
+   "It sets what time of day the results are emailed."
+  ],
+  "why": "El Timeframe limita la consulta a los registros de un período concreto, por ejemplo las últimas 24 horas. Así se evalúan menos datos."
+ },
+ "kc-738d2ed6e6": {
+  "wEn": [
+   "count()",
+   "ENUM",
+   "xdr_data"
+  ],
+  "why": "dataset es una stage de XQL: indica de qué dataset leer, como dataset = xdr_data. xdr_data es el nombre del dataset, no la stage, y count() es una función."
+ },
+ "kc-d9573e34e4": {
+  "wEn": [
+   "sort",
+   "limit",
+   "filter"
+  ],
+  "why": "La etapa fields deja solo los campos que nombras y descarta los demás campos y variables definidos antes. sort, limit y filter cambian filas, no columnas."
+ },
+ "kc-3731259d66": {
+  "wEn": [
+   "1",
+   "4",
+   "12"
+  ],
+  "why": "split corta el texto donde aparece \"2.\", que solo está en \"192.\". Quedan dos partes, \"19\" y \"168.1.20\", y array_length da 2."
+ },
+ "kc-c685c37836": {
+  "wEn": [
+   "Array",
+   "Boolean",
+   "Number"
+  ],
+  "why": "object_create() arma un objeto JSON a partir de pares nombre-valor. Para crear un array existe otra función, arraycreate()."
+ },
+ "kc-da78f49459": {
+  "wEn": [
+   "Regular expressions (regex)",
+   "CIDR notation for subnets",
+   "Base64 encoding"
+  ],
+  "why": "XQL tiene una forma corta propia, el syntactic sugar, para leer campos JSON, por ejemplo campo->clave. Es un atajo de json_extract; regex sirve para buscar patrones de texto."
+ },
+ "kc-0647838a70": {
+  "wEn": [
+   "A required parameter",
+   "A comment",
+   "The data type of the result"
+  ],
+  "why": "En la sinopsis de una función XQL, lo que va entre corchetes es opcional. Los parámetros obligatorios aparecen sin corchetes."
+ },
+ "kc-0b9420346e": {
+  "wEn": [
+   "lowercase() and uppercase()",
+   "len() and to_integer()",
+   "concat() and replace()"
+  ],
+  "why": "regextract() devuelve un array con todas las coincidencias del patrón, y split() corta un texto y devuelve un array con las partes. Las demás devuelven un texto o un número.",
+  "aEn": "regextract() and split()"
+ },
+ "kc-cd40aaccf2": {
+  "wEn": [
+   "alter ret = \"a\\\\b\"",
+   "alter ret = split(\"192.168.1.20\")",
+   "alter ret = len(concat(\"a\", \"b\"))"
+  ],
+  "why": "arraycreate() espera elementos del mismo tipo, y aquí mezcla cadenas (\"10\", \"20\") con un número (30), lo que falla al ejecutar. Las otras líneas son válidas.",
+  "aEn": "alter ret = arraycreate(\"10\", \"20\", 30)"
+ },
+ "kc-d5a4a553e0": {
+  "wEn": [
+   "root->B.D[1].E",
+   "root->B.F[0]",
+   "root->D.B[0].E"
+  ],
+  "why": "Se baja por root, luego B, luego D. D es un arreglo y su primer elemento, índice [0], tiene E = 30. El índice [1] apunta al 40."
+ },
+ "kc-df6ec1699a": {
+  "wEn": [
+   "root.D.B{} and json_extract_array(root, \"$.D.B{}\")",
+   "root.B.F{} and json_extract_array(root, \"$.B.F{}\")",
+   "root.E.D{} and json_extract_array(root, \"$.E.D{}\")"
+  ],
+  "why": "En el JSON, D está dentro de B, y B está dentro de root. Por eso la ruta correcta es root.B.D, tanto en notación con puntos como con json_extract_array. Las otras rutas cambian el orden o usan claves que no existen.",
+  "qEn": "Given root = {\"B\": {\"D\": [{\"E\": 30}, {\"E\": 40}], \"F\": [50, 60, 70]}}, which two expressions address the element D?",
+  "aEn": "root.B.D{} and json_extract_array(root, \"$.B.D{}\")"
+ },
+ "kc-4b56eafaf3": {
+  "wEn": [
+   "json_extract_scalar(root, \"$.B.F[1]\") and json_extract(root, \"$.B.F\")->[1]",
+   "json_extract_scalar(root, \"$.B.D[0]\") and json_extract(root, \"$.B.D\")->[0]",
+   "json_extract_scalar(root, \"$.F.B[0]\") and json_extract(root, \"$.F.B\")->[0]"
+  ],
+  "why": "El 50 está en la primera posición (índice 0) del arreglo F dentro de B. Las dos formas llegan a ese mismo valor: la ruta $.B.F[0] y el atajo ->[0]. El índice [1] sería el segundo valor.",
+  "qEn": "Given root = {\"B\": {\"D\": [{\"E\": 30}, {\"E\": 40}], \"F\": [50, 60, 70]}}, which two function calls can output the numeric value 50?",
+  "aEn": "json_extract_scalar(root, \"$.B.F[0]\") and json_extract(root, \"$.B.F\")->[0]"
+ },
+ "kc-a79ae0cc31": {
+  "wEn": [
+   "$.B.D[0].E",
+   "$.B.D[2].E",
+   "$.B.F[1]"
+  ],
+  "why": "Los arrays empiezan en 0. D[0].E vale 30 y D[1].E vale 40, así que la ruta correcta es $.B.D[1].E."
+ },
+ "kc-ff0dc20b2d": {
+  "wEn": [
+   "$.D.B[1].E",
+   "$.B.E[1].D",
+   "$.B.D.E[0]"
+  ],
+  "why": "Se entra en B, luego en la lista D, se toma el elemento [1] (el segundo, porque se cuenta desde 0) y se lee E, que vale 40. Las otras rutas cambian el orden de las claves o el índice.",
+  "qEn": "Given root = {\"B\": {\"D\": [{\"E\": 30}, {\"E\": 40}], \"F\": [50, 60, 70]}}, which JSON path reaches the value 40?",
+  "aEn": "$.B.D[1].E"
+ },
+ "kc-99b0c28d4b": {
+  "wEn": [
+   "root->D.B{}",
+   "root->F{}",
+   "root->B.D[0]"
+  ],
+  "why": "Con jsonObj->ruta{} traes un objeto JSON hijo, y B cuelga directo de root, así que root->B{} lo referencia. root->D.B{} busca B dentro de D, que es otra ruta."
+ },
+ "kc-9159e28985": {
+  "wEn": [
+   "root->B.F[3]",
+   "root->B.F[0]",
+   "root->B.D[2]"
+  ],
+  "why": "Los arreglos en XQL empiezan en 0, así que [2] es el tercer elemento de F, que vale 70. F[0] es el primero y F[3] queda fuera."
+ },
+ "kc-9b9c76d25a": {
+  "wEn": [
+   "A number with the count of matches.",
+   "A list with every row in the dataset.",
+   "A new field with the compared value."
+  ],
+  "why": "En un filter, el signo = compara dos valores y devuelve un booleano: verdadero o falso. La etapa filter deja solo las filas donde el resultado es verdadero."
+ },
+ "kc-8b91766b32": {
+  "wEn": [
+   "contains",
+   "~=",
+   "between"
+  ],
+  "why": "incidr revisa si una IPv4 cae dentro de un rango en formato CIDR, como 10.0.0.0/8. contains compara texto y ~= usa regex; ninguno entiende rangos de red."
+ },
+ "kc-3f1a16936f": {
+  "wEn": [
+   "!=",
+   "contains",
+   "incidr"
+  ],
+  "why": "En la etapa filter, = compara y devuelve verdadero o falso. En alter o fields, = asigna un valor a un campo. Por eso tiene dos funciones."
+ },
+ "kc-f8a94da367": {
+  "wEn": [
+   "like and between",
+   "starts_with and ends_with",
+   "is and isnt"
+  ],
+  "why": "in y or son operadores válidos de XQL: in compara con una lista de valores y or une condiciones. Las otras parejas vienen de otros lenguajes y no son operadores de XQL.",
+  "aEn": "in and or"
+ },
+ "kc-993e320a54": {
+  "wEn": [
+   "Array",
+   "String",
+   "Date"
+  ],
+  "why": "Casi todos los operadores XQL, como =, !=, in o contains, devuelven un Boolean (verdadero o falso). Por eso se usan en filter para decidir qué filas quedan."
+ },
+ "kc-f5d3b8afa4": {
+  "wEn": [
+   "limit",
+   "dataset",
+   "dedup"
+  ],
+  "why": "Los operadores (=, !=, >, contains, and, or) se usan sobre todo en la etapa filter para armar condiciones. limit y dedup no evalúan condiciones."
+ },
+ "kc-93dbc65cf8": {
+  "wEn": [
+   "=",
+   "in",
+   "!="
+  ],
+  "why": "En XQL, el operador ~= compara un texto con una expresión regular. El signo = solo busca un valor exacto, sin regex."
+ },
+ "kc-7ef13954ef": {
+  "wEn": [
+   "_severity and _status",
+   "_country and _city",
+   "_owner and _group"
+  ],
+  "why": "En modo Table, la tabla de resultados añade campos además de los pedidos: _time, _insert_time, _product y _vendor. De las opciones, solo _insert_time y _product están en esa lista.",
+  "aEn": "_insert_time and _product"
+ },
+ "kc-3008482cb5": {
+  "wEn": [
+   "Image and audio",
+   "JSON and file",
+   "Password and key"
+  ],
+  "why": "El histograma del menú Fields cuenta cuántas veces aparece cada valor de un campo. Solo funciona con campos que no son JSON ni arrays, por eso aplica a campos string y ENUM.",
+  "aEn": "String and ENUM"
+ },
+ "kc-e02cdf0f50": {
+  "wEn": [
+   "User, host and time",
+   "Severity, status and owner",
+   "Source, destination and port"
+  ],
+  "why": "El histograma del panel Fields resume un campo: cada valor, cuántas veces aparece y qué porcentaje representa. Las otras columnas serían campos de los datos, no del histograma."
+ },
+ "kc-af26fdd924": {
+  "wEn": [
+   "PDF and Word",
+   "XML and CSV",
+   "Map and calendar"
+  ],
+  "why": "En el modo avanzado de resultados cada registro se puede ver como árbol (Tree) o como JSON. PDF o CSV son formatos de exportación, no vistas de resultados.",
+  "aEn": "Tree and JSON"
+ },
+ "kc-eafd0cc745": {
+  "wEn": [
+   "Host and User",
+   "Severity and Status",
+   "Name and Owner"
+  ],
+  "why": "El modo Advanced resume cada fila en dos columnas: _Time y Event. Los demás campos quedan dentro de Event.",
+  "aEn": "_time and Event"
+ },
+ "kc-cb4f6023b7": {
+  "wEn": [
+   "Change the data stored in the original dataset.",
+   "Schedule the query to repeat every day.",
+   "Isolate the endpoint shown in each row."
+  ],
+  "why": "El modo Advanced muestra cada resultado como una entrada de log completa, fácil de copiar. Es solo una forma de ver los resultados: no cambia los datos del dataset."
+ },
+ "kc-f38be4986d": {
+  "wEn": [
+   "comp, sort and limit",
+   "join, union and comp",
+   "view, comp and dedup"
+  ],
+  "why": "XQLP, el XQL de las reglas de parsing, solo acepta etapas que trabajan fila por fila, como alter, fields y filter. Etapas como comp, join o union no están soportadas allí."
+ },
+ "kc-f3df29330a": {
+  "wEn": [
+   "Investigator and Threat Hunter",
+   "Read-only user and IT manager",
+   "Tier 1 analyst and external auditor"
+  ],
+  "why": "Las reglas de parsing cambian cómo se ingieren los datos de todo el tenant. Por eso solo los roles de administración, Account Admin e Instance Admin, pueden abrir esa página.",
+  "aEn": "Account Administrator and Instance Administrator"
+ },
+ "kc-7c60586139": {
+  "wEn": [
+   "Cortex Gateway and Marketplace",
+   "Playground and War Room",
+   "WildFire and Live Terminal"
+  ],
+  "why": "Además del tenant, el Broker VM y el XDR Collector pueden aplicar parsing rules a los datos que recogen. Gateway, Marketplace o Playground no procesan registros entrantes.",
+  "aEn": "Broker VM and XDR Collector"
+ },
+ "kc-fdcaf3cf99": {
+  "wEn": [
+   "CONST",
+   "RULE",
+   "COLLECT"
+  ],
+  "why": "INGEST es la única sección obligatoria de las Parsing Rules, porque define cómo se ingieren y guardan los datos. CONST, RULE y COLLECT son opcionales y ayudan a reutilizar lógica."
+ },
+ "kc-062c7fe1d7": {
+  "wEn": [
+   "Isolating devices, terminating processes and quarantining files",
+   "Creating users, assigning roles and resetting passwords",
+   "Designing dashboards, exporting reports and sending emails"
+  ],
+  "why": "Las parsing rules actúan sobre los logs al ingresar: pueden descartar datos para ahorrar espacio, ajustar la hora del log y etiquetar datos. Aislar o terminar procesos es respuesta, no parsing."
+ },
+ "kc-01fe338e25": {
+  "wEn": [
+   "A way to phone the on-call analyst when the query finds something.",
+   "A way to delete a saved query from the library.",
+   "A way to export the active query results to a file."
+  ],
+  "why": "CALL inserta una consulta guardada dentro de la consulta actual, como si su texto estuviera escrito ahí. Así reutilizas consultas sin copiarlas a mano."
+ },
+ "kc-654661a24e": {
+  "wEn": [
+   "The query must have run in the last seven days.",
+   "The query must contain a single field.",
+   "The query must be associated with a BIOC rule."
+  ],
+  "why": "CALL ejecuta una consulta guardada por su nombre, así que debe existir antes en la Query Library. No importa cuándo se corrió por última vez."
+ },
+ "kc-2429ce7834": {
+  "wEn": [
+   "FILTER, FIELDS and SORT",
+   "IOC, BIOC and ANALYTICS",
+   "TABLE, GRAPH and ADVANCED"
+  ],
+  "why": "Las secciones CONST, INGEST y RULE admiten llamar con CALL dentro de la etapa JOIN. FILTER, FIELDS y SORT son etapas de XQL, no secciones de reglas."
+ },
+ "kc-ac71fef240": {
+  "wEn": [
+   "CALL only works between Default Rules and User Defined Rules, in both directions",
+   "CALL permanently modifies the RULE section being called",
+   "RULE sections can only be called once a day"
+  ],
+  "why": "Desde las User Defined Rules no se puede llamar con CALL a una sección RULE de las Default Rules. Por eso la opción \"en ambos sentidos\" es falsa, y CALL tampoco modifica la regla llamada."
+ },
+ "kc-5104217bd9": {
+  "wEn": [
+   "It removes the need for access permissions and credentials for each cloud provider",
+   "It stores each provider's data in a different format so it can be analyzed separately",
+   "It reduces the number of assets the organization has in the cloud"
+  ],
+  "why": "Un modelo de datos único y normalizado permite buscar igual sin importar la fuente ni el proveedor cloud, y eso simplifica la investigación. No quita la necesidad de credenciales ni reduce activos."
+ },
+ "kc-28cf75301d": {
+  "wEn": [
+   "Asset nodes are shown as triangles, while finding nodes are shown as stars",
+   "Asset nodes are shown as diamonds, while finding nodes are shown as circles",
+   "There is no difference: both are shown as squares"
+  ],
+  "why": "Según el material del curso, en Graph Search los Asset Nodes se muestran como círculos y los Finding Nodes como rombos. Fíjate en la forma: círculo = activo, rombo = hallazgo."
+ },
+ "kc-a1c0d5e60f": {
+  "wEn": [
+   "A filter the user adds to the search when needed",
+   "An optional condition that limits results by region",
+   "A report that is generated only if there are critical findings"
+  ],
+  "why": "Un componente Core es obligatorio para que Graph Search funcione. La base de datos de grafos lo es, porque guarda los nodos y sus relaciones. Los filtros y condiciones son opcionales, o sea, Conditional."
+ },
+ "kc-7164449a47": {
+  "wEn": [
+   "Protocols",
+   "Firewalls",
+   "Datasets"
+  ],
+  "why": "Los endpoints (laptops, servidores, móviles) son los equipos que usan las personas para llegar a datos y aplicaciones. El firewall protege la red, pero no es la interfaz del usuario."
+ },
+ "kc-c90dcf5201": {
+  "wEn": [
+   "With an XQL query.",
+   "With a correlation rule.",
+   "Through the Customer Support Portal, which emails them."
+  ],
+  "why": "Creas un paquete de instalación para cada sistema operativo desde la consola y luego lo instalas en los endpoints. Una consulta o una regla no instalan software."
+ },
+ "kc-c25027106c": {
+  "wEn": [
+   "False"
+  ],
+  "why": "El flujo de análisis y protección de archivos combina varios métodos, como WildFire, análisis local y protección contra exploits. Así cubre malware y exploits conocidos y desconocidos.",
+  "qEn": "True or false? The file analysis and protection flow uses multiple methods to protect endpoints against known and unknown malware and exploits.",
+  "aEn": "True"
+ },
+ "kc-771ad6e7d7": {
+  "wEn": [
+   "Lowering screen brightness",
+   "Limiting the number of company users",
+   "Switching internet provider every year"
+  ],
+  "why": "La seguridad de endpoints protege los equipos contra exploits y malware, que son la vía principal de ataque. Las otras opciones no tienen relación con la seguridad."
+ },
+ "kc-2f7a65addd": {
+  "wEn": [
+   "Restricting USB drives and other external devices",
+   "Collecting logs from external firewalls and servers",
+   "Defining when the agent is updated"
+  ],
+  "why": "Los perfiles Exploit protegen contra la explotación de vulnerabilidades en navegadores, sistema operativo y aplicaciones. Los USB se controlan con Device Control, no con Exploit."
+ },
+ "kc-16a904ff2d": {
+  "wEn": [
+   "They automatically disable each other, so there is always a single profile protecting the device.",
+   "They always apply the same protections, regardless of the assigned policy.",
+   "They wait for the analyst to approve each block before acting on the endpoint."
+  ],
+  "why": "Cada perfil (Malware, Exploit, Restrictions, etc.) cubre un tipo de ataque distinto, y la política decide qué perfiles recibe cada endpoint. Juntos dan varias capas de protección, sin esperar aprobación del analista."
+ },
+ "kc-f49e2e1ae4": {
+  "wEn": [
+   "Data is deleted immediately.",
+   "Data is retained for 7 days.",
+   "Data is retained forever."
+  ],
+  "why": "Según el curso, al borrar un agente Cortex guarda sus datos 90 días. Así puedes seguir investigando aunque el endpoint ya no esté en la lista. Ojo: el curso dice 90 días, pero la XSIAM Admin Guide actual dice que el ID y los datos de un agente borrado se eliminan a los 180 días."
+ },
+ "kc-8e673555bf": {
+  "wEn": [
+   "Color and size of the dashboards",
+   "Language of the support team",
+   "Brand of the monitors"
+  ],
+  "why": "Para un despliegue exitoso, Cortex debe poder crecer con la organización y funcionar con sus sistemas actuales. Por eso importan la escalabilidad y la compatibilidad."
+ },
+ "kc-2d24ccd483": {
+  "wEn": [
+   "Organizing users' files and making automatic backups",
+   "Compressing large files to save disk space",
+   "Sharing files between devices on the same network"
+  ],
+  "why": "Este flujo revisa archivos y procesos para frenar malware conocido y desconocido y evitar que exploten vulnerabilidades del software. No organiza, comprime ni comparte archivos."
+ },
+ "kc-13dac11b7b": {
+  "wEn": [
+   "Manually, adding each endpoint one by one from the endpoint list and updating the group after every change",
+   "Automatically, by agent install order, until each group has one hundred endpoints",
+   "Through a file with the list of machines uploaded to the console"
+  ],
+  "why": "Un Dynamic Group se llena solo según criterios del endpoint, como tags, hostname o versión del agente, y se actualiza al cambiar esos datos. Agregar endpoints a mano es un grupo estático."
+ },
+ "kc-dbd8a730f7": {
+  "wEn": [
+   "cytool startup disable",
+   "cytool enum",
+   "cytool log delete all"
+  ],
+  "why": "cytool log set_level 7 all fija el nivel 7, el de debug, en todos los componentes del agente. cytool enum solo lista procesos protegidos.",
+  "aEn": "cytool log set_level 7 all"
+ },
+ "kc-09348c21b1": {
+  "wEn": [
+   "cytool log set_level 7 all",
+   "cytool enum",
+   "cytool scan stop"
+  ],
+  "why": "cytool startup disable hace que el agente no arranque en el próximo inicio del sistema. cytool scan stop solo detiene un escaneo en curso."
+ },
+ "kc-8f3c75a031": {
+  "wEn": [
+   "The Customer Support Portal and technical support chat",
+   "The content Marketplace and the console Playground",
+   "The Broker VM console and Cortex Gateway"
+  ],
+  "why": "En el endpoint usas la Agent Console (interfaz gráfica) o Cytool (línea de comandos) para ver y manejar el agente. Las otras opciones son portales o consolas fuera del endpoint."
+ },
+ "kc-7507bf1d59": {
+  "wEn": [
+   "The Endpoint ID identifies the user, while the Machine ID identifies their password.",
+   "The Endpoint ID identifies the hardware, while the Machine ID identifies the agent software.",
+   "There is no difference: both change every time the device restarts."
+  ],
+  "why": "El Endpoint ID pertenece a la instalación del agente; el Machine ID pertenece al equipo físico. La opción invertida es la trampa más común."
+ },
+ "kc-59ca6fccc1": {
+  "wEn": [
+   "Restart",
+   "Restore",
+   "Report"
+  ],
+  "why": "En DIREC, la R es Resolve: aplicar la solución al problema que ya se identificó. Reiniciar o restaurar pueden ser parte de esa solución, pero no son lo que nombra la letra."
+ },
+ "kc-a127892e8f": {
+  "wEn": [
+   "To save a backup of the user's documents before reinstalling the machine",
+   "To send suspicious files to WildFire for a verdict",
+   "To upgrade the agent to the latest version without rebooting"
+  ],
+  "why": "El support file reúne todos los registros del agente en el endpoint para que Technical Support pueda diagnosticar problemas. No hace copias de documentos ni envía archivos a WildFire."
+ },
+ "kc-0d2a1283e6": {
+  "wEn": [
+   "FTP",
+   "SMTP",
+   "SNMP"
+  ],
+  "why": "WebSocket mantiene una conexión abierta en ambos sentidos, ideal para sesiones en tiempo real como Live Terminal. FTP, SMTP y SNMP no sirven para eso."
+ },
+ "kc-e10ebc19c7": {
+  "wEn": [
+   "Email delivery",
+   "Manual download from the Support Portal",
+   "Copying to USB drives"
+  ],
+  "why": "Con la distribución Peer-to-Peer (P2P), un agente toma el instalador de otro agente de la misma subred. Así se descarga menos desde la nube y se ahorra ancho de banda."
+ },
+ "kc-7e7f9b387d": {
+  "wEn": [
+   "HKCU\\Software\\Microsoft\\Office",
+   "HKLM\\SOFTWARE\\Classes",
+   "HKLM\\HARDWARE\\DESCRIPTION"
+  ],
+  "why": "El agente Cortex XDR guarda su configuración en HKLM\\SYSTEM\\Cyvera; Cyvera es el nombre original del producto. Las otras claves son de Windows u Office."
+ },
+ "kc-0cf9a809b4": {
+  "wEn": [
+   "Checking that all users log off at the end of the day and change their password.",
+   "Measuring how many XQL queries each analyst runs and how long they take.",
+   "Checking that every closed case has an assigned owner."
+  ],
+  "why": "Revisar la salud del agente es confirmar que todos tienen el contenido de seguridad y la inteligencia de amenazas al día. Las demás opciones no hablan del agente."
+ },
+ "kc-7720647602": {
+  "wEn": [
+   "To install the agent without assigning it a license",
+   "To recover files that were in quarantine",
+   "To speed up the device's first malware scan"
+  ],
+  "why": "Al reutilizar agent.id y hardware.id, el agente reinstalado se presenta como el mismo endpoint. Así la consola no crea una entrada duplicada para ese equipo."
+ },
+ "kc-180d31f9e7": {
+  "wEn": [
+   "Local analysis",
+   "Live Terminal",
+   "The machine's user"
+  ],
+  "why": "WildFire es la fuente oficial de veredictos de archivos. El análisis local da un veredicto provisional cuando no hay respuesta de WildFire, pero no es el oficial."
+ },
+ "kc-9d2ea75c67": {
+  "wEn": [
+   "Password Theft Protection",
+   "Local Analysis",
+   "Device Control"
+  ],
+  "why": "Ransomware Protection coloca archivos señuelo; si un proceso intenta cifrarlos, el agente lo detiene. Local Analysis evalúa archivos con machine learning, sin señuelos."
+ },
+ "kc-0078781352": {
+  "wEn": [
+   "Notepad",
+   "Calculator",
+   "Microsoft Teams"
+  ],
+  "why": "Mimikatz es una herramienta muy conocida para robar credenciales de la memoria de LSASS. El módulo Password Theft Protection detecta y bloquea justo ese tipo de robo."
+ },
+ "kc-912fd81c88": {
+  "wEn": [
+   "Dynamic Analysis",
+   "Network Mapper",
+   "Live Terminal"
+  ],
+  "why": "Local Analysis revisa el archivo en el propio endpoint con un modelo de machine learning, sin ejecutarlo: es análisis estático. El análisis dinámico sí ejecuta el archivo, en WildFire."
+ },
+ "kc-a43d438488": {
+  "wEn": [
+   "By creating a correlation rule with the name of each endpoint.",
+   "By editing the Windows registry directly on each device.",
+   "By adding the endpoints to a scheduled query."
+  ],
+  "why": "Los módulos de malware se activan en un perfil de Malware. Ese perfil se añade a una política, y la política se asigna a los endpoints."
+ },
+ "kc-ffdca1a60e": {
+  "wEn": [
+   "A dataset and a stage, such as filter",
+   "A username and password, with admin permissions",
+   "A date and time, such as midnight"
+  ],
+  "why": "Una regla de Behavioral Threat Protection se define con un nombre y la acción a tomar, por ejemplo block. Dataset y stage son conceptos de consultas XQL, no de esta regla."
+ },
+ "kc-cdf2e259bd": {
+  "wEn": [
+   "Bluetooth",
+   "Saved passwords",
+   "Office files"
+  ],
+  "why": "El Network Packet Inspection Engine analiza tráfico de red, como HTTP, para detectar comunicaciones maliciosas. Bluetooth, contraseñas o archivos de Office no son tráfico que este motor inspeccione."
+ },
+ "kc-dbd3e5bbfa": {
+  "wEn": [
+   "After execution, when the application closes",
+   "Only when the analyst requests it from the console",
+   "During agent installation"
+  ],
+  "why": "Antes de que un archivo se ejecute, el agente consulta su veredicto en WildFire; si no hay veredicto, pasa al análisis local. Por eso ocurre en pre-ejecución."
+ },
+ "kc-9b5789045a": {
+  "wEn": [
+   "Local Analysis > WildFire > Allow List: Path",
+   "WildFire > Local Analysis > Allow List: Path",
+   "Local Analysis > Allow List: Path > WildFire"
+  ],
+  "why": "Primero se revisa la allow list, porque manda sobre todo lo demás. Después se consulta el veredicto de WildFire, y si no hay veredicto, decide el análisis local en el endpoint."
+ },
+ "kc-b797b7ad42": {
+  "wEn": [
+   "Phishing",
+   "Brute force",
+   "Port scanning"
+  ],
+  "why": "Heap spray es una técnica de explotación: llena la memoria con código para aprovechar un fallo del programa. Phishing es ingeniería social y no explota la memoria."
+ },
+ "kc-425a6af61f": {
+  "wEn": [
+   "Very few individual exploits appear each year.",
+   "Exploitation techniques change every hour.",
+   "Individual exploits cause no harm."
+  ],
+  "why": "Cada año aparecen miles de exploits, pero solo unas pocas técnicas nuevas. Bloquear las técnicas detiene muchos exploits a la vez, incluso los desconocidos."
+ },
+ "kc-aec5e081c7": {
+  "wEn": [
+   "It defines which users can log in to the management console",
+   "It defines how long endpoint logs are kept",
+   "It defines the order in which analysts receive cases"
+  ],
+  "why": "Un Prevention Profile indica qué módulos de protección del endpoint (EPM) actúan y sobre qué procesos. El acceso a la consola y la retención de datos se configuran en otro lugar."
+ },
+ "kc-6045f57a97": {
+  "wEn": [
+   "By removing vulnerable applications from the machines",
+   "By rebooting the machines every time an application opens",
+   "By blocking internet access for all applications"
+  ],
+  "why": "El agente inyecta módulos de protección en cada proceso cuando se crea, y así bloquea técnicas de exploit en memoria. No borra aplicaciones ni corta su acceso a internet."
+ },
+ "kc-61771045bf": {
+  "wEn": [
+   "cytool startup disable",
+   "cytool log set_level 7 all",
+   "cytool checkin"
+  ],
+  "why": "cytool enum lista los procesos protegidos por el agente con su PID. cytool checkin fuerza el contacto con el servidor, no lista procesos."
+ },
+ "kc-5ca9ffb8a6": {
+  "wEn": [
+   "Colors and wallpapers",
+   "Keyboards and monitors",
+   "Reports and dashboards"
+  ],
+  "why": "Los atacantes abusan de la forma en que el sistema carga bibliotecas (por ejemplo, DLL hijacking) para ejecutar código malicioso. Por eso las bibliotecas y sus mecanismos de carga son un vector de amenaza en el endpoint."
+ },
+ "kc-57ec52c3c8": {
+  "wEn": [
+   "Heap spray",
+   "NOP sled",
+   "Credential theft through phishing"
+  ],
+  "why": "ROP encadena trozos de funciones legítimas que ya están en memoria para hacer algo malicioso. Heap spray, en cambio, mete código propio en la memoria."
+ },
+ "kc-adaf9298d8": {
+  "wEn": [
+   "Return-oriented programming (ROP)",
+   "Social engineering",
+   "SQL injection"
+  ],
+  "why": "En un buffer overflow se escriben más datos de los que caben en la memoria reservada, porque el programador no comprobó el tamaño. ROP es otra técnica que reutiliza código existente."
+ },
+ "kc-218a633e5a": {
+  "wEn": [
+   "Spear phishing",
+   "Disk encryption",
+   "Network scanning"
+  ],
+  "why": "Un NOP sled es una larga fila de instrucciones NOP antes del shellcode. Si el salto cae en cualquier punto de la fila, la ejecución llega igual al shellcode, aunque no se sepa la dirección exacta."
+ },
+ "kc-ba7135263a": {
+  "wEn": [
+   "Malware",
+   "Exploit",
+   "Restrictions"
+  ],
+  "why": "El perfil Exceptions permite desactivar protecciones concretas para ciertos procesos, por ejemplo cuando una aplicación legítima da falsos positivos. Malware y Exploit activan protecciones, no las exceptúan."
+ },
+ "kc-8fe20d29f1": {
+  "wEn": [
+   "Exploit",
+   "Agent Settings",
+   "Exceptions"
+  ],
+  "why": "El perfil Restrictions limita ejecuciones desde rutas como Downloads, medios extraíbles o carpetas de red. Exploit protege contra vulnerabilidades, no contra rutas."
+ },
+ "kc-6cfb168689": {
+  "wEn": [
+   "Custom correlation rule",
+   "Scheduled endpoint query",
+   "Custom widget"
+  ],
+  "why": "Las opciones de seguridad se aplican a los endpoints mediante perfiles, como el Agent Settings profile, que luego se asignan con una política. Una regla de correlación sirve para detectar, no para configurar el agente."
+ },
+ "kc-d3cf9e312e": {
+  "wEn": [
+   "Detection Rules > BIOC",
+   "Query Center > Layout",
+   "Dashboards > Reports Template"
+  ],
+  "why": "La contraseña global para desinstalar el agente es un ajuste general del agente, por eso está en Configurations > Agent Settings. Las otras rutas son de reglas, consultas o informes."
+ },
+ "kc-d614b89712": {
+  "wEn": [
+   "Exploit Protection",
+   "Malware Protection",
+   "Restrictions"
+  ],
+  "why": "Las funciones Pro del agente se activan en el perfil Agent Settings. Los perfiles Exploit y Malware solo configuran esas protecciones."
+ },
+ "kc-4af1bae768": {
+  "wEn": [
+   "Execute only",
+   "Print only",
+   "Delete only"
+  ],
+  "why": "En Device Exceptions, a las unidades de disco se les puede dar permiso de solo lectura: el usuario abre archivos pero no escribe en la unidad. Ejecutar, imprimir o borrar no son niveles de permiso de esta función."
+ },
+ "kc-750ec1a54e": {
+  "wEn": [
+   "A custom Malware profile",
+   "A custom Restrictions profile",
+   "Any profile created by an analyst"
+  ],
+  "why": "Los perfiles Default vienen con el sistema y no se pueden borrar; se aplican cuando ninguna otra política coincide. Los perfiles personalizados sí se pueden eliminar."
+ },
+ "kc-c6e6c5add8": {
+  "wEn": [
+   "Notification forwarding",
+   "Data Source Onboarder",
+   "Query Library"
+  ],
+  "why": "Agent Security (protección contra manipulación) impide que se detenga o modifique el agente y sus archivos. Las demás opciones no protegen al agente."
+ },
+ "kc-60532945fd": {
+  "wEn": [
+   "IOC rules",
+   "Report templates",
+   "Parsing rules"
+  ],
+  "why": "Las Policy Rules unen los perfiles con los endpoints elegidos (por SO, grupo, etc.). Se evalúan de arriba hacia abajo y gana la primera que coincide."
+ },
+ "kc-da0b4654d4": {
+  "wEn": [
+   "Reports",
+   "Notifications",
+   "Licenses"
+  ],
+  "why": "Los perfiles de Extensions (como Device Control y Host Firewall) controlan USB y tráfico del endpoint. Así reducen la superficie de ataque; informes o licencias no protegen el equipo."
+ },
+ "kc-b9f6889d19": {
+  "wEn": [
+   "Exclusion rules",
+   "Report templates",
+   "Layout rules"
+  ],
+  "why": "Featured Fields te deja elegir qué hosts, usuarios o IP llevan una bandera en la tabla de Issues. Las exclusiones, en cambio, ocultan issues."
+ },
+ "kc-aed810e016": {
+  "wEn": [
+   "Cytool",
+   "Playground",
+   "Cortex Gateway"
+  ],
+  "why": "El Broker VM es una máquina virtual dentro de tu red que recoge datos locales, como syslog, y los envía a Cortex. Cytool es una herramienta del agente y Gateway gestiona tenants."
+ },
+ "kc-23c35af951": {
+  "wEn": [
+   "PDF, DOCX and spreadsheets with tables",
+   "STIX, YARA and Sigma",
+   "PCAP, ISO and OVA"
+  ],
+  "why": "Cortex suele recibir registros en CEF/LEEF, JSON y formatos delimitados como CSV. STIX, YARA o Sigma son formatos de inteligencia y reglas, no de registros."
+ },
+ "kc-f31c01c7a7": {
+  "wEn": [
+   "Device isolation, quarantine and remote wipe",
+   "Fewer users, fewer roles and fewer permissions",
+   "Disk encryption, backups and restore"
+  ],
+  "why": "El Data Source Onboarder facilita integrar nuevas fuentes de datos, mejora el análisis y automatiza la configuración. Aislar o cifrar no tiene que ver con incorporar datos."
+ },
+ "kc-4100ee93dd": {
+  "wEn": [
+   "Engines only work on macOS devices.",
+   "Broker VM is used only to run playbooks.",
+   "There is no difference: they are two names for the same component."
+  ],
+  "why": "Según el material del curso, la Broker VM se usa solo para recopilar datos de tu red y enviarlos a Cortex. Los Engines, en cambio, ejecutan integraciones (por ejemplo, long running integrations) desde tu red."
+ },
+ "kc-feb9950e08": {
+  "wEn": [
+   "Broker VM",
+   "Cortex Gateway",
+   "Next-generation firewall"
+  ],
+  "why": "El agente XDR se instala en cada endpoint y servidor para recoger datos y bloquear amenazas. La Broker VM es una máquina virtual que reenvía logs, no se instala en cada equipo."
+ },
+ "kc-3fc8431e60": {
+  "wEn": [
+   "Dataset groups",
+   "Report templates",
+   "Prevention profiles"
+  ],
+  "why": "Un content pack reúne integraciones, playbooks y automatizaciones listos para instalar desde Marketplace."
+ },
+ "kc-b146af4ad7": {
+  "wEn": [
+   "False"
+  ],
+  "why": "El XDR Collector se instala en servidores Windows y Linux para recoger registros locales y enviarlos a Cortex, sin ser un agente de protección completo."
+ },
+ "kc-915803bb0a": {
+  "wEn": [
+   "Cytool and the XDR agent console",
+   "Marketplace and Playground",
+   "CSP (support portal) and Gateway"
+  ],
+  "why": "Cortex puede sumar datos con módulos como ASM (attack surface) y TI (threat intelligence). Cytool o Gateway son herramientas de administración, no módulos de datos."
+ },
+ "kc-5cc1b98829": {
+  "wEn": [
+   "Registering the company's internet domain names",
+   "Splitting the network into segments with different IP addresses",
+   "Storing case attachments in the cloud"
+  ],
+  "why": "Los Case Domains separan los cases por tipo de operación, por ejemplo seguridad o IT, para gestionarlos y priorizarlos mejor. No tienen relación con dominios DNS."
+ },
+ "kc-ae761be972": {
+  "wEn": [
+   "Billing",
+   "Human Resources (HR)",
+   "Sales"
+  ],
+  "why": "Hunting es uno de los dominios integrados de Cortex, junto a otros como Security o Health. Billing, HR y Sales no son dominios del producto."
+ },
+ "kc-165490267f": {
+  "wEn": [
+   "They are deleted automatically.",
+   "They stay hidden until an analyst creates a rule.",
+   "They are sent to the Palo Alto Networks support team."
+  ],
+  "why": "Si un Case o issue no coincide con ninguna layout rule, Cortex le aplica el layout predeterminado. No se borra ni se oculta; solo usa la vista por defecto."
+ },
+ "kc-9e03e27bc6": {
+  "wEn": [
+   "Issue exclusions",
+   "Parsing rules",
+   "Scheduled queries"
+  ],
+  "why": "Starred Issues marca automáticamente los issues que cumplen tus condiciones, para encontrarlos y priorizarlos rápido. Las exclusiones hacen lo contrario: ocultan issues."
+ },
+ "kc-627be84ace": {
+  "wEn": [
+   "Story presets",
+   "Extensions",
+   "BYOK keys"
+  ],
+  "why": "Los Case Domains separan casos e issues por área operativa, como seguridad o threat hunting. Así cada equipo trabaja solo con lo suyo; BYOK y las extensiones no organizan casos."
+ },
+ "kc-59ef1a6cc1": {
+  "wEn": [
+   "Correlation rule configurations",
+   "Agent restriction profiles",
+   "Scheduled report templates"
+  ],
+  "why": "Notification Forwarding Configurations permite definir criterios para reenviar ciertos tipos de notificaciones, por ejemplo por correo o Syslog. Las reglas de correlación generan alertas, no las reenvían."
+ },
+ "kc-fdbc41a530": {
+  "wEn": [
+   "They can be deleted without affecting the platform.",
+   "Only the user who created them can see them.",
+   "They remove the need to assign roles to users."
+  ],
+  "why": "Los dominios integrados vienen con Cortex, así el contenido se gestiona de forma uniforme y con soporte. No se borran libremente ni reemplazan los roles."
+ },
+ "kc-5980736c9b": {
+  "wEn": [
+   "Security",
+   "Health",
+   "Billing"
+  ],
+  "why": "El dominio Hunting agrupa actividades proactivas, como vigilar el tráfico de red y evaluar vulnerabilidades. Health se refiere al estado de la plataforma y sus componentes."
+ },
+ "kc-6e104c13e8": {
+  "wEn": [
+   "Threat Hunting",
+   "Health",
+   "IT"
+  ],
+  "why": "El dominio Security es el de detectar, prevenir y bloquear amenazas. Hunting busca amenazas de forma proactiva antes de que actúen, que es parecido pero no igual."
+ },
+ "kc-1b6fd4e32c": {
+  "wEn": [
+   "Encryption and compression",
+   "Isolation and quarantine",
+   "Dashboards and reports"
+  ],
+  "why": "En XSIAM los datos se mapean con reglas de parsing, al ingerirlos, y con modelos de datos, que los pasan al esquema XDM.",
+  "aEn": "Parsing and data models"
+ },
+ "kc-9cc0120e5e": {
+  "wEn": [
+   "It is an offline storage type, on tapes",
+   "It is a storage type only for backups",
+   "It is a storage type on each endpoint's disk"
+  ],
+  "why": "Hot storage guarda los datos recientes totalmente buscables con XQL. Cold storage es el que sirve para datos antiguos, con búsquedas más lentas."
+ },
+ "kc-50ef213f66": {
+  "wEn": [
+   "Parsing runs once a year",
+   "Parsing cannot be configured",
+   "Parsing always keeps a copy of the original log"
+  ],
+  "why": "El parsing se aplica al ingerir y lo que cambia ya queda guardado así; no se puede deshacer. Por eso hay que probarlo bien antes, ya que no guarda una copia del original."
+ },
+ "kc-952fe5a7d7": {
+  "wEn": [
+   "correlations_auditing",
+   "host_inventory",
+   "cloud_audit_log"
+  ],
+  "why": "Por defecto, una consulta XQL sin dataset busca en xdr_data, que guarda los datos de los endpoints. Los otros datasets hay que nombrarlos."
+ },
+ "kc-b7ce98ab15": {
+  "wEn": [
+   "They speed up agent installation on new devices.",
+   "They let all users see all data without restrictions.",
+   "They automatically turn datasets into playbooks."
+  ],
+  "why": "Las vistas de dataset por rol deciden qué datasets puede consultar cada rol. Así cada usuario ve solo lo que necesita, y los datos están más protegidos."
+ },
+ "kc-271ed9a75f": {
+  "wEn": [
+   "7 days for logs and issues",
+   "180 days for logs and issues",
+   "365 days for logs and issues"
+  ],
+  "why": "Según el curso, la retención por defecto es de 31 días para logs e issues. Para guardar más tiempo necesitas licencias de retención adicionales."
+ },
+ "kc-ba97cc42ab": {
+  "wEn": [
+   "Source",
+   "Intermediate",
+   "Observer"
+  ],
+  "why": "En el modelo XDM, el target es quien recibe la acción del evento. El source es quien la inicia, por eso es la trampa más común."
+ },
+ "kc-3af750cfff": {
+  "wEn": [
+   "By blocking on its own the files that WildFire marks as malware on endpoints",
+   "By reducing the number of data sources the organization can connect",
+   "By storing each log in its vendor's original format, without changes or relationships"
+  ],
+  "why": "XDM lleva datos de muchas fuentes a un mismo formato, así se analizan juntos y se pueden correlacionar eventos relacionados. Guardar cada registro en su formato original es justo lo contrario."
+ },
+ "kc-ad22140bc6": {
+  "wEn": [
+   "Before ingestion, on the device that generates the logs",
+   "During agent installation on each endpoint",
+   "Only when old data is deleted from the tenant"
+  ],
+  "why": "Las modeling rules actúan después de la ingesta, sobre datos ya guardados en el tenant, para mapearlos al modelo XDM en el momento de la consulta. A diferencia del parsing, no modifican lo guardado."
+ },
+ "kc-1f6953864a": {
+  "wEn": [
+   "Daytime and nighttime normalization",
+   "Per-user and per-password normalization",
+   "Paper and digital normalization"
+  ],
+  "why": "Cortex normaliza datos con reglas que vienen listas (Out-of-the-Box) o con reglas propias (Custom). Ambas llevan los logs al modelo XDM.",
+  "aEn": "Out-of-the-Box (OOTB) and custom normalization"
+ },
+ "kc-f44ae168e9": {
+  "wEn": [
+   "They define which files are quarantined on endpoints.",
+   "They calculate the monthly license cost.",
+   "They schedule playbook runs."
+  ],
+  "why": "Los data models (XDM) llevan logs de distintas fuentes a un mismo esquema de campos. Así una sola consulta sirve para datos de muchos proveedores."
+ },
+ "kc-7e9304963d": {
+  "wEn": [
+   "Target",
+   "Intermediate",
+   "Observer"
+  ],
+  "why": "El source es quien empieza la comunicación, y el target es quien la recibe. Por eso target es lo contrario de lo que pide la pregunta."
+ },
+ "kc-37cd2e136b": {
+  "wEn": [
+   "Removing records older than 30 days from the dataset.",
+   "Renaming the users who appear in the logs.",
+   "Deciding which analyst gets each case."
+  ],
+  "why": "En una regla de modelado, filter elige qué registros se van a mapear al modelo de datos. No borra datos ni cambia su contenido."
+ },
+ "kc-d7168d0854": {
+  "wEn": [
+   "WildFire",
+   "Live Terminal",
+   "Cortex Gateway"
+  ],
+  "why": "XDM (Cortex Data Model) es la capa de normalización: los data models mapean campos de cada proveedor a campos xdm. comunes. WildFire analiza archivos, no normaliza datos."
+ },
+ "kc-8abdc09e0c": {
+  "wEn": [
+   "Giving logs a common format before saving them in datasets",
+   "Assigning prevention profiles to each endpoint group",
+   "Choosing the columns shown in each console table"
+  ],
+  "why": "Las correlation rules buscan patrones entre varios eventos, incluso de fuentes distintas, y generan alertas. Dar formato a los registros es trabajo del parsing y del modeling."
+ },
+ "kc-a971794e62": {
+  "wEn": [
+   "Marketplace playbooks",
+   "User roles",
+   "Report templates"
+  ],
+  "why": "La Broker VM recoge datos de la red local, como syslog, servicios de alertas de terceros y otros logs, y los envía a Cortex. Playbooks y roles no son fuentes de datos."
+ },
+ "kc-e1f4588a8e": {
+  "wEn": [
+   "None",
+   "Two",
+   "Four"
+  ],
+  "why": "La Broker VM tiene una sola Web UI propia, independiente de la consola de Cortex. Una vez registrada, también se ve y administra desde la consola de Cortex."
+ },
+ "kc-fa5a3a0187": {
+  "wEn": [
+   "It sends data to Cortex unencrypted to gain speed.",
+   "It only works if the endpoints are isolated.",
+   "It needs an analyst to approve each connection."
+  ],
+  "why": "La Broker VM se autentica con el servidor de administración de Cortex para enviar datos de forma segura. No manda datos sin cifrar ni pide aprobación manual por conexión."
+ },
+ "kc-d3f300a514": {
+  "wEn": [
+   "Syslog Collector",
+   "Network Mapper",
+   "Kafka Collector"
+  ],
+  "why": "Pathfinder es el applet de la Broker VM que escanea y recoge datos de endpoints sin agente. Network Mapper solo descubre activos en la red."
+ },
+ "kc-4558b820a6": {
+  "wEn": [
+   "It draws office floor plans from IP addresses",
+   "It installs the agent on every device it finds",
+   "It blocks traffic from unknown devices"
+  ],
+  "why": "El applet Network Mapper escanea la red y encuentra dispositivos sin agente. Así aparecen como activos no administrados en Asset Management; no instala agentes ni bloquea tráfico."
+ },
+ "kc-27edd620ce": {
+  "wEn": [
+   "Running suspicious files in an isolated cloud environment",
+   "Replacing the firewall at the user's network perimeter",
+   "Building the dashboards and reports analysts see"
+  ],
+  "why": "Broker VM es una máquina virtual en la red del cliente que crea un canal seguro hacia Cortex para enviar datos. Ejecutar archivos sospechosos es tarea de WildFire, y no reemplaza al firewall."
+ },
+ "kc-a36be18e27": {
+  "wEn": [
+   "They manage licenses, renewals and support cases for Cortex products.",
+   "They show on-screen notices to users of protected endpoints.",
+   "They block exploits in endpoint process memory."
+  ],
+  "why": "Cada applet de la Broker VM (Syslog Collector, Network Mapper y otros) trae datos de la infraestructura del cliente a Cortex para analizarlos. Bloquear exploits es tarea del agente."
+ },
+ "kc-4a9b57d299": {
+  "wEn": [
+   "WildFire Analyzer, Live Terminal and Query Center Collector",
+   "Marketplace, Playground and War Room Controller",
+   "Correlation Engine, Query Library and Cytool"
+  ],
+  "why": "Apache Kafka Collector, Database Collector y Firewall Controller son applets que corren en la Broker VM. Live Terminal, War Room y Cytool son funciones de la consola o del agente, no applets."
+ },
+ "kc-b0db6973d4": {
+  "wEn": [
+   "Editing and publishing playbooks in the Marketplace",
+   "Creating users and assigning roles",
+   "Encrypting endpoint disks"
+  ],
+  "why": "La Broker VM se instala en tu red para recoger logs (syslog, NetFlow, etc.) y reenviarlos a Cortex para su análisis. No gestiona usuarios ni playbooks."
+ },
+ "kc-b3f7af9b4c": {
+  "wEn": [
+   "Query Center",
+   "War Room",
+   "Widget Library"
+  ],
+  "why": "Network Mapper es un applet que se activa en la Broker VM para descubrir activos de la red. Las otras opciones son páginas de la consola de Cortex."
+ },
+ "kc-b3441d06f6": {
+  "wEn": [
+   "WildFire and Marketplace",
+   "Analysts and auditors",
+   "Playbooks and dashboards"
+  ],
+  "why": "El Broker VM hace de intermediario entre los endpoints de tu red y Cortex: recibe su tráfico y datos y los reenvía al tenant."
+ },
+ "kc-9d8957b909": {
+  "wEn": [
+   "Network Mapper",
+   "Local Agent Settings",
+   "Pathfinder"
+  ],
+  "why": "El applet Syslog Collector recibe registros Syslog de sensores de terceros, como firewalls, y los envía a Cortex. Network Mapper escanea la red y Local Agent Settings sirve a los agentes, no ingiere datos de terceros."
+ },
+ "kc-8a04ccbf5f": {
+  "wEn": [
+   "It is detected automatically when powered on, with no extra steps.",
+   "It is registered by phone with the support team.",
+   "It is registered through a scheduled XQL query."
+  ],
+  "why": "Se genera un token en la consola de Cortex y se pega en la Broker VM para registrarla en el tenant. No se une sola al encenderse."
+ },
+ "kc-73b89e1f40": {
+  "wEn": [
+   "ISO",
+   "EXE",
+   "ZIP"
+  ],
+  "why": "Para ESXi (VMware), la Broker VM se descarga como imagen OVA, el formato estándar para importar máquinas virtuales en ese hipervisor."
+ },
+ "kc-1799956110": {
+  "wEn": [
+   "Deactivate",
+   "Configure",
+   "Restart"
+  ],
+  "why": "Un applet inactivo todavía no está corriendo, así que la única opción es Activate. Deactivate solo aparece cuando el applet ya está activo."
+ },
+ "kc-294287f620": {
+  "wEn": [
+   "Hashes",
+   "Tags",
+   "Playbooks"
+  ],
+  "why": "Generas un token en la consola de Cortex y lo pegas en la Broker VM. Ese token la vincula con tu tenant."
+ },
+ "kc-5810a8676a": {
+  "wEn": [
+   "Every time one of the endpoints connected to the Broker VM restarts",
+   "Only when the applet fails and must be reinstalled",
+   "Never: all applets come activated by default"
+  ],
+  "why": "Los applets de un Broker VM vienen inactivos; hay que activarlos antes de usarlos por primera vez en esa instancia. Por eso un applet inactivo solo ofrece la opción Activate."
+ },
+ "kc-5cbbcc2df7": {
+  "wEn": [
+   "A Kafka cluster",
+   "A correlation rule",
+   "A default dashboard"
+  ],
+  "why": "Según el cuestionario del curso, la configuración SSH es el requisito correcto entre las opciones. Un clúster de Kafka, una regla de correlación o un dashboard no tienen relación con activar este applet."
+ },
+ "kc-e3597d83fb": {
+  "wEn": [
+   "Microsoft Hyper-V",
+   "Microsoft Azure",
+   "KVM"
+  ],
+  "why": "OVA es el formato de imagen de VMware, por eso se usa en VMware ESXi. Hyper-V y KVM usan otros formatos de imagen."
+ },
+ "kc-fc2fefb48d": {
+  "wEn": [
+   "From a Marketplace playbook.",
+   "From an endpoint with the agent installed.",
+   "From a PDF report."
+  ],
+  "why": "Puedes copiar la configuración de una Broker VM ya configurada a otra. Así no repites a mano los applets y ajustes."
+ },
+ "kc-5f30943562": {
+  "wEn": [
+   "An activation email is sent from the Broker VM instance to the administrator.",
+   "The Cortex XDR agent is installed on the Broker VM instance.",
+   "The password of the hypervisor running the Broker VM is entered into Cortex."
+  ],
+  "why": "Generas un token en Cortex y lo escribes en la consola local de la Broker VM. Con ese token la Broker VM queda unida a tu tenant."
+ },
+ "kc-1be2363166": {
+  "wEn": [
+   "Cytool or the Windows registry on an endpoint",
+   "Customer Support Portal or Marketplace",
+   "The case War Room or the Playground"
+  ],
+  "why": "Los detalles de configuración de la Broker VM se ven en la consola de Cortex o en la propia consola web de la Broker VM. Cytool es una herramienta del agente, no de la Broker VM."
+ },
+ "kc-802d84779d": {
+  "wEn": [
+   "Syslog Collector",
+   "Kafka Collector",
+   "Database Collector"
+  ],
+  "why": "Antes de crear un clúster de Broker VM hay que desactivar Pathfinder (y también AppSec Transporter). Los colectores de las otras opciones no aparecen en esos requisitos."
+ },
+ "kc-855f84598e": {
+  "wEn": [
+   "Customer Support Portal, in the software downloads section",
+   "Cortex XDR agent console, on the endpoint itself",
+   "Query Center, in the query context menu"
+  ],
+  "why": "La configuración detallada de la Broker VM se abre desde el ícono de engranaje (Settings) de la consola de XSIAM. El portal de soporte solo sirve para descargar la imagen, no para configurarla."
+ },
+ "kc-6a8f3f2935": {
+  "wEn": [
+   "PDF",
+   "ISO image",
+   "Excel spreadsheet"
+  ],
+  "why": "Los logs de la Broker VM se descargan como un tarball, un archivo comprimido con todos los registros. PDF o Excel no sirven para logs técnicos."
+ },
+ "kc-0fb4f8db5a": {
+  "wEn": [
+   "The configuration of all the instance's applets is deleted.",
+   "The instance gets registered in another tenant.",
+   "The network endpoints also reboot."
+  ],
+  "why": "Mientras la Broker VM se reinicia, no responde y sus applets dejan de trabajar por un rato. Su configuración se mantiene y vuelve a funcionar al terminar el reinicio."
+ },
+ "kc-b01c65c038": {
+  "wEn": [
+   "Commands are picked from a menu, without typing.",
+   "Commands are emailed to the Broker VM.",
+   "Commands are typed in the upper BVLT window."
+  ],
+  "why": "En BVLT escribes los comandos en la ventana de abajo y los ejecutas con Shift+Enter. La ventana de arriba muestra la salida, por eso no es donde escribes.",
+  "qEn": "Which statement describes the use of Broker VM Live Terminal (BVLT)?",
+  "aEn": "Commands are entered in the lower of the two BVLT windows."
+ },
+ "kc-9588d64963": {
+  "wEn": [
+   "In the upper window, pressing <Esc>.",
+   "In the lower window, pressing <Ctrl+Z>.",
+   "In the browser address bar."
+  ],
+  "why": "Según el material del curso, en la Live Terminal de la Broker VM el comando se escribe en la ventana inferior de las dos y se ejecuta con Shift+Enter. Se abre desde la consola de Cortex con Open Live Terminal."
+ },
+ "kc-c0446fdabb": {
+  "wEn": [
+   "Pathfinder",
+   "Downloads",
+   "Cyvera"
+  ],
+  "why": "En el Broker VM, los registros del applet Syslog Collector se guardan en la carpeta Anubis. Pathfinder es otro applet y Cyvera es una carpeta del agente, no del Broker VM."
+ },
+ "kc-16f59c4d44": {
+  "wEn": [
+   "The rebooted instance permanently loses its license",
+   "The rebooted instance is removed from the console",
+   "The Cortex tenant becomes unreachable for all users"
+  ],
+  "why": "Mientras se reinicia, la Broker VM no está disponible por un rato y luego vuelve sola. No pierde licencia ni se borra, y el tenant sigue accesible."
+ },
+ "kc-5a7481148f": {
+  "wEn": [
+   "Cytool on the endpoint",
+   "XQL Query Library",
+   "War Room Playground"
+  ],
+  "why": "El Network Mapper de la Broker VM escanea los IP Address Ranges definidos en la consola para descubrir equipos de la red. Cytool trabaja en un solo endpoint."
+ },
+ "kc-311043430f": {
+  "wEn": [
+   "Forensics add-on",
+   "BYOK key",
+   "Child tenant"
+  ],
+  "why": "Vulnerability Assessment depende del add-on Host Insights, que reúne el inventario de software y las vulnerabilidades de los endpoints. El add-on Forensics sirve para la investigación forense, no para vulnerabilidades."
+ },
+ "kc-997b343494": {
+  "wEn": [
+   "Emails the owner of each computer.",
+   "Reviews the licenses purchased by the organization.",
+   "Reads the WildFire logs from the last 30 days."
+  ],
+  "why": "El Network Mapper escanea los rangos de IP que eliges y encuentra hosts sin agente (unmanaged). Así ves equipos que todavía no están protegidos."
+ },
+ "kc-a84fa96125": {
+  "wEn": [
+   "Surveys sent to users",
+   "Manual review of a paper inventory",
+   "File analysis in WildFire"
+  ],
+  "why": "Además del escaneo distribuido del agente, Cortex descubre activos con el applet Network Mapper de la Broker VM. WildFire analiza archivos, no descubre activos."
+ },
+ "kc-191521d9b6": {
+  "wEn": [
+   "Once a year",
+   "Every 30 days",
+   "Only when the analyst requests it"
+  ],
+  "why": "Vulnerability Assessment cruza las bases CVE con las listas de parches cada cuatro horas, es decir, varias veces al día. Hacerlo una vez al mes o al año dejaría huecos largos."
+ },
+ "kc-5a80f3c9d8": {
+  "wEn": [
+   "An endpoint that is powered off",
+   "An endpoint with no assigned owner",
+   "An endpoint with an outdated Cortex XDR agent"
+  ],
+  "why": "Un activo no gestionado (unmanaged) es un endpoint sin el agente Cortex XDR instalado. Un agente desactualizado sigue siendo gestionado, solo necesita una actualización."
+ },
+ "kc-ea94c95e86": {
+  "wEn": [
+   "Query Center",
+   "Widget Library",
+   "Causality View"
+  ],
+  "why": "El Unified Asset Inventory reúne en una sola vista los activos locales y de la nube. La Causality View muestra la cadena de un ataque, no un inventario."
+ },
+ "kc-bd32ecf062": {
+  "wEn": [
+   "XDR Prevent includes everything in Pro, plus playbook automation and third-party data analytics.",
+   "XDR Pro only works on servers, while Prevent only works on workstations and laptops.",
+   "There are no feature differences: only the license duration changes."
+  ],
+  "why": "Cortex XDR Prevent es la protección del endpoint. XDR Pro suma a eso la recopilación de datos, el análisis y la búsqueda de amenazas. Es al revés de la primera opción: Pro incluye Prevent, no al contrario.",
+  "qEn": "What is the main difference between Cortex XDR Prevent and Cortex XDR Pro?",
+  "aEn": "XDR Pro includes everything in Prevent plus advanced data collection, analytics and threat hunting tools."
+ },
+ "kc-7ac5d622dc": {
+  "wEn": [
+   "To encrypt the emails the organization sends to its external customers.",
+   "To install antivirus on remote employees' laptops.",
+   "To reduce the bandwidth used by cloud applications."
+  ],
+  "why": "Cloud Posture revisa la configuración de tus nubes y el cumplimiento de normas, para encontrar errores de configuración. No cifra correos ni instala antivirus.",
+  "qEn": "Which key area of cloud security does the Cortex Cloud Cloud Posture module focus on?",
+  "aEn": "Making sure cloud environments are securely configured and compliant"
+ },
+ "kc-4f604c5d7b": {
+  "wEn": [
+   "Writing XQL queries in Query Builder",
+   "Endpoint protection with the agent",
+   "Creating dashboards"
+  ],
+  "why": "La licencia Premium añade la gestión de la superficie de ataque externa, que ve tus activos expuestos en internet. XQL, protección de endpoints y dashboards ya vienen en Enterprise.",
+  "qEn": "Which feature is included in the XSIAM Premium license but not in the XSIAM Enterprise license?",
+  "aEn": "External attack surface visibility"
+ },
+ "kc-448650666b": {
+  "wEn": [
+   "Cortex Xpanse",
+   "Cortex XDR Prevent",
+   "WildFire"
+  ],
+  "why": "Cortex XSOAR es la plataforma de orquestación y automatización: con playbooks estandariza procesos y coordina varias herramientas. Xpanse gestiona la superficie de ataque y XDR Prevent protege endpoints.",
+  "qEn": "Which Cortex product fits an organization that needs to standardize processes, automate repetitive tasks and manage incidents across multiple tools?",
+  "aEn": "Cortex XSOAR"
+ },
+ "kc-e7f11f12d1": {
+  "wEn": [
+   "XQL queries",
+   "Malware protection",
+   "Management console"
+  ],
+  "why": "La gestión de vulnerabilidades forma parte de los complementos opcionales de Cortex XDR Pro (análisis del host). Las búsquedas de amenazas y la protección de endpoints ya vienen en las licencias base.",
+  "qEn": "What is available as an optional add-on for Cortex XDR Pro?",
+  "aEn": "Vulnerability management"
+ },
+ "kc-37fa1cbfed": {
+  "wEn": [
+   "Cloud Posture",
+   "Cortex Gateway",
+   "Network Mapper"
+  ],
+  "why": "Cloud Runtime protege hosts y contenedores en la nube mientras se ejecutan. Cloud Posture revisa configuraciones (postura), no amenazas en tiempo de ejecución.",
+  "qEn": "Which Cortex Cloud module protects cloud workloads (hosts and containers) from runtime threats?",
+  "aEn": "Cloud Runtime"
+ },
+ "kc-de8f1e6a1b": {
+  "wEn": [
+   "Physical next-generation firewalls",
+   "On-site audits",
+   "Laptops for the analysts"
+  ],
+  "why": "La licencia XSIAM NG-SIEM incluye herramientas de búsqueda proactiva de amenazas: consultas y herramientas para que los analistas busquen amenazas en su entorno.",
+  "qEn": "Which feature is included in the XSIAM NG-SIEM license?",
+  "aEn": "Proactive threat hunting tools"
+ },
+ "kc-31906de49a": {
+  "wEn": [
+   "To automate incident response with playbooks across several security tools.",
+   "To run suspicious files in an isolated environment to get a verdict.",
+   "To encrypt customer data with the organization's own keys."
+  ],
+  "why": "Xpanse descubre desde fuera los activos de la organización expuestos a internet y sus riesgos. Automatizar con playbooks es tarea de XSOAR, y el sandbox es WildFire.",
+  "qEn": "What is the main goal of the Cortex Xpanse module?",
+  "aEn": "Giving a complete view of the organization's internet-facing assets and identifying their risks"
+ },
+ "kc-db612aefc9": {
+  "wEn": [
+   "It prevents installing operating system updates",
+   "It forces devices to disconnect from the network",
+   "It only protects devices that are turned off"
+  ],
+  "why": "Si solo usas protección de endpoints, solo ves datos del endpoint. No ves red, nube ni identidad, así que la búsqueda de amenazas queda incompleta."
+ },
+ "kc-2c35a14823": {
+  "wEn": [
+   "It stores fewer data types",
+   "It needs more separate tools",
+   "It requires investigating every event manually"
+  ],
+  "why": "XSIAM agrupa alertas relacionadas en incidentes y automatiza la respuesta, así el analista recibe mucho menos ruido. Las otras opciones son desventajas, no ventajas."
+ },
+ "kc-2cd33f5202": {
+  "wEn": [
+   "It cannot receive logs from firewalls",
+   "It isolates endpoints without warning",
+   "It encrypts users' files"
+  ],
+  "why": "Un SIEM tradicional suele generar muchos falsos positivos y eso causa fatiga de alertas en el SOC. Sí recibe registros de firewalls; es justo una de sus funciones."
+ },
+ "kc-420c800d0b": {
+  "wEn": [
+   "Increasing the number of consoles each analyst uses",
+   "Stopping endpoint data collection",
+   "Replacing analysts with external auditors"
+  ],
+  "why": "Cortex XSIAM busca consolidar muchas herramientas de seguridad (SIEM, EDR, SOAR y más) en una sola plataforma. Así el analista trabaja con menos consolas, no con más."
+ },
+ "kc-e5b9d977f6": {
+  "wEn": [
+   "It removes the need for passwords",
+   "It replaces backups",
+   "It guarantees there will be no more phishing attacks"
+  ],
+  "why": "Cortex XDR combina varias capas de protección (firmas, WildFire, análisis local y de comportamiento), así que bloquea ataques conocidos y también nuevos. Ninguna herramienta garantiza que no habrá más ataques."
+ },
+ "kc-c4709cc286": {
+  "wEn": [
+   "It cannot isolate compromised endpoints from the network",
+   "It cannot run XQL queries on endpoints",
+   "It does not detect known malware"
+  ],
+  "why": "XDR no permite crear modelos de datos para logs de terceros, cosa que sí hace XSIAM. En cambio, XDR sí aísla endpoints y detecta malware conocido."
+ },
+ "kc-9c9c2cedb7": {
+  "wEn": [
+   "It blocks exploits in the memory of each endpoint",
+   "It replaces the organization's firewalls",
+   "It installs missing patches on devices"
+  ],
+  "why": "Un SIEM junta y correlaciona eventos de muchas fuentes, y así da al SOC una visión general de la seguridad. Bloquear exploits es trabajo del agente del endpoint."
+ },
+ "kc-c4ab90cb41": {
+  "wEn": [
+   "They receive very few issues to review",
+   "All issues arrive already resolved",
+   "They have no internet access in the SOC"
+  ],
+  "why": "En un SOC tradicional llegan miles de issues sueltos, casi sin contexto, y el analista pierde tiempo reuniendo información. El problema es el exceso de issues, no la falta."
+ },
+ "kc-401eccf86f": {
+  "wEn": [
+   "Too many highly experienced analysts with little work",
+   "Lack of alerts and logs to investigate",
+   "Tools that are too integrated into a single platform"
+  ],
+  "why": "Muchos SOC trabajan con herramientas antiguas que no se integran entre sí, y eso obliga a saltar entre consolas. XSIAM busca resolverlo unificando todo en una plataforma."
+ },
+ "kc-c3048e588d": {
+  "wEn": [
+   "Dashboards",
+   "Correlation engine",
+   "Report templates"
+  ],
+  "why": "Los agentes de recolección toman datos de seguridad de muchas fuentes y los envían al SIEM. El motor de correlación analiza esos datos después, no los recoge."
+ }
+}

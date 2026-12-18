@@ -55,8 +55,6 @@ La pestaña **Estudio** está pensada para leer poco de una vez, escuchar y prac
 | Glosario | Los términos técnicos (BIOC, CGO, XDM…) se subrayan con puntos: pasa el mouse o tócalos para ver una explicación corta. |
 | Imágenes | Clic para ampliar. 47 tienen pie de foto (la frase "La imagen muestra…" del texto) y 214 tienen la transcripción de su texto ("📝 Leer el texto de esta imagen"). |
 
-**Limpieza del material:** los módulos venían de PDF + traducción automática. `tools/text_clean.js` corrige palabras pegadas ("enla", "deCortex"), quita los marcadores `=====PAGE`, convierte viñetas "•" en listas, separa títulos pegados a la primera frase, pasa "Nota:" a recuadros, y unifica términos con el examen (endpoint en vez de "punto final", tenant en vez de "inquilino", playbook en vez de "manual de procedimientos"). Las secciones largas se dividen en secciones cortas navegables.
-
 **Basado en:** guías de estilo para dislexia (fondo crema o pastel, letra sin serifa ≥ 16 px, interlineado ≥ 1,5, líneas cortas, sin cursivas ni MAYÚSCULAS sostenidas) y en las técnicas de estudio con más evidencia: práctica de recuperación (*practice testing*) y práctica espaciada (*distributed practice*) (Dunlosky et al., 2013).
 
 ---
@@ -80,25 +78,6 @@ Cada una de las 550 preguntas del banco sigue el estándar de certificación:
 * **Indicadores Visuales:** Dificultad (● Fácil, ●● Media, ●●● Difícil) y *exhibits* visuales cuando el caso lo amerita.
 
 ---
-
-## 📊 Banco de Preguntas Consolidado (550 Ítems)
-
-| Origen | Cantidad | Descripción y Auditoría |
-|---|:---:|---|
-| **Bancos Originales** | 344 | Depurados y desduplicados (se eliminaron 96 copias repetidas). Auditados frente a la documentación de Palo Alto Networks: 21 claves corregidas, 52 marcadas como inventadas y 24 marcadas fuera del alcance Analyst (Broker VM interna, parsing bajo nivel). |
-| **Nuevas de Documentación Oficial** | 183 | Elaboradas estrictamente a partir de los manuales oficiales de Cortex XSIAM (módulos EDU-270c, guías de administración y arquitectura), cubriendo escenarios con diagramas y opciones múltiples. |
-| **Importadas Verificadas** | 23 | Ítems únicos de la Muestra FreeExample y del Banco Forense con clave técnica verificada. |
-
-**Distribución de preguntas confiables por dominio:**
-* Dominio 1 (Alerting & Detection): **79**
-* Dominio 2 (Incident Handling): **84**
-* Dominio 3 (Playbooks & SOAR): **62**
-* Dominio 4 (XQL & Ingestion): **68**
-* Dominio 5 (Endpoint & Cytool): **54**
-* Dominio 6 (Threat Intel & ASM): **82**
-
----
-
 ## 🛠️ Herramientas de Mantenimiento de Datos
 
 Para actualizar o regenerar los archivos de la aplicación a partir de los Markdowns del repositorio:
@@ -119,7 +98,3 @@ node tools/audit_report.js
 ```
 
 ---
-
-## 📌 Notas Importantes para el Examen
-1. **Terminología Actualizada:** Las versiones recientes de Cortex XSIAM renombran *alerts* como "issues", *incidents* como "cases" y el *Threat Response Center* como "Emerging Vulnerabilities". El examen oficial Pearson VUE y este simulador utilizan la terminología del Blueprint formal (agosto 2025).
-2. **Retorno a la Guía Central:** Para consultar la hoja de ruta general y los archivos fuente en Markdown, revisa el [README principal](../README.md).
