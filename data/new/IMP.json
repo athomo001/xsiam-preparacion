@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "IMP-001",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 4,
+    "sub": "4.4",
+    "difficulty": 1,
+    "qES": "¿Qué es un schema en el contexto de XQL?",
+    "qEN": "What is a schema in the context of XQL?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "A prebuilt playbook"
+      },
+      {
+        "letter": "B",
+        "text": "A structured description of dataset fields and types"
+      },
+      {
+        "letter": "C",
+        "text": "A threat scoring mechanism"
+      },
+      {
+        "letter": "D",
+        "text": "A list of SOC policies"
+      }
+    ],
+    "optionsES": {
+      "A": "Un playbook preconstruido",
+      "B": "Una descripción estructurada de los campos de un dataset y sus tipos de dato",
+      "C": "Un mecanismo de puntuación de amenazas",
+      "D": "Una lista de políticas del SOC"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: un playbook es automatización (SOAR), no describe la estructura de los datos.",
+      "B": "Correcta: el schema describe cada campo (nombre, tipo de dato, descripción) y el dataset al que pertenece.",
+      "C": "Incorrecta: la puntuación corresponde a Incident Scoring / SmartScore, no al schema.",
+      "D": "Incorrecta: las políticas del SOC no forman parte del modelo de datos de XQL."
+    },
+    "expES": "En XQL Search, la pestaña Schema muestra para cada campo del resultado su nombre, tipo de dato, texto descriptivo y el dataset que lo contiene. En consultas datamodel lista los campos XDM. Conocer el schema evita errores de tipo (p. ej. comparar string con int) y ayuda a elegir el campo correcto.",
+    "hint": "Piensa en qué necesitas saber de un campo antes de filtrarlo: nombre, tipo y origen.",
+    "note": "La pestaña \"Schema\" de XQL Search es donde ves los data types de los campos; no la confundas con XQL Helper (sintaxis) ni Query Library.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.3.1.1 Useful XQL User Interface Features (Schema)"
+  },
+  {
+    "id": "IMP-002",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 2,
+    "qES": "Una alerta involucra volcado de credenciales. Al revisar la causality chain observas la actividad del exhibit. ¿Qué puedes inferir?",
+    "qEN": "An alert involves credential dumping. Reviewing the causality chain, you notice the activity shown in the exhibit. What can you infer?",
+    "exhibit": "Causality chain (excerpt)\n  explorer.exe\n   └─ cmd.exe\n       └─ powershell.exe  -File C:\\Users\\Public\\run.ps1\n           └─ [Process access] lsass.exe  (PROCESS_VM_READ)",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Scripted behavior likely launched manually"
+      },
+      {
+        "letter": "B",
+        "text": "It is a known benign service activity"
+      },
+      {
+        "letter": "C",
+        "text": "Possible credential access tactic"
+      },
+      {
+        "letter": "D",
+        "text": "There is an indicator of defense evasion"
+      }
+    ],
+    "optionsES": {
+      "A": "Comportamiento scripteado probablemente lanzado manualmente",
+      "B": "Es actividad conocida y benigna de un servicio",
+      "C": "Posible táctica de Credential Access",
+      "D": "Hay un indicador de Defense Evasion"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: la cadena no permite concluir si fue manual o automatizado; no es lo relevante del hallazgo.",
+      "B": "Incorrecta: PowerShell leyendo la memoria de lsass.exe no es comportamiento benigno de servicio.",
+      "C": "Correcta: acceder a la memoria de lsass.exe es la técnica MITRE T1003.001 (OS Credential Dumping), táctica Credential Access.",
+      "D": "Incorrecta: nada en la cadena oculta o deshabilita defensas; es ejecución + acceso a credenciales."
+    },
+    "expES": "LSASS guarda en memoria hashes y tickets de los usuarios logueados. Un proceso no habitual (powershell.exe lanzado desde cmd.exe con un script) que abre lsass.exe con permisos de lectura de memoria es el patrón clásico de credential dumping (MITRE T1003.001). En XSIAM esto se ve en la causality chain y lo bloquea la protección de robo de credenciales del Malware profile.",
+    "hint": "¿Qué guarda lsass.exe en memoria y para qué lo querría leer un atacante?",
+    "note": "Asocia lsass.exe con Credential Access (T1003). En el examen el acceso a LSASS casi siempre apunta a robo de credenciales.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.5.6 Causality View; MITRE ATT&CK T1003.001 https://attack.mitre.org/techniques/T1003/001/"
+  },
+  {
+    "id": "IMP-003",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 6,
+    "sub": "6.5",
+    "difficulty": 2,
+    "qES": "Analizando una campaña de phishing necesitas validar dominios. ¿Qué dos pasos pueden ayudar a tu análisis? (Elige dos.)",
+    "qEN": "While analyzing a phishing campaign, you need to validate domains. Which two steps can assist your analysis? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Modify the domain TTL"
+      },
+      {
+        "letter": "B",
+        "text": "Cross-reference the domain indicator relationships"
+      },
+      {
+        "letter": "C",
+        "text": "Restart the endpoint agent"
+      },
+      {
+        "letter": "D",
+        "text": "Add the domains to an alert exclusion rule"
+      },
+      {
+        "letter": "E",
+        "text": "Look up the domain verdicts"
+      }
+    ],
+    "optionsES": {
+      "A": "Modificar el TTL del dominio",
+      "B": "Cruzar las relaciones del indicador de dominio (indicator relationships)",
+      "C": "Reiniciar el agente del endpoint",
+      "D": "Agregar los dominios a una alert exclusion rule",
+      "E": "Consultar los verdicts de los dominios"
+    },
+    "answer": [
+      "B",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: el TTL es configuración DNS del dueño del dominio; no aporta a validar su reputación.",
+      "B": "Correcta: las relaciones muestran IPs, otros dominios o actores ligados al dominio y conectan la campaña con otras alertas.",
+      "C": "Incorrecta: reiniciar el agente no aporta información sobre dominios.",
+      "D": "Incorrecta: una exclusión ocultaría alertas futuras; es lo contrario de validar.",
+      "E": "Correcta: el verdict (Malicious/Suspicious/Benign) y su reputación desde feeds/enriquecimiento es lo primero a revisar."
+    },
+    "expES": "TIM permite ver para cada indicador su verdict/DBot score y sus relationships. La guía usa justamente el ejemplo de phishing: un indicador lleva a otro (p. ej. un threat actor), lo que revela otras alertas, TTPs e indicadores relacionados. Excluir dominios, tocar el TTL o reiniciar agentes no valida nada.",
+    "hint": "Busca las dos acciones que agregan contexto de inteligencia sobre el dominio, no las que cambian la configuración.",
+    "note": "Verdict + Relationships es el combo de TIM para pivotear en phishing. Alert exclusion nunca es un paso de \"validación\".",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §5.7.2 Indicator Relationships; §5.2 Indicator Verdict"
+  },
+  {
+    "id": "IMP-004",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 2,
+    "sub": "2.6",
+    "difficulty": 1,
+    "qES": "¿Qué puede revelar al analista el contexto (context data) de un incidente?",
+    "qEN": "What can incident context data reveal to the analyst?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Investigation policies"
+      },
+      {
+        "letter": "B",
+        "text": "The software license status"
+      },
+      {
+        "letter": "C",
+        "text": "Compliance score"
+      },
+      {
+        "letter": "D",
+        "text": "Related users, endpoints, and alerts"
+      }
+    ],
+    "optionsES": {
+      "A": "Políticas de investigación",
+      "B": "El estado de licencia del software",
+      "C": "Puntaje de cumplimiento (compliance)",
+      "D": "Usuarios, endpoints y alertas relacionados"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: las políticas no se almacenan en el contexto del incidente.",
+      "B": "Incorrecta: el licenciamiento es información del tenant, no del incidente.",
+      "C": "Incorrecta: XSIAM no guarda un compliance score en el contexto del incidente.",
+      "D": "Correcta: el contexto agrupa las entidades del caso (usuarios, hosts, alertas, indicadores) y datos que escriben los playbooks."
+    },
+    "expES": "El contexto del incidente reúne los datos del caso: entidades involucradas (usuarios, endpoints), alertas agrupadas, indicadores y lo que escriben los playbooks (p. ej. con setParentIncidentContext). Permite ver de un vistazo el alcance del incidente y que otros playbooks reutilicen esa información.",
+    "hint": "El contexto describe el \"quién y dónde\" del incidente, no datos administrativos del tenant.",
+    "note": "Recuerda: playbooks de alerta escriben en el alert context; para el incidente se usa setParentIncidentContext y se referencia con ${parentIncidentContext}.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.5.2 (incident context data, setParentIncidentContext) y §4.2.1 Incidents"
+  },
+  {
+    "id": "IMP-005",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 4,
+    "sub": "4.1",
+    "difficulty": 1,
+    "qES": "¿Cuál de las siguientes opciones define mejor el Cortex Data Model (XDM)?",
+    "qEN": "Which of the following best defines the Cortex Data Model (XDM)?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "A policy validation tool"
+      },
+      {
+        "letter": "B",
+        "text": "A script engine for executing remediation"
+      },
+      {
+        "letter": "C",
+        "text": "A predefined schema for organizing and querying telemetry data"
+      },
+      {
+        "letter": "D",
+        "text": "A user-specific threat intelligence feed"
+      }
+    ],
+    "optionsES": {
+      "A": "Una herramienta de validación de políticas",
+      "B": "Un motor de scripts para ejecutar remediación",
+      "C": "Un esquema predefinido para organizar y consultar datos de telemetría",
+      "D": "Un feed de threat intelligence específico por usuario"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: XDM no valida políticas; es un modelo de datos.",
+      "B": "Incorrecta: la remediación la ejecutan playbooks/scripts, no el modelo de datos.",
+      "C": "Correcta: XDM es un esquema unificado que normaliza datos de distintas fuentes para consultarlos con los mismos campos (xdm.*).",
+      "D": "Incorrecta: los feeds de TI se gestionan en Threat Intel Management, no en XDM."
+    },
+    "expES": "XDM normaliza logs de fuentes heterogéneas (firewall, endpoint, identidad, cloud) en campos comunes como xdm.source.ipv4 o xdm.event.type. Así una sola consulta \"datamodel dataset = *\" cubre todas las fuentes mapeadas sin conocer el nombre de cada campo crudo.",
+    "hint": "Piensa en por qué existen campos como xdm.source.ipv4 usados igual para cualquier fuente.",
+    "note": "XDM = normalización. Consulta con \"datamodel\" en vez de \"dataset\"; los campos empiezan con xdm.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.3.1 XQL Search (sintaxis para consultar el Cortex Data Model, XDM)"
+  },
+  {
+    "id": "IMP-006",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 2,
+    "qES": "Un analista investiga un posible movimiento lateral. ¿Qué dos tipos de evidencia forense son más útiles? (Elige dos.)",
+    "qEN": "An analyst is investigating suspicious lateral movement. Which two types of forensic evidence are most helpful? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "PowerShell command history"
+      },
+      {
+        "letter": "B",
+        "text": "Browser cache"
+      },
+      {
+        "letter": "C",
+        "text": "Font configuration files"
+      },
+      {
+        "letter": "D",
+        "text": "Remote login event logs"
+      },
+      {
+        "letter": "E",
+        "text": "Recycle Bin contents"
+      }
+    ],
+    "optionsES": {
+      "A": "Historial de comandos de PowerShell",
+      "B": "Caché del navegador",
+      "C": "Archivos de configuración de fuentes",
+      "D": "Logs de eventos de inicio de sesión remoto",
+      "E": "Contenido de la Papelera de reciclaje"
+    },
+    "answer": [
+      "A",
+      "D"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Correcta: PSReadline (categoría Command History) muestra comandos como Invoke-Command o Enter-PSSession usados para pivotear.",
+      "B": "Incorrecta: el historial/caché web sirve para phishing o descargas, no para pivoteo interno.",
+      "C": "Incorrecta: no aportan evidencia de actividad del atacante.",
+      "D": "Correcta: los Event Logs (logon tipo 3/10, RDP, WinRM) muestran desde dónde y con qué cuenta se autenticó el atacante.",
+      "E": "Incorrecta: archivos borrados (Deleted Files) no evidencian conexiones entre hosts."
+    },
+    "expES": "El movimiento lateral deja rastros de autenticación remota (Event Log: logons de red, RDP, WinRM) y de comandos ejecutados para pivotear (PowerShell PSReadline). En Forensics de XSIAM se recolectan con las categorías Command History y Log Search/Event Log.",
+    "hint": "Busca evidencia de \"quién se conectó a qué host\" y \"qué comandos se escribieron\".",
+    "note": "Memoriza categorías de Forensics hunt: Command History (PSReadline), Log Search (Event Log), Persistence, Process Execution, Network Data, Remote Access.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.8.2.1.1 Create a hunt (tabla de categorías: Command History, Log Search)"
+  },
+  {
+    "id": "IMP-007",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 1,
+    "qES": "¿Para qué se usa la causality chain en las investigaciones de Cortex XSIAM?",
+    "qEN": "What is the causality chain used for in Cortex XSIAM investigations?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mapping users to devices"
+      },
+      {
+        "letter": "B",
+        "text": "Visualizing process relationships and execution flow"
+      },
+      {
+        "letter": "C",
+        "text": "Exporting reports for compliance"
+      },
+      {
+        "letter": "D",
+        "text": "Identifying license usage"
+      }
+    ],
+    "optionsES": {
+      "A": "Mapear usuarios a dispositivos",
+      "B": "Visualizar las relaciones entre procesos y el flujo de ejecución",
+      "C": "Exportar reportes de cumplimiento",
+      "D": "Identificar el uso de licencias"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: la relación usuario-host está en el contexto/asset, no es el propósito de la cadena causal.",
+      "B": "Correcta: muestra desde el Causality Group Owner la secuencia padre-hijo de procesos y sus eventos (archivos, red, registro).",
+      "C": "Incorrecta: los reportes se generan en Reports/Dashboards.",
+      "D": "Incorrecta: el uso de licencias se ve en la configuración del tenant."
+    },
+    "expES": "La Causality View reconstruye la cadena de ejecución desde el Causality Group Owner (CGO): procesos padre-hijo, archivos creados, conexiones de red y cambios de registro, marcando el proceso que disparó la alerta. Es la herramienta principal para entender cómo se llegó a la alerta.",
+    "hint": "Recuerda el concepto de CGO y los nodos padre-hijo.",
+    "note": "Causality chain = árbol de procesos desde el CGO; Timeline = secuencia temporal de eventos/alertas del incidente.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.5.6 Causality View"
+  },
+  {
+    "id": "IMP-008",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 2,
+    "sub": "2.4",
+    "difficulty": 1,
+    "qES": "¿Qué funcionalidad permite a los respondedores actuar directamente desde dentro de Cortex XSIAM?",
+    "qEN": "Which feature enables incident responders to directly respond from within Cortex XSIAM?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Asset inventory"
+      },
+      {
+        "letter": "B",
+        "text": "XQL scheduled queries"
+      },
+      {
+        "letter": "C",
+        "text": "Endpoint profiles"
+      },
+      {
+        "letter": "D",
+        "text": "Native response actions"
+      }
+    ],
+    "optionsES": {
+      "A": "Asset inventory",
+      "B": "Consultas XQL programadas (scheduled queries)",
+      "C": "Perfiles de endpoint",
+      "D": "Acciones de respuesta nativas (native response actions)"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el inventario lista activos; no ejecuta acciones de contención.",
+      "B": "Incorrecta: las scheduled queries recuperan datos periódicamente; no responden sobre endpoints.",
+      "C": "Incorrecta: los perfiles definen protección preventiva, no respuesta durante un incidente.",
+      "D": "Correcta: Isolate, Live Terminal, Run Script, Remediate, Search and Destroy, File Retrieval, etc. se lanzan desde la consola."
+    },
+    "expES": "XSIAM ofrece Response Actions nativas que dependen del agente: aislar endpoint, Live Terminal, ejecutar scripts, remediar cambios maliciosos, Search and Destroy, recuperar archivos, malware scan, terminar procesos y bloquear archivos. Su estado se sigue en el Action Center.",
+    "hint": "Busca la funcionalidad que actúa sobre el endpoint durante el incidente, no la que configura o consulta.",
+    "note": "Response Actions viven en la sección 4.9 de la guía y se rastrean en el Action Center. Aislar mantiene la comunicación con XSIAM.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.9 Response Actions"
+  },
+  {
+    "id": "IMP-009",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 3,
+    "sub": "3.1",
+    "difficulty": 2,
+    "qES": "Une cada tipo de incidente con la acción de respuesta de playbook adecuada.",
+    "qEN": "Match each incident type with the appropriate playbook response action.",
+    "expES": "Los playbooks de respuesta contienen el vector afectado: ransomware → aislar el endpoint para frenar cifrado y propagación; robo de credenciales → resetear la cuenta y auditar logins; phishing → extraer cabeceras/indicadores y eliminar los correos de los buzones; exfiltración → bloquear el destino y cortar la sesión.",
+    "hint": "Pregúntate qué recurso compromete cada amenaza: un host, una cuenta, un buzón o un canal de salida.",
+    "note": "Patrón de examen: ransomware = isolate; credenciales = reset password; phishing = search & delete emails.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.9 Response Actions; §4.10 Playbooks (tareas de respuesta)",
+    "match": [
+      [
+        "Ransomware",
+        "Ransomware",
+        "Isolate endpoint and disable network access",
+        "Aislar el equipo y cortar su acceso a la red"
+      ],
+      [
+        "Credential Theft",
+        "Robo de credenciales",
+        "Reset user password and audit login logs",
+        "Cambiar la contraseña y revisar los inicios de sesión"
+      ],
+      [
+        "Phishing Email",
+        "Correo de phishing",
+        "Extract headers and delete suspicious emails",
+        "Extraer las cabeceras y borrar los correos sospechosos"
+      ],
+      [
+        "Data Exfiltration",
+        "Robo de datos hacia afuera (exfiltración)",
+        "Block exfiltration domain and terminate session",
+        "Bloquear el dominio de destino y cortar la sesión"
+      ]
+    ]
+  },
+  {
+    "id": "IMP-010",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 1,
+    "sub": "1.4",
+    "difficulty": 2,
+    "qES": "Une cada tipo de alerta con su método de detección principal.",
+    "qEN": "Match each alert type to its primary detection method.",
+    "expES": "Fuentes de alerta del blueprint 1.4: IOC rules comparan artefactos con valores conocidos maliciosos; BIOC rules detectan comportamientos (cadenas de eventos) en datos de endpoint/eventos; Correlation rules son consultas XQL programadas sobre cualquier dataset; XDR Agent genera alertas desde sus módulos (malware, exploit, BTP, etc.).",
+    "hint": "Distingue \"valor conocido\" (qué) de \"comportamiento\" (cómo) y de \"consulta sobre varias fuentes\".",
+    "note": "IOC = qué (hash/IP/dominio); BIOC = cómo (comportamiento); Correlation = XQL sobre cualquier dataset con time window.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.1 (4.1.1 BIOC, 4.1.2 IOCs, 4.1.3 Correlation Rules)",
+    "match": [
+      [
+        "IOC",
+        "IOC: indicador de compromiso",
+        "Known bad indicator match",
+        "Coincide con un dato malo ya conocido"
+      ],
+      [
+        "BIOC",
+        "BIOC: indicador de comportamiento",
+        "Behavioral patterns in endpoint/event data",
+        "Patrones de conducta en los datos del equipo o de los eventos"
+      ],
+      [
+        "Correlation",
+        "Regla de correlación",
+        "Multi-source activity correlation (XQL)",
+        "Cruza actividad de varias fuentes, con XQL"
+      ],
+      [
+        "XDR Agent",
+        "Agente XDR",
+        "Native agent telemetry/prevention modules",
+        "Módulos de prevención y datos propios del agente"
+      ]
+    ]
+  },
+  {
+    "id": "IMP-011",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 2,
+    "qES": "¿Qué dato forense es más útil para determinar la persistencia de malware en un host?",
+    "qEN": "What forensic data is most useful for determining malware persistence on a host?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Network flows"
+      },
+      {
+        "letter": "B",
+        "text": "Auto-start registry entries"
+      },
+      {
+        "letter": "C",
+        "text": "Parent process tree"
+      },
+      {
+        "letter": "D",
+        "text": "DNS queries"
+      }
+    ],
+    "optionsES": {
+      "A": "Flujos de red",
+      "B": "Entradas de autoarranque en el registro",
+      "C": "Árbol de procesos padre",
+      "D": "Consultas DNS"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: los flujos muestran comunicación (C2), no cómo el malware sobrevive a un reinicio.",
+      "B": "Correcta: Registry Persistence (Run keys, etc.) de la categoría Persistence revela qué se ejecuta automáticamente al iniciar.",
+      "C": "Incorrecta: el árbol de procesos explica la ejecución, no el mecanismo que la repite tras reiniciar.",
+      "D": "Incorrecta: el DNS sirve para detectar dominios C2, no persistencia."
+    },
+    "expES": "La categoría Persistence de Forensics recolecta Drivers, Registry Persistence (claves de autoarranque), Scheduled Tasks, Services y Startup Folder, e incluso muestra el verdict de WildFire de los ejecutables asociados. Las claves de autoarranque son el mecanismo de persistencia más común en Windows.",
+    "hint": "¿Qué hace que un malware vuelva a ejecutarse después de reiniciar el equipo?",
+    "note": "Persistence en Forensics = Drivers, Registry, Scheduled Tasks, Services, Startup Folder.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.8.2.1.1 Create a hunt (categoría Persistence) y \"Review persistence search results\""
+  },
+  {
+    "id": "IMP-012",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 2,
+    "sub": "2.1",
+    "difficulty": 2,
+    "qES": "¿Qué dispara la creación automática de un incidente en Cortex XSIAM?",
+    "qEN": "What triggers the automatic creation of an incident in Cortex XSIAM?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Completion of a playbook"
+      },
+      {
+        "letter": "B",
+        "text": "Manual alert starring"
+      },
+      {
+        "letter": "C",
+        "text": "Detection of a defined IOC, BIOC, or correlation rule match"
+      },
+      {
+        "letter": "D",
+        "text": "A scheduled XQL query returning results"
+      }
+    ],
+    "optionsES": {
+      "A": "La finalización de un playbook",
+      "B": "Marcar manualmente una alerta con estrella (starring)",
+      "C": "La detección de una coincidencia con una regla IOC, BIOC o de correlación definida",
+      "D": "Una consulta XQL programada que devuelve resultados"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: los playbooks se ejecutan sobre alertas/incidentes ya existentes; no los originan.",
+      "B": "Incorrecta: el starring solo destaca incidentes; no crea nuevos.",
+      "C": "Correcta: las reglas de detección generan alertas y XSIAM las agrupa automáticamente en incidentes.",
+      "D": "Incorrecta: una scheduled query solo recupera datos; para alertar se usa una correlation rule."
+    },
+    "expES": "Las reglas de detección (IOC, BIOC, correlation, analytics y alertas del agente o de terceros) generan alertas. El motor de agrupación de XSIAM (grouping/stitching) las asigna automáticamente a un incidente nuevo o existente según sus atributos. Una scheduled query no crea alertas; una correlation rule sí.",
+    "hint": "El incidente nace de alertas; piensa qué genera alertas.",
+    "note": "Scheduled query ≠ correlation rule: solo la segunda genera alertas (y así incidentes).",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.1 Incidents; §4.1 Detection rules"
+  },
+  {
+    "id": "IMP-013",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 4,
+    "sub": "4.5",
+    "difficulty": 1,
+    "qES": "Une cada funcionalidad de XQL con su función.",
+    "qEN": "Match each XQL feature with its function.",
+    "expES": "En XQL Search: Query Library guarda consultas predefinidas y personales que se pueden compartir; XQL Helper describe los stage commands y da ejemplos; Schema muestra nombre, tipo de dato, descripción y dataset de cada campo; las Scheduled Queries corren a intervalos o en un momento específico.",
+    "hint": "Relaciona cada nombre con lo que literalmente promete: biblioteca, ayuda, programación y esquema.",
+    "note": "Pregunta típica: \"¿qué pestaña tiene los data types?\" → Schema. \"¿Dónde ves ejemplos de stages?\" → XQL Helper.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.3.1.1 Useful XQL User Interface Features",
+    "match": [
+      [
+        "Query Library",
+        "Biblioteca de consultas",
+        "Provides reusable, shareable queries",
+        "Ofrece consultas que se pueden reutilizar y compartir"
+      ],
+      [
+        "XQL Helper",
+        "Ayuda de XQL",
+        "Describes stage commands with syntax examples",
+        "Describe los comandos (stages) con ejemplos de cómo se escriben"
+      ],
+      [
+        "Scheduled Query",
+        "Consulta programada",
+        "Executes a query at defined intervals/times",
+        "Ejecuta una consulta cada cierto tiempo o a una hora definida"
+      ],
+      [
+        "Schema",
+        "Esquema",
+        "Displays dataset field names and data types",
+        "Muestra los nombres de los campos y su tipo de dato"
+      ]
+    ]
+  },
+  {
+    "id": "IMP-014",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 1,
+    "sub": "1.3",
+    "difficulty": 2,
+    "qES": "¿Qué acción se puede realizar mediante una lógica de priorización personalizada?",
+    "qEN": "Which action can be performed through custom prioritization logic?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increase the incident score based on alert attributes such as tags"
+      },
+      {
+        "letter": "B",
+        "text": "Restart the agent remotely"
+      },
+      {
+        "letter": "C",
+        "text": "Export raw logs to CSV"
+      },
+      {
+        "letter": "D",
+        "text": "Modify the alert source"
+      }
+    ],
+    "optionsES": {
+      "A": "Aumentar el score del incidente según atributos de la alerta, como tags",
+      "B": "Reiniciar el agente de forma remota",
+      "C": "Exportar logs crudos a CSV",
+      "D": "Modificar la fuente de la alerta"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: las Scoring Rules asignan puntaje a alertas que cumplen criterios (atributos, assets) y suben el score del incidente.",
+      "B": "Incorrecta: reiniciar el agente es una acción de endpoint, no de priorización.",
+      "C": "Incorrecta: exportar datos no prioriza incidentes.",
+      "D": "Incorrecta: la fuente de una alerta la define la detección; la priorización no la cambia."
+    },
+    "expES": "En Incident Configuration → Scoring Rules se definen reglas con criterios de atributos de alerta y assets; cada alerta que coincide suma el score de la regla (con sub-reglas jerárquicas) y el incidente refleja ese puntaje. Precedencia: Manual Score > Rule Based Score > SmartScore.",
+    "hint": "La priorización personalizada cambia el puntaje, no las alertas ni los endpoints.",
+    "note": "Orden de precedencia de scores: Manual > Rule-based (Scoring Rules) > SmartScore.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.5 Manage Incident Scoring"
+  },
+  {
+    "id": "IMP-015",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 3,
+    "sub": "3.3",
+    "difficulty": 2,
+    "qES": "Un analista usa el Playground para validar la ejecución de un playbook. ¿Qué dos resultados indican una prueba exitosa? (Elige dos.)",
+    "qEN": "An analyst uses the Playground to validate playbook execution. Which two outcomes indicate a successful test? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Alerts were auto-deleted"
+      },
+      {
+        "letter": "B",
+        "text": "The live environment was updated"
+      },
+      {
+        "letter": "C",
+        "text": "All expected tasks executed as planned"
+      },
+      {
+        "letter": "D",
+        "text": "The test alert was promoted to a production incident"
+      },
+      {
+        "letter": "E",
+        "text": "No unintended errors were logged"
+      }
+    ],
+    "optionsES": {
+      "A": "Las alertas se eliminaron automáticamente",
+      "B": "El entorno productivo se actualizó",
+      "C": "Todas las tareas esperadas se ejecutaron según lo planificado",
+      "D": "La alerta de prueba se promovió a incidente productivo",
+      "E": "No se registraron errores no previstos"
+    },
+    "answer": [
+      "C",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: borrar alertas no es un criterio de éxito de una prueba.",
+      "B": "Incorrecta: el Playground no está conectado a una investigación activa; cambiar producción sería un efecto no deseado.",
+      "C": "Correcta: la prueba confirma que el flujo recorre las tareas esperadas.",
+      "D": "Incorrecta: el Playground es un área de prueba aislada; no debe generar incidentes productivos.",
+      "E": "Correcta: una ejecución limpia, sin errores inesperados, valida la lógica antes de producción."
+    },
+    "expES": "El Playground es un entorno no productivo, no conectado a una investigación activa, para desarrollar y probar scripts, comandos y playbooks (también puede usarse como test data del Playbook Debugger). Una prueba exitosa ejecuta las tareas previstas sin errores inesperados y sin afectar alertas o incidentes reales.",
+    "hint": "Una prueba aislada se mide por lo que se ejecutó correctamente, no por cambios en producción.",
+    "note": "Playground = área de pruebas no conectada a investigaciones vivas. Se recrea con /playground_create.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.10.15 Playgrounds; §4.10.14 Debugger (test data: Playground)"
+  },
+  {
+    "id": "IMP-016",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 6,
+    "sub": "6.1",
+    "difficulty": 2,
+    "qES": "Revisas direcciones IP sospechosas importadas desde VirusTotal. ¿Qué dos acciones de Cortex XSIAM son pasos siguientes válidos? (Elige dos.)",
+    "qEN": "You are reviewing suspicious IP addresses imported from VirusTotal. Which two Cortex XSIAM actions are valid next steps? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Enrich incidents with the indicator"
+      },
+      {
+        "letter": "B",
+        "text": "Use syslog to flush logs"
+      },
+      {
+        "letter": "C",
+        "text": "Create a block rule for the indicator"
+      },
+      {
+        "letter": "D",
+        "text": "Update the browser cache"
+      },
+      {
+        "letter": "E",
+        "text": "Add the IPs to an alert exclusion rule"
+      }
+    ],
+    "optionsES": {
+      "A": "Enriquecer los incidentes con el indicador",
+      "B": "Usar syslog para vaciar logs",
+      "C": "Crear una regla de bloqueo para el indicador",
+      "D": "Actualizar la caché del navegador",
+      "E": "Agregar las IP a una alert exclusion rule"
+    },
+    "answer": [
+      "A",
+      "C"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Correcta: los indicadores de TIM enriquecen alertas/incidentes y dan contexto de reputación al analista.",
+      "B": "Incorrecta: syslog es transporte de logs; \"vaciar logs\" no es una acción de XSIAM.",
+      "C": "Correcta: con un verdict malicioso se puede crear una regla de prevención/IOC para bloquear o detectar la IP.",
+      "D": "Incorrecta: el navegador no tiene relación con indicadores de TIM.",
+      "E": "Incorrecta: excluir alertas de IP sospechosas ocultaría actividad maliciosa."
+    },
+    "expES": "Los indicadores ingeridos desde feeds o integraciones (como VirusTotal) se usan para enriquecer investigaciones y, si se confirman como maliciosos, para crear reglas de detección/prevención (IOC rules, indicator prevention rules, EDL). Excluir alertas de esos indicadores sería contraproducente.",
+    "hint": "Busca acciones que usen el indicador para dar contexto o para detener amenazas.",
+    "note": "Ciclo TIM: ingestar → enriquecer/verdict → actuar (regla IOC o prevención). Las exclusiones son para falsos positivos confirmados.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §5.3 Indicator Ingestion; §5.4 Indicator Rules"
+  },
+  {
+    "id": "IMP-017",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 6,
+    "sub": "6.1",
+    "difficulty": 1,
+    "qES": "¿Cuál es el rol de importar indicadores en Cortex XSIAM?",
+    "qEN": "What is the role of importing indicators into Cortex XSIAM?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "To reset alert policies"
+      },
+      {
+        "letter": "B",
+        "text": "To update firewall firmware"
+      },
+      {
+        "letter": "C",
+        "text": "To automate endpoint isolation"
+      },
+      {
+        "letter": "D",
+        "text": "To enrich investigations with external threat data"
+      }
+    ],
+    "optionsES": {
+      "A": "Restablecer políticas de alertas",
+      "B": "Actualizar el firmware del firewall",
+      "C": "Automatizar el aislamiento de endpoints",
+      "D": "Enriquecer las investigaciones con datos de amenazas externos"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: importar indicadores no modifica políticas de alertas.",
+      "B": "Incorrecta: el firmware se gestiona en el propio firewall/Panorama.",
+      "C": "Incorrecta: el aislamiento es una response action; los indicadores pueden alimentar un playbook, pero ese no es su rol.",
+      "D": "Correcta: los indicadores de feeds/integraciones agregan contexto y reputación a alertas e incidentes."
+    },
+    "expES": "Threat Intel Management ingesta indicadores desde feeds (fuentes específicas como AutoFocus o genéricas como CSV/JSON/TAXII). Estos indicadores se asocian a alertas, aportan verdict/reputación y relaciones, y permiten priorizar y detectar mejor.",
+    "hint": "Piensa en para qué sirve la inteligencia de amenazas dentro de una investigación.",
+    "note": "Importar indicadores = contexto. Para bloquear se crean reglas (IOC/prevention) a partir de ellos.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §5.1 Threat Intel Concepts; §5.3 Indicator Ingestion"
+  },
+  {
+    "id": "IMP-018",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 1,
+    "qES": "En el módulo Identity Threat Detection and Response (ITDR), ¿qué indica típicamente una \"identidad comprometida\"?",
+    "qEN": "In the Identity Threat Detection and Response (ITDR) module, what does a \"compromised identity\" typically indicate?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "A failed software update"
+      },
+      {
+        "letter": "B",
+        "text": "A missing antivirus signature"
+      },
+      {
+        "letter": "C",
+        "text": "Unauthorized access or behavior from a known identity"
+      },
+      {
+        "letter": "D",
+        "text": "A USB device connection"
+      }
+    ],
+    "optionsES": {
+      "A": "Una actualización de software fallida",
+      "B": "Una firma de antivirus faltante",
+      "C": "Acceso o comportamiento no autorizado desde una identidad conocida",
+      "D": "La conexión de un dispositivo USB"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: es un problema operativo del endpoint, no de identidad.",
+      "B": "Incorrecta: las firmas son del motor antimalware; ITDR analiza identidades.",
+      "C": "Correcta: ITDR perfila el comportamiento de usuarios y cuentas y alerta cuando una identidad legítima actúa de forma anómala o no autorizada.",
+      "D": "Incorrecta: el control de USB es Device Control en los perfiles de endpoint."
+    },
+    "expES": "ITDR construye líneas base de comportamiento de usuarios y cuentas (logins, ubicaciones, horarios, accesos) y detecta desvíos como impossible travel, uso de credenciales robadas o escalamiento de privilegios. \"Identidad comprometida\" significa que una cuenta válida está siendo usada por un atacante o de forma no autorizada.",
+    "hint": "ITDR se enfoca en cuentas y usuarios, no en el software del endpoint.",
+    "note": "ITDR = analítica de identidad (User Risk View, Common Locations, impossible travel). Device Control = USB.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §20.25 Identity Threat Detection and Response (ITDR)"
+  },
+  {
+    "id": "IMP-019",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 3,
+    "sub": "3.2",
+    "difficulty": 1,
+    "qES": "¿Cuál de las siguientes opciones NO es un tipo de tarea en los playbooks de Cortex XSIAM?",
+    "qEN": "Which of the following is NOT a task type in Cortex XSIAM playbooks?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Manual task"
+      },
+      {
+        "letter": "B",
+        "text": "Automation (script) task"
+      },
+      {
+        "letter": "C",
+        "text": "Conditional task"
+      },
+      {
+        "letter": "D",
+        "text": "Reinforcement task"
+      }
+    ],
+    "optionsES": {
+      "A": "Tarea manual",
+      "B": "Tarea de automatización (script)",
+      "C": "Tarea condicional",
+      "D": "Tarea de refuerzo (reinforcement)"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: las tareas manuales existen (Standard task manual, p. ej. escalar o confirmar).",
+      "B": "Incorrecta: las Standard tasks automatizadas ejecutan scripts o comandos de integraciones.",
+      "C": "Incorrecta: las Conditional tasks son el árbol de decisión del playbook.",
+      "D": "Correcta: no existe un tipo \"Reinforcement task\"; los tipos son Standard, Conditional, Section header y Communication (Ask/Data collection)."
+    },
+    "expES": "Tipos de tareas de playbook en XSIAM: Standard (manuales o automatizadas con scripts/comandos), Conditional (decision tree, incl. preguntas simples), Section headers (agrupan y llevan timers) y Communication tasks (Ask y Data collection). \"Reinforcement\" no es un tipo de tarea.",
+    "hint": "Repasa la lista oficial de tipos de tareas: estándar, condicional, encabezados de sección y comunicación.",
+    "note": "Standard (manual/automatizada), Conditional, Section header, Communication (Ask/Data collection). Sub-playbook es una tarea que llama otro playbook.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.10.5 Playbook tasks"
+  },
+  {
+    "id": "IMP-020",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 1,
+    "sub": "1.4",
+    "difficulty": 3,
+    "qES": "Una alerta disparada por el agente Cortex XDR incluye los eventos del exhibit. ¿Qué dos tipos de fuente y lógica de detección aplican? (Elige dos.)",
+    "qEN": "An alert triggered by the Cortex XDR agent includes the events shown in the exhibit. Which two source types and detection logic apply here? (Choose two.)",
+    "exhibit": "Alert source: XDR Agent   Host: FIN-WS-22\n- winword.exe -> powershell.exe -enc JABzAD0A... (suspicious child process)\n- powershell.exe sets HKCU\\...\\CurrentVersion\\Run\\Updater (registry change)\n- powershell.exe runs C:\\Users\\jdoe\\AppData\\Roaming\\upd.ps1 (script execution)\nNo hash/IP/domain matched any indicator list.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "IOC match logic"
+      },
+      {
+        "letter": "B",
+        "text": "Endpoint telemetry collection"
+      },
+      {
+        "letter": "C",
+        "text": "Correlation rule chaining"
+      },
+      {
+        "letter": "D",
+        "text": "BIOC behavioral logic"
+      },
+      {
+        "letter": "E",
+        "text": "Attack surface rule detection"
+      }
+    ],
+    "optionsES": {
+      "A": "Lógica de coincidencia IOC",
+      "B": "Recolección de telemetría del endpoint",
+      "C": "Encadenamiento de correlation rules",
+      "D": "Lógica conductual BIOC",
+      "E": "Detección por attack surface rule"
+    },
+    "answer": [
+      "B",
+      "D"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: el exhibit indica que ningún hash/IP/dominio coincidió con indicadores; no es IOC.",
+      "B": "Correcta: proceso hijo, cambio de registro y ejecución de script son telemetría recolectada por el agente.",
+      "C": "Incorrecta: la alerta viene del agente y de un solo host; no hay correlación XQL multifuente.",
+      "D": "Correcta: la detección se basa en el comportamiento (Office → PowerShell codificado → Run key), lógica tipo BIOC.",
+      "E": "Incorrecta: las attack surface rules evalúan exposición externa (ASM), no procesos internos."
+    },
+    "expES": "El agente recolecta telemetría de procesos, registro y archivos (EDR) y la evalúa con lógica conductual: una cadena winword → powershell codificado → Run key es un patrón de comportamiento, no un valor conocido. Por eso aplican telemetría de endpoint + lógica BIOC/behavioral; no hay IOC (sin match), ni correlación multifuente, ni ASM.",
+    "hint": "Fíjate en la última línea del exhibit y en si la detección depende de valores conocidos o de comportamiento.",
+    "note": "Si no hay hash/IP/dominio conocido y sí una secuencia de acciones sospechosas, piensa en BIOC/behavioral, no en IOC.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.1.1 BIOC rules; §4.1.2 Working with IOCs"
+  },
+  {
+    "id": "IMP-021",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 6,
+    "sub": "6.7",
+    "difficulty": 2,
+    "qES": "Une cada caso de uso de Attack Surface Management con la funcionalidad que lo soporta.",
+    "qEN": "Match each Attack Surface Management use case to the feature that supports it.",
+    "expES": "Una attack surface rule define qué riesgo buscar en la superficie de ataque y genera una alerta cuando lo encuentra. El asset inventory muestra el detalle de cada activo y servicio. El Attack Surface Threat Response Center reúne amenazas emergentes y activamente explotadas (p. ej. un zero-day) y su impacto en tu superficie. El escaneo externo continuo mantiene actualizado el estado.",
+    "hint": "Separa \"definir el riesgo\", \"ver el activo\", \"amenaza nueva de alto perfil\" y \"vigilancia permanente\".",
+    "note": "Zero-day publicado en un blog → Attack Surface → Threat Response Center. Riesgo puntual detectado → Attack Surface Rule.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.1.4 Attack Surface Rules; §12.5 Unified Asset Inventory; §13 Attack Surface Management; blueprint 6.6-6.8",
+    "match": [
+      [
+        "Identify exposed services and CVEs",
+        "Identificar servicios expuestos y CVE",
+        "Attack surface rules",
+        "Reglas de superficie de ataque"
+      ],
+      [
+        "Review vulnerable asset details",
+        "Revisar el detalle de un activo vulnerable",
+        "Asset inventory",
+        "Inventario de activos"
+      ],
+      [
+        "Investigate emerging, actively exploited threats",
+        "Investigar amenazas nuevas que ya se están explotando",
+        "Threat Response Center",
+        "Centro de respuesta a amenazas"
+      ],
+      [
+        "Monitor evolving service risks",
+        "Vigilar cómo cambian los riesgos de los servicios",
+        "Continuous ASM scanning",
+        "Escaneo continuo de ASM"
+      ]
+    ]
+  },
+  {
+    "id": "IMP-022",
+    "origin": "Muestra_XSIAM_AN_FreeExample.md",
+    "domain": 6,
+    "sub": "6.8",
+    "difficulty": 1,
+    "qES": "¿Cuál es el propósito central de las attack surface rules?",
+    "qEN": "What is the core purpose of attack surface rules?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "To define user access roles"
+      },
+      {
+        "letter": "B",
+        "text": "To detect and classify exposed services or CVEs"
+      },
+      {
+        "letter": "C",
+        "text": "To monitor email phishing attacks"
+      },
+      {
+        "letter": "D",
+        "text": "To apply endpoint policy configurations"
+      }
+    ],
+    "optionsES": {
+      "A": "Definir roles de acceso de usuarios",
+      "B": "Detectar y clasificar servicios expuestos o CVE",
+      "C": "Monitorear ataques de phishing por correo",
+      "D": "Aplicar configuraciones de políticas de endpoint"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: los roles se definen en RBAC/Access Management.",
+      "B": "Correcta: la regla define qué riesgo de la superficie de ataque buscar y genera una alerta al detectarlo.",
+      "C": "Incorrecta: el phishing se trata con integraciones de correo y playbooks, no con reglas ASM.",
+      "D": "Incorrecta: las políticas de endpoint se aplican con profiles y policies del agente."
+    },
+    "expES": "Según la guía, una attack surface rule es una definición gestionada por Cortex XSIAM para identificar riesgos en la superficie de ataque: define qué se busca (p. ej. un servicio expuesto inseguro o vulnerable a una CVE) y el riesgo asociado. Cuando detecta una instancia, crea una alerta.",
+    "hint": "ASM mira hacia afuera: lo que tu organización expone en Internet.",
+    "note": "Attack surface rules son gestionadas por Palo Alto (puedes habilitar/deshabilitar y ajustar severidad), y generan alertas ASM.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.1.4 Attack Surface Rules"
+  },
+  {
+    "id": "IMP-023",
+    "origin": "01_Banco_Maestro_Forense_50_Preguntas.md",
+    "domain": 4,
+    "sub": "4.4",
+    "difficulty": 1,
+    "qES": "¿Qué dos sintaxis se pueden usar para agregar comentarios en una consulta XQL? (Elige dos.)",
+    "qEN": "Which two syntaxes can be used to add comments to an XQL query? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "#"
+      },
+      {
+        "letter": "B",
+        "text": "--"
+      },
+      {
+        "letter": "C",
+        "text": "//"
+      },
+      {
+        "letter": "D",
+        "text": "REM"
+      },
+      {
+        "letter": "E",
+        "text": "/* */"
+      }
+    ],
+    "optionsES": {
+      "A": "#",
+      "B": "--",
+      "C": "//",
+      "D": "REM",
+      "E": "/* */"
+    },
+    "answer": [
+      "C",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: # comenta en Python/Bash, no en XQL.",
+      "B": "Incorrecta: -- es comentario de SQL estándar, no de XQL.",
+      "C": "Correcta: // agrega un comentario de una sola línea.",
+      "D": "Incorrecta: REM es de archivos batch de Windows.",
+      "E": "Correcta: /* ... */ permite comentarios multilínea, incluso dentro de un stage."
+    },
+    "expES": "XQL acepta comentarios estilo C: \"//\" para una línea (p. ej. filter event_type = 1 //ENUM.process) y \"/* ... */\" para comentarios multilínea que pueden ir en medio de la consulta. Las reglas de parsing usan la misma convención.",
+    "hint": "XQL toma prestada la convención de comentarios del lenguaje C.",
+    "note": "La fuente original daba solo // como correcta, pero la documentación también acepta /* */. Recuerda ambas.",
+    "ref": "05_PaloAlto_Cortex_XDR_Admin_Guide.md (XQL: Add comments, // y /* */); 02_PaloAlto_XSIAM_Admin_Guide.md (Parsing Rules: // line comment, /* inner comment */)"
+  }
+]

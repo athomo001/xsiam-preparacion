@@ -1,0 +1,1078 @@
+[
+  {
+    "id": "N2B-001",
+    "domain": 2,
+    "sub": "2.4",
+    "difficulty": 1,
+    "qES": "Un analista aísla un endpoint Windows comprometido desde la pestaña Key Assets & Artifacts del incidente. Una vez completada la acción, ¿qué tráfico de red sigue permitido por defecto en el endpoint?",
+    "qEN": "An analyst isolates a compromised Windows endpoint from the Key Assets & Artifacts tab of an incident. After the action completes, which network traffic does the endpoint still allow by default?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only DNS and DHCP traffic needed to keep the IP address lease"
+      },
+      {
+        "letter": "B",
+        "text": "Only the communication between the agent and Cortex XSIAM"
+      },
+      {
+        "letter": "C",
+        "text": "Traffic to and from the IP addresses listed in an External Dynamic List (EDL)"
+      },
+      {
+        "letter": "D",
+        "text": "All sessions established before isolation, while new outbound connections are blocked"
+      }
+    ],
+    "optionsES": {
+      "A": "Solo tráfico DNS y DHCP necesario para mantener la concesión de IP",
+      "B": "Solo la comunicación entre el agente y Cortex XSIAM",
+      "C": "Tráfico hacia y desde las IP listadas en un External Dynamic List (EDL)",
+      "D": "Todas las sesiones establecidas antes del aislamiento; se bloquean solo las nuevas conexiones salientes"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el aislamiento detiene todo el acceso de red salvo hacia Cortex XSIAM; DNS/DHCP no tienen excepción por defecto.",
+      "B": "Correcta: Isolate Endpoint detiene todo el acceso de red excepto el tráfico hacia Cortex XSIAM, para que el agente siga gestionable.",
+      "C": "Incorrecta: el EDL lo consume el firewall NGFW para bloquear IP/dominios; no define excepciones del aislamiento del endpoint.",
+      "D": "Incorrecta: el aislamiento corta el tráfico existente y nuevo; solo se mantiene la comunicación con Cortex XSIAM."
+    },
+    "expES": "Al aislar un endpoint, el agente detiene todo el acceso de red excepto el tráfico hacia Cortex XSIAM, limitando el movimiento lateral pero permitiendo seguir respondiendo (Live Terminal, scripts, cancelar aislamiento). Si un proceso puntual debe seguir comunicándose (ej. VDI), se agrega al Network Isolation Allow List del perfil Agent Settings, pero eso es configuración, no el comportamiento por defecto.",
+    "hint": "Piensa qué canal necesitas conservar para seguir respondiendo sobre un host aislado.",
+    "note": "Aislado = solo habla con Cortex XSIAM. Excepciones por proceso/IP: Network Isolation Allow List (Agent Settings profile).",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.9.2 Isolate an Endpoint; §Agent Settings profile > Response Actions (Network Isolation Allow List)"
+  },
+  {
+    "id": "N2B-002",
+    "domain": 2,
+    "sub": "2.4",
+    "difficulty": 2,
+    "qES": "A las 09:00 un analista inicia una acción Isolate desde el Action Center para un notebook que está apagado. No se espera que vuelva a conectarse hasta la próxima semana. ¿Qué dos afirmaciones describen el comportamiento de la acción? (Elige dos.)",
+    "qEN": "At 09:00 an analyst initiates an Isolate action from the Action Center for a laptop that is powered off. The laptop is not expected back online until next week. Which two statements describe how this action behaves? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The action is applied immediately because isolation is enforced by the tenant, not by the agent."
+      },
+      {
+        "letter": "B",
+        "text": "The action expires after 4 days, the same default limit used for malware scans and quarantine."
+      },
+      {
+        "letter": "C",
+        "text": "The agent receives the isolation request at its next heartbeat after the laptop reconnects."
+      },
+      {
+        "letter": "D",
+        "text": "After the laptop is isolated, the analyst can still release it with Cancel for pending endpoint."
+      },
+      {
+        "letter": "E",
+        "text": "If the laptop does not connect within the default 7-day expiration limit, the action changes to Expired and isolation is not performed."
+      }
+    ],
+    "optionsES": {
+      "A": "La acción se aplica de inmediato porque el aislamiento lo aplica el tenant, no el agente.",
+      "B": "La acción expira a los 4 días, el mismo límite por defecto de malware scans y quarantine.",
+      "C": "El agente recibe la solicitud de aislamiento en su siguiente heartbeat cuando el notebook se reconecta.",
+      "D": "Una vez aislado el notebook, el analista aún puede liberarlo con Cancel for pending endpoint.",
+      "E": "Si el notebook no se conecta dentro del límite de expiración por defecto de 7 días, la acción pasa a Expired y no se aísla."
+    },
+    "answer": [
+      "C",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: el aislamiento lo ejecuta el agente; el tenant solo emite la instrucción, que se entrega en el siguiente heartbeat.",
+      "B": "Incorrecta: 4 días aplica a malware scan, quarantine y retrieval de datos; Isolate y Cancel Endpoint Isolation tienen 7 días.",
+      "C": "Correcta: según la guía, en el siguiente heartbeat el agente recibe la solicitud de aislamiento desde Cortex XSIAM.",
+      "D": "Incorrecta: Cancel solo funciona mientras el endpoint está Pending; ya aislado se usa Cancel Endpoint Isolation.",
+      "E": "Correcta: Isolate tiene 7 días de expiración por defecto; las acciones aún Pending al vencer pasan a Expired y no se ejecutan."
+    },
+    "expES": "Las acciones de respuesta se entregan al agente en su siguiente heartbeat. El Action Center asigna 7 días de expiración por defecto a Isolate, Cancel Endpoint Isolation, File Retrieval, Agent Upgrade y Agent Uninstall; malware scans, quarantine y retrieval de datos tienen 4 días. Si el endpoint sigue Pending al vencer, queda Expired. Cancelar es posible solo mientras está Pending; si ya se aisló, se debe ejecutar Cancel Endpoint Isolation.",
+    "hint": "Recuerda quién ejecuta realmente la acción y los dos límites de expiración del Action Center.",
+    "note": "Expiración por defecto: 7 días (Isolate, Cancel Isolation, File Retrieval, Upgrade, Uninstall) vs 4 días (scan, quarantine, data retrieval).",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.6.1 Action Center (Expiration Date, Status) y §4.9.2 Isolate an Endpoint"
+  },
+  {
+    "id": "N2B-003",
+    "domain": 2,
+    "sub": "2.4",
+    "difficulty": 2,
+    "qES": "Revisa la cadena de causalidad. El analista quiere detener, con una sola acción de respuesta, todos los procesos en ejecución que descienden del Causality Group Owner, sin cortar la conectividad de red del host. ¿Qué acción debe usar?",
+    "qEN": "Review the causality chain. The analyst wants to stop every running process that descends from the Causality Group Owner with a single response action, without cutting the host off the network. Which action should the analyst use?",
+    "exhibit": "Host: FIN-WS-022   Alert: Suspicious process execution (XDR Agent)\nexplorer.exe\n └─ [CGO] upd.exe (unsigned, WildFire: Malware)\n      ├─ cmd.exe /c whoami & net group \"domain admins\" /domain\n      ├─ powershell.exe -enc JABjAD0AJwBoAHQAdABwADoA...\n      │    └─ rundll32.exe C:\\ProgramData\\svc.dll,Start\n      └─ schtasks.exe /create /tn Updater /tr C:\\ProgramData\\upd.exe",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Terminate Process on the powershell.exe node"
+      },
+      {
+        "letter": "B",
+        "text": "Isolate Endpoint"
+      },
+      {
+        "letter": "C",
+        "text": "Quarantine the upd.exe file"
+      },
+      {
+        "letter": "D",
+        "text": "Terminate Causality (CGO)"
+      }
+    ],
+    "optionsES": {
+      "A": "Terminate Process sobre el nodo powershell.exe",
+      "B": "Isolate Endpoint",
+      "C": "Quarantine del archivo upd.exe",
+      "D": "Terminate Causality (CGO)"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: Terminate Process actúa sobre un nodo; cmd.exe, schtasks.exe y el propio upd.exe seguirían en ejecución.",
+      "B": "Incorrecta: el aislamiento corta la red (lo que se quiere evitar) y no termina ningún proceso.",
+      "C": "Incorrecta: Quarantine mueve el archivo a la carpeta de cuarentena; no garantiza terminar todos los procesos hijos ya lanzados.",
+      "D": "Correcta: Terminate Causality termina toda la cadena de procesos ejecutados bajo el árbol del CGO en una sola acción."
+    },
+    "expES": "Terminate Causality termina toda la cadena de causalidad de procesos ejecutados bajo el árbol del Causality Group Owner (CGO). Terminate Process actúa sobre un solo nodo, Quarantine actúa sobre el archivo y Isolate actúa sobre la red. Lo habitual es combinar: terminar la causalidad, poner en cuarentena el binario y, si hay riesgo de propagación, aislar.",
+    "hint": "Busca la acción cuyo alcance es todo el árbol del CGO, no un nodo ni un archivo.",
+    "note": "Terminate Process = un nodo; Terminate Causality = todo el árbol del CGO. También existe como acción Endpoint Response en Automation Rules.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.9.4 Remediate Changes from Malicious Activity (Suggested Remediation: Terminate Causality) y §4.5.6 Causality View"
+  },
+  {
+    "id": "N2B-004",
+    "domain": 2,
+    "sub": "2.4",
+    "difficulty": 3,
+    "qES": "Un analista agrega al Block List, desde el Action Center, el SHA256 de un archivo PE de Windows malicioso. Una hora después el archivo aún se ejecuta en algunos endpoints. ¿Qué dos condiciones pueden explicarlo? (Elige dos.)",
+    "qEN": "An analyst adds the SHA256 hash of a malicious Windows PE file to the Block List from the Action Center. One hour later, the file still executes on some endpoints. Which two conditions can explain this? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The affected endpoints use a Malware security profile set to Report mode, and Override Report mode was not selected."
+      },
+      {
+        "letter": "B",
+        "text": "The Block List only enforces hashes that already have a WildFire verdict of Malware."
+      },
+      {
+        "letter": "C",
+        "text": "Block List entries apply only to the endpoints that appear in the incident linked to the hash."
+      },
+      {
+        "letter": "D",
+        "text": "The Block List accepts only MD5 hashes, so the SHA256 entry was ignored."
+      },
+      {
+        "letter": "E",
+        "text": "Those endpoints have not yet completed a heartbeat to retrieve the updated lists, for example because they are offline."
+      }
+    ],
+    "optionsES": {
+      "A": "Los endpoints afectados usan un Malware security profile en modo Report y no se seleccionó Override Report mode.",
+      "B": "El Block List solo aplica hashes que ya tienen veredicto WildFire Malware.",
+      "C": "Las entradas del Block List aplican solo a los endpoints que aparecen en el incidente vinculado al hash.",
+      "D": "El Block List solo acepta hashes MD5, por lo que la entrada SHA256 se ignoró.",
+      "E": "Esos endpoints aún no completan un heartbeat para obtener las listas actualizadas, por ejemplo porque están offline."
+    },
+    "answer": [
+      "A",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Correcta: el bloqueo lo aplica el Malware profile; en modo Report solo bloquea si se marcó Override Report mode.",
+      "B": "Incorrecta: el Block List bloquea el archivo sin importar su veredicto; precisamente sirve para hashes aún no Malware.",
+      "C": "Incorrecta: el Block List se distribuye a todos los endpoints; el vínculo al incidente es solo una referencia (Edit Incident ID).",
+      "D": "Incorrecta: el Block List se alimenta con SHA-256 (hasta 100 hashes por acción).",
+      "E": "Correcta: el agente descarga las listas actualizadas en su siguiente heartbeat; un endpoint offline aún no las tiene."
+    },
+    "expES": "El Block List/Allow List permite bloquear o permitir archivos por SHA-256 en todos los endpoints sin importar el veredicto, y tiene precedencia sobre otras reglas. Pero el bloqueo lo aplica el Malware security profile: si está en Report, hay que activar Override Report mode. Además, el agente obtiene las listas en el siguiente heartbeat, por lo que un endpoint desconectado seguirá ejecutando el archivo hasta reconectarse.",
+    "hint": "Piensa en quién aplica realmente el bloqueo en el endpoint y cuándo recibe la lista.",
+    "note": "Block List = SHA-256, ignora veredicto, se aplica en el próximo heartbeat; con Malware profile en Report requiere Override Report mode.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.7.1 Manage File Execution y §4.6.1 Action Center (Block List/Allow List, Override Report mode)"
+  },
+  {
+    "id": "N2B-005",
+    "domain": 2,
+    "sub": "2.4",
+    "difficulty": 2,
+    "qES": "Durante el triage, un analista puso en cuarentena un archivo en una estación desde la causality card. Luego se determina que es una herramienta interna legítima. En Action Center > File Quarantine, hace clic derecho y elige Restore all files by SHA256. ¿Cuál es el resultado?",
+    "qEN": "During triage, an analyst quarantined a file on one workstation from the causality card. The investigation later shows the file is a legitimate internal tool. In Action Center > File Quarantine, the analyst right-clicks the entry and selects Restore all files by SHA256. What is the result?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Every quarantined file with that hash is restored on all endpoints, not only on the original workstation."
+      },
+      {
+        "letter": "B",
+        "text": "Only the copy on the original workstation is restored; other endpoints keep their quarantined copies."
+      },
+      {
+        "letter": "C",
+        "text": "The hash is automatically moved to the Allow List so it can never be quarantined again."
+      },
+      {
+        "letter": "D",
+        "text": "The file is moved to %PROGRAMDATA%\\Cyvera\\Quarantine so it can be collected with Retrieve Endpoint Files."
+      }
+    ],
+    "optionsES": {
+      "A": "Se restauran todos los archivos en cuarentena con ese hash en todos los endpoints, no solo en la estación original.",
+      "B": "Solo se restaura la copia de la estación original; los demás endpoints mantienen sus copias en cuarentena.",
+      "C": "El hash pasa automáticamente al Allow List y nunca más podrá ponerse en cuarentena.",
+      "D": "El archivo se mueve a %PROGRAMDATA%\\Cyvera\\Quarantine para recolectarlo con Retrieve Endpoint Files."
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: la guía advierte que Restore all files by SHA256 restaura todos los archivos con ese hash en todos los endpoints.",
+      "B": "Incorrecta: la restauración es por SHA256 y alcanza a todos los endpoints donde ese hash esté en cuarentena.",
+      "C": "Incorrecta: restaurar no agrega el hash al Allow List; eso es una acción separada del Action Center.",
+      "D": "Incorrecta: esa carpeta es el destino de la cuarentena, no de la restauración; restaurar devuelve el archivo a su ruta."
+    },
+    "expES": "Al poner en cuarentena, el agente mueve el archivo a %PROGRAMDATA%\\Cyvera\\Quarantine para impedir que se vuelva a ejecutar. En la vista File Quarantine del Action Center (Detailed o Aggregated by SHA256), Restore all files by SHA256 restaura todas las instancias con ese hash en todos los endpoints. Si además se quiere evitar futuras detecciones del archivo legítimo, se usa Allow List o una exclusión, como paso aparte.",
+    "hint": "El nombre de la acción indica la clave por la que se restaura.",
+    "note": "Restore all files by SHA256 = alcance global (todos los endpoints con ese hash). Cuarentena local: %PROGRAMDATA%\\Cyvera\\Quarantine.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.7.2 Manage Quarantined Files"
+  },
+  {
+    "id": "N2B-006",
+    "domain": 2,
+    "sub": "2.4",
+    "difficulty": 2,
+    "qES": "Un líder SOC quiere que Cortex XSIAM aísle automáticamente cualquier endpoint involucrado en una nueva alerta de severidad Critical, pero los controladores de dominio nunca deben aislarse automáticamente. No se debe construir un playbook. ¿Qué configuración cumple el requisito?",
+    "qEN": "A SOC lead wants Cortex XSIAM to automatically isolate any endpoint involved in a new Critical-severity alert, but domain controllers must never be isolated automatically. No playbook should be built for this. Which configuration meets the requirement?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "An alert exclusion policy that filters out alerts whose host is a domain controller"
+      },
+      {
+        "letter": "B",
+        "text": "A Network Isolation Allow List entry in the Agent Settings profile for the domain controllers' IP addresses"
+      },
+      {
+        "letter": "C",
+        "text": "An Automation Rule with a Critical severity condition, an Endpoint Response isolate action, and the domain controllers selected in the Exclude Endpoints step"
+      },
+      {
+        "letter": "D",
+        "text": "An Incident Configuration starring policy for Critical alerts that excludes domain controllers"
+      }
+    ],
+    "optionsES": {
+      "A": "Una política de exclusión de alertas que filtre las alertas cuyo host sea un controlador de dominio",
+      "B": "Una entrada en el Network Isolation Allow List del perfil Agent Settings con las IP de los controladores de dominio",
+      "C": "Una Automation Rule con condición de severidad Critical, acción Endpoint Response de aislamiento y los controladores de dominio seleccionados en el paso Exclude Endpoints",
+      "D": "Una política de starring en Incident Configuration para alertas Critical que excluya a los controladores de dominio"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: una exclusión impide que esas alertas se guarden o entren a incidentes; se perdería visibilidad de ataques al DC.",
+      "B": "Incorrecta: el allow list mantiene tráfico de procesos/IP durante un aislamiento; no impide que el endpoint se aísle.",
+      "C": "Correcta: las Automation Rules disparan acciones nativas sobre alertas que cumplen la condición; Exclude Endpoints existe solo para Endpoint Response.",
+      "D": "Incorrecta: el starring solo marca/prioriza incidentes; no ejecuta acciones de respuesta."
+    },
+    "expES": "Automation Rules (Incident Response > Response > Automation) definen condiciones sobre alertas y una acción a ejecutar, sin playbook. Para el tipo Endpoint Response (isolate, retrieve file, run script, malware scan, Terminate Causality) el asistente agrega el paso Exclude Endpoints, ideal para proteger activos críticos como DCs. Una exclusión de alertas eliminaría la visibilidad, y el allow list de aislamiento solo define tráfico permitido durante el aislamiento.",
+    "hint": "Busca la función nativa basada en condiciones de alerta que tenga un paso para dejar fuera endpoints específicos.",
+    "note": "Automation Rules: condición (filtro de Alerts) → acción. Exclude Endpoints solo aparece con acciones Endpoint Response.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §Manage Automation Rules (Exclude Endpoints solo para Endpoint Response); 02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md — §2.2.1.4 Automation rules (Action: Endpoint Response)"
+  },
+  {
+    "id": "N2B-007",
+    "domain": 2,
+    "sub": "2.5",
+    "difficulty": 1,
+    "qES": "En la pestaña Key Assets & Artifacts de un incidente, un analista encuentra un artefacto de tipo Domain contactado por un proceso malicioso. ¿Qué acción está disponible directamente en el menú (ellipsis) del artefacto para ayudar a bloquear el dominio en el perímetro?",
+    "qEN": "In the Key Assets & Artifacts tab of an incident, an analyst finds a Domain artifact contacted by a malicious process. Which action is available directly from the artifact's ellipsis menu to help block the domain at the perimeter?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Add to Block List"
+      },
+      {
+        "letter": "B",
+        "text": "Add to EDL"
+      },
+      {
+        "letter": "C",
+        "text": "Quarantine"
+      },
+      {
+        "letter": "D",
+        "text": "Search File on all Endpoints"
+      }
+    ],
+    "optionsES": {
+      "A": "Add to Block List",
+      "B": "Add to EDL",
+      "C": "Quarantine",
+      "D": "Search File on all Endpoints"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: Add to Block List es una acción de artefactos File (hash SHA256), no de dominios.",
+      "B": "Correcta: los artefactos Domain e IP Address ofrecen Add to EDL, lista que el NGFW puede aplicar para bloquear.",
+      "C": "Incorrecta: Quarantine aplica a archivos en endpoints, no a dominios.",
+      "D": "Incorrecta: Search File on all Endpoints es una acción de artefactos File."
+    },
+    "expES": "Key Assets & Artifacts muestra artefactos File, IP Address y Domain con acciones según el tipo. File: Add to Block/Allow List, Search File on all Endpoints, Open Hash View, etc. IP y Domain: Go to VirusTotal, Open IP View, View Related Alerts y Add to EDL. El External Dynamic List lo consume un firewall Palo Alto Networks para hacer cumplir el bloqueo de dominios e IP.",
+    "hint": "Un dominio no se bloquea en el agente por hash: piensa en una lista que consume el firewall.",
+    "note": "File → Block/Allow List; IP/Domain → Add to EDL. Recuerda qué acción corresponde a cada tipo de artefacto.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.2.8 Manage Incidents > Investigate Incident Key Assets and Artifacts"
+  },
+  {
+    "id": "N2B-008",
+    "domain": 2,
+    "sub": "2.5",
+    "difficulty": 2,
+    "qES": "Revisando un artefacto File en la pestaña Key Assets & Artifacts, un analista quiere saber si el mismo SHA256 está presente o se ha ejecutado en endpoints fuera de este incidente. ¿Qué dos acciones del menú del artefacto apoyan esta cacería? (Elige dos.)",
+    "qEN": "While reviewing a File artifact in an incident's Key Assets & Artifacts tab, an analyst wants to know whether the same SHA256 is present on, or has executed on, endpoints outside this incident. Which two actions from the artifact's menu support this hunt? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Add to Allow List"
+      },
+      {
+        "letter": "B",
+        "text": "Search File on all Endpoints"
+      },
+      {
+        "letter": "C",
+        "text": "Add to EDL"
+      },
+      {
+        "letter": "D",
+        "text": "Initiate Live Terminal"
+      },
+      {
+        "letter": "E",
+        "text": "Open Hash View"
+      }
+    ],
+    "optionsES": {
+      "A": "Add to Allow List",
+      "B": "Search File on all Endpoints",
+      "C": "Add to EDL",
+      "D": "Initiate Live Terminal",
+      "E": "Open Hash View"
+    },
+    "answer": [
+      "B",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: Add to Allow List permite ejecutar el archivo en todos los endpoints; es una acción de respuesta, no de cacería.",
+      "B": "Correcta: Search File on all Endpoints busca el archivo en todo el parque de endpoints.",
+      "C": "Incorrecta: Add to EDL es una acción para artefactos IP y Domain, no para File.",
+      "D": "Incorrecta: Live Terminal es una acción de host para un solo endpoint, no una búsqueda del hash en todo el entorno.",
+      "E": "Correcta: Hash View agrega ejecuciones de procesos, operaciones de archivo, incidentes y acciones del hash en 24 h o 7 días."
+    },
+    "expES": "Para pivotear desde un hash: Search File on all Endpoints recorre el inventario de archivos de los endpoints, y Open Hash View resume todo lo que Cortex XSIAM y la inteligencia de amenazas saben del SHA256 (ejecuciones, operaciones de archivo, incidentes, acciones, WildFire, VirusTotal, IOC) en una ventana de 24 h o 7 días. Allow List y EDL son acciones de respuesta; Live Terminal es por host.",
+    "hint": "Busca acciones que miren todo el entorno, no un solo host ni cambien la política.",
+    "note": "Pivotes de hash: Open Hash View (Ctrl/CMD+Shift+E), Search File on all Endpoints, Open in Quick Launcher, View Related Alerts.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.2.8 Investigate Incident Key Assets and Artifacts (File Actions) y §Hash View"
+  },
+  {
+    "id": "N2B-009",
+    "domain": 2,
+    "sub": "2.5",
+    "difficulty": 2,
+    "qES": "Un analista confirmó que un dropper con SHA256 <SHA256> es malicioso y quiere cazar todos los hosts donde se lanzó como nuevo proceso. ¿Qué consulta XQL devuelve esto?",
+    "qEN": "An analyst has confirmed that a dropper with SHA256 <SHA256> is malicious and wants to hunt for every host where it was launched as a new process. Which XQL query returns this?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "dataset = xdr_data | filter event_type = ENUM.PROCESS and event_sub_type = ENUM.PROCESS_START and action_process_image_sha256 = \"<SHA256>\" | comp count() by agent_hostname"
+      },
+      {
+        "letter": "B",
+        "text": "dataset = xdr_data | filter event_type = ENUM.NETWORK and action_process_image_sha256 = \"<SHA256>\" | comp count() by agent_hostname"
+      },
+      {
+        "letter": "C",
+        "text": "dataset = xdr_data | filter event_type = ENUM.PROCESS and action_process_image_sha256 LIKE \"<SHA256>\" | comp count() by agent_hostname"
+      },
+      {
+        "letter": "D",
+        "text": "dataset = xdr_data | filter event_type = ENUM.PROCESS and action_process_image_sha256 = \"<SHA256>\" | distinct agent_hostname"
+      }
+    ],
+    "optionsES": {
+      "A": "dataset = xdr_data | filter event_type = ENUM.PROCESS and event_sub_type = ENUM.PROCESS_START and action_process_image_sha256 = \"<SHA256>\" | comp count() by agent_hostname",
+      "B": "dataset = xdr_data | filter event_type = ENUM.NETWORK and action_process_image_sha256 = \"<SHA256>\" | comp count() by agent_hostname",
+      "C": "dataset = xdr_data | filter event_type = ENUM.PROCESS and action_process_image_sha256 LIKE \"<SHA256>\" | comp count() by agent_hostname",
+      "D": "dataset = xdr_data | filter event_type = ENUM.PROCESS and action_process_image_sha256 = \"<SHA256>\" | distinct agent_hostname"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: filtra eventos de inicio de proceso cuyo proceso lanzado (action_process) tiene ese hash y agrupa por host.",
+      "B": "Incorrecta: ENUM.NETWORK son eventos de red; el inicio de un proceso nuevo se registra como ENUM.PROCESS.",
+      "C": "Incorrecta: XQL no tiene operador LIKE; se usa =, contains, in con comodines o ~= (regex).",
+      "D": "Incorrecta: distinct no es una etapa XQL; para valores únicos se usa dedup o comp ... by."
+    },
+    "expES": "En xdr_data, un evento ENUM.PROCESS con sub-tipo PROCESS_START describe que un actor_process lanzó un action_process. Para saber dónde se ejecutó el dropper como proceso nuevo se filtra action_process_image_sha256 y se agrupa por agent_hostname con comp count(). XQL no soporta LIKE ni distinct: usa contains/in/~= y dedup o comp.",
+    "hint": "Distingue el proceso que actúa (actor) del proceso que es lanzado (action), y revisa la sintaxis válida de XQL.",
+    "note": "actor_* = quien realiza la acción; action_* = el objeto de la acción (proceso lanzado, archivo, conexión). causality_actor_* = el CGO.",
+    "ref": "02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md — esquema xdr_data (action_process_image_sha256, event_sub_type); 02_Documentacion_Oficial/04_PaloAlto_XSIAM_Documentation_Reference.md — ejemplos XQL"
+  },
+  {
+    "id": "N2B-010",
+    "domain": 2,
+    "sub": "2.5",
+    "difficulty": 3,
+    "qES": "Un analista investiga una alerta generada por una Correlation Rule y quiere pivotear hacia los datos subyacentes. ¿Qué dos afirmaciones son verdaderas? (Elige dos.)",
+    "qEN": "An analyst is investigating an alert generated by a Correlation Rule and wants to pivot to the underlying data. Which two statements are true? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Investigate Contributing Events is available for every alert source, including XDR Agent and BIOC alerts."
+      },
+      {
+        "letter": "B",
+        "text": "Open Drilldown Query always runs over the last 24 hours, regardless of when the alert occurred."
+      },
+      {
+        "letter": "C",
+        "text": "The Drilldown Query cannot use values from the alert output, so the analyst must type the host and user manually."
+      },
+      {
+        "letter": "D",
+        "text": "Investigate Contributing Events opens a window listing the events that created the alert, up to 1,000 events per Correlation Rule."
+      },
+      {
+        "letter": "E",
+        "text": "The Open Drilldown Query option appears only if the Correlation Rule was configured with a Drill-Down Query."
+      }
+    ],
+    "optionsES": {
+      "A": "Investigate Contributing Events está disponible para todas las fuentes de alerta, incluidas XDR Agent y BIOC.",
+      "B": "Open Drilldown Query siempre se ejecuta sobre las últimas 24 horas, sin importar cuándo ocurrió la alerta.",
+      "C": "La Drilldown Query no puede usar valores de la salida de la alerta, así que el analista debe escribir host y usuario a mano.",
+      "D": "Investigate Contributing Events abre una ventana con los eventos que crearon la alerta, hasta 1.000 eventos por Correlation Rule.",
+      "E": "La opción Open Drilldown Query aparece solo si la Correlation Rule se configuró con una Drill-Down Query."
+    },
+    "answer": [
+      "D",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: Investigate Contributing Events se ofrece al gestionar alertas generadas por Correlation Rules.",
+      "B": "Incorrecta: por defecto usa el time frame de la alerta (primer y último evento); también puede usar el de XQL Search.",
+      "C": "Incorrecta: la Drilldown Query puede aceptar parámetros de la salida de la alerta de la Correlation Rule.",
+      "D": "Correcta: muestra los eventos que generaron la alerta, con un máximo de 1.000 eventos por Correlation Rule.",
+      "E": "Correcta: sin Drill-Down Query definida no aparece la opción de menú, el link ni el ícono de acción rápida."
+    },
+    "expES": "Para alertas de Correlation Rules, Investigate Contributing Events lista los eventos que crearon la alerta (hasta 1.000). Si la regla define una Drill-Down Query, aparece Open Drilldown Query (menú, link e ícono), que abre XQL Search con una consulta que puede recibir parámetros de la alerta; su time frame por defecto es Generated Alert (timestamps del primer y último evento). Sin Drill-Down Query, la opción no se muestra.",
+    "hint": "Piensa en qué depende de la configuración de la regla y qué ventana temporal es más útil por defecto.",
+    "note": "Correlation alert → Investigate Contributing Events (≤1.000) y Open Drilldown Query (solo si la regla la define; time frame = alerta).",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.5.4 Manage Alerts (Investigate Contributing Events, Open Drilldown Query) y §Correlation Rules (DRILL-DOWN QUERY)"
+  },
+  {
+    "id": "N2B-011",
+    "domain": 2,
+    "sub": "2.5",
+    "difficulty": 2,
+    "qES": "Tras confirmar un hash malicioso, un analista planea usar File Search and Destroy desde el Action Center para encontrarlo y eliminarlo en estaciones Windows, equipos macOS y servidores Linux. ¿Qué limitación debe considerar?",
+    "qEN": "After confirming a malicious file hash, an analyst plans to use File Search and Destroy from the Action Center to find and delete the file across Windows workstations, macOS devices and Linux servers. Which limitation should the analyst expect?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Files can only be searched by full path; searching by SHA256 is not supported."
+      },
+      {
+        "letter": "B",
+        "text": "Destroying by hash removes only the first instance found on each endpoint."
+      },
+      {
+        "letter": "C",
+        "text": "Search results include only files created after the incident was opened."
+      },
+      {
+        "letter": "D",
+        "text": "Linux endpoints are not supported, so another method is needed for them."
+      }
+    ],
+    "optionsES": {
+      "A": "Solo se puede buscar por ruta completa; no se soporta buscar por SHA256.",
+      "B": "Destruir por hash elimina solo la primera instancia encontrada en cada endpoint.",
+      "C": "Los resultados incluyen solo archivos creados después de abrirse el incidente.",
+      "D": "Los endpoints Linux no están soportados, por lo que se necesita otro método para ellos."
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: se puede buscar por SHA256 (incluso instancias borradas) o por ruta, con comodines.",
+      "B": "Incorrecta: al destruir por hash se eliminan todas las instancias del archivo en el endpoint.",
+      "C": "Incorrecta: el agente mantiene un inventario local de archivos tras su escaneo inicial, no limitado a la fecha del incidente.",
+      "D": "Correcta: Search and Destroy soporta Windows (agente 7.2+) y macOS (agente 7.3+); Linux no está soportado."
+    },
+    "expES": "Search and Destroy usa una base local de archivos que el agente construye tras un escaneo inicial. Permite buscar por SHA256 o por ruta (con comodines) desde el Action Center, Query Builder o XQL, y destruir por hash (todas las instancias) o por ruta. Requiere Host Insights y permisos File search/Destroy files; soporta Windows y macOS, pero no Linux.",
+    "hint": "Revisa los prerequisitos de plataforma de la función.",
+    "note": "Search and Destroy: Windows/macOS sí, Linux no. Destruir por hash = todas las instancias en el endpoint.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.9.6 Search and Destroy Malicious Files"
+  },
+  {
+    "id": "N2B-012",
+    "domain": 2,
+    "sub": "2.5",
+    "difficulty": 1,
+    "qES": "En el Hash View de un valor SHA256, el hash se muestra en color rojo. ¿Qué indica este color?",
+    "qEN": "In the Hash View of a SHA256 value, the hash itself is displayed in red. What does this color indicate?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The hash is on the Block List"
+      },
+      {
+        "letter": "B",
+        "text": "The file was quarantined on at least one endpoint"
+      },
+      {
+        "letter": "C",
+        "text": "The WildFire verdict for the hash is Malware"
+      },
+      {
+        "letter": "D",
+        "text": "The VirusTotal score is above the detection threshold"
+      }
+    ],
+    "optionsES": {
+      "A": "El hash está en el Block List",
+      "B": "El archivo se puso en cuarentena en al menos un endpoint",
+      "C": "El veredicto WildFire del hash es Malware",
+      "D": "El puntaje de VirusTotal supera el umbral de detección"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el Hash View indica aparte si el hash se agregó a listas; el color del valor no refleja el Block List.",
+      "B": "Incorrecta: la cuarentena se ve en acciones del hash, no en el color del valor.",
+      "C": "Correcta: el color del valor hash refleja el veredicto WildFire: rojo = Malware.",
+      "D": "Incorrecta: VirusTotal se muestra como score y reporte, no como color del hash."
+    },
+    "expES": "En Hash View el valor del hash se colorea según el veredicto del reporte WildFire: azul = Benign, amarillo = Grayware, rojo = Malware, gris claro = Unknown, gris oscuro = inconclusive. La vista agrega además firma, VirusTotal, AutoFocus, reglas IOC, incidentes y acciones del hash en 24 h o 7 días.",
+    "hint": "El color resume el veredicto de un servicio de análisis de Palo Alto Networks.",
+    "note": "Colores WildFire en Hash View: azul Benign, amarillo Grayware, rojo Malware, gris claro Unknown, gris oscuro inconclusive.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §Hash View (Investigate a file or process hash)"
+  },
+  {
+    "id": "N2B-013",
+    "domain": 2,
+    "sub": "2.6",
+    "difficulty": 1,
+    "qES": "En la pestaña Overview de un incidente, el timeline resumido muestra un pequeño conjunto de eventos clave. ¿Cuál de los siguientes es uno de ellos?",
+    "qEN": "In an incident's Overview tab, the summarized timeline shows a small set of key events. Which of the following is one of them?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "When the last alert was added to the incident"
+      },
+      {
+        "letter": "B",
+        "text": "When each playbook task completed"
+      },
+      {
+        "letter": "C",
+        "text": "When the incident severity was changed"
+      },
+      {
+        "letter": "D",
+        "text": "When an endpoint in the incident was isolated"
+      }
+    ],
+    "optionsES": {
+      "A": "Cuándo se agregó la última alerta al incidente",
+      "B": "Cuándo terminó cada tarea del playbook",
+      "C": "Cuándo se cambió la severidad del incidente",
+      "D": "Cuándo se aisló un endpoint del incidente"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: el timeline resumido muestra creación, asignación, última alerta agregada y resolución del incidente.",
+      "B": "Incorrecta: las tareas del playbook se revisan en el Work Plan/War Room de la alerta, no en el timeline resumido.",
+      "C": "Incorrecta: el cambio de severidad no es uno de los cuatro eventos del timeline resumido.",
+      "D": "Incorrecta: las acciones de respuesta se ven en la pestaña Timeline completa o en el Action Center, no en el resumen."
+    },
+    "expES": "El Overview incluye el header, el widget MITRE ATT&CK, widgets de alertas, automatización, fuentes y assets, y un timeline resumido con cuatro hitos: creación del incidente, asignación (cambios de assignee marcados en azul), última alerta agregada y resolución. El detalle cronológico de alertas y acciones está en la pestaña Timeline.",
+    "hint": "Son hitos del ciclo de vida del incidente, no acciones técnicas.",
+    "note": "Timeline resumido (Overview): created, assigned, last alert added, resolved. Detalle completo: pestaña Timeline.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.2.8 Manage Incidents > Investigate Incident Overview"
+  },
+  {
+    "id": "N2B-014",
+    "domain": 2,
+    "sub": "2.6",
+    "difficulty": 3,
+    "qES": "Un analista junior reporta que el widget MITRE del incidente está \"roto\" porque los conteos de técnicas no coinciden con los de la táctica. ¿Cuál es la explicación más probable?",
+    "qEN": "A junior analyst reports that the incident's MITRE widget is \"broken\" because the technique counts do not match the tactic counts. What is the most likely explanation?",
+    "exhibit": "Incident 4127 - Overview - MITRE ATT&CK tactics and techniques\nCredential Access ............................ 3 alerts\n   T1003 OS Credential Dumping ............... 3 alerts\n   T1555 Credentials from Password Stores .... 1 alert\nDiscovery .................................... 2 alerts\n   T1087 Account Discovery ................... 1 alert",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The incident exceeded the 1,000-alert limit, so the counts were truncated."
+      },
+      {
+        "letter": "B",
+        "text": "One Discovery alert was removed from the incident by an alert exclusion policy."
+      },
+      {
+        "letter": "C",
+        "text": "MITRE counts include alerts from merged incidents only after the incident is resolved."
+      },
+      {
+        "letter": "D",
+        "text": "An alert can map to more than one technique and some alerts lack technique tags, so technique totals need not equal the tactic total."
+      }
+    ],
+    "optionsES": {
+      "A": "El incidente superó el límite de 1.000 alertas, por lo que los conteos se truncaron.",
+      "B": "Una alerta de Discovery fue eliminada del incidente por una política de exclusión de alertas.",
+      "C": "Los conteos MITRE incluyen alertas de incidentes fusionados solo después de resolver el incidente.",
+      "D": "Una alerta puede mapearse a más de una técnica y algunas alertas no tienen tag de técnica, así que los totales no tienen por qué coincidir."
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el límite de 1.000 alertas detiene el agrupamiento; no explica conteos descuadrados con 5 alertas.",
+      "B": "Incorrecta: una alerta excluida no se guarda ni se suma al incidente, por lo que tampoco contaría en la táctica.",
+      "C": "Incorrecta: no existe tal comportamiento; la fusión no depende de resolver el incidente.",
+      "D": "Correcta: la guía indica que los conteos pueden no alinearse por tags faltantes o alertas con varias técnicas."
+    },
+    "expES": "El widget muestra cuántas alertas hay por táctica y técnica (expandible a sub-técnicas, con link a MITRE ATT&CK). La guía advierte que el número por técnica puede no coincidir con el de la táctica padre si faltan tags o si una alerta pertenece a varias técnicas. En el exhibit, Credential Access suma 4 en técnicas (una alerta con dos técnicas) y Discovery suma 1 (una alerta sin tag de técnica).",
+    "hint": "Una alerta, ¿siempre tiene exactamente una técnica asociada?",
+    "note": "MITRE widget: conteos por técnica ≠ táctica es normal (multi-técnica o sin tag). No es un error de datos.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.2.8 Investigate Incident Overview (MITRE tactics and techniques widget, NOTE)"
+  },
+  {
+    "id": "N2B-015",
+    "domain": 2,
+    "sub": "2.6",
+    "difficulty": 3,
+    "qES": "Un incidente contiene una alerta de AWS Cloud Audit Logs, una alerta de Prisma Cloud Compute y alertas de XDR Agent del host WEB-01. En la pestaña Executions del incidente, ¿dónde debe buscar el analista las cadenas de causalidad de las dos alertas relacionadas con la nube?",
+    "qEN": "An incident contains an AWS Cloud Audit Logs alert, a Prisma Cloud Compute alert, and XDR Agent alerts from host WEB-01. In the incident's Executions tab, where should the analyst look for the causality chains of the two cloud-related alerts?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Both under the Host Name grouping, as Host without an agent installed"
+      },
+      {
+        "letter": "B",
+        "text": "The cloud alert under the User Name grouping and the Prisma Cloud Compute alert under the Host Name grouping"
+      },
+      {
+        "letter": "C",
+        "text": "Both under the User Name grouping, as Undetected Users"
+      },
+      {
+        "letter": "D",
+        "text": "Neither; cloud-related alerts are shown only in the Timeline tab"
+      }
+    ],
+    "optionsES": {
+      "A": "Ambas bajo la agrupación Host Name, como Host without an agent installed",
+      "B": "La alerta cloud bajo la agrupación User Name y la de Prisma Cloud Compute bajo la agrupación Host Name",
+      "C": "Ambas bajo la agrupación User Name, como Undetected Users",
+      "D": "En ninguna; las alertas de nube solo se muestran en la pestaña Timeline"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: las alertas cloud se muestran en la agrupación User Name, no en Host Name.",
+      "B": "Correcta: la guía indica que las alertas cloud van en User Name y las de Prisma Cloud Compute en Host Name.",
+      "C": "Incorrecta: Prisma Cloud Compute (cargas de trabajo/hosts) se muestra en la agrupación Host Name.",
+      "D": "Incorrecta: Executions muestra las cadenas de causalidad de todas las alertas del incidente, agrupadas por host o usuario."
+    },
+    "expES": "La pestaña Executions agrega las cadenas de causalidad del incidente por Host Name (con agente, sin agente, múltiples hosts, no detectado) y por User Name (usuario, múltiples usuarios, no detectado). Las alertas relacionadas con nube se muestran en la agrupación User Name, porque su eje es la identidad, mientras que las de Prisma Cloud Compute se muestran en Host Name, porque protegen cargas de trabajo.",
+    "hint": "En la nube el actor clave suele ser una identidad; Prisma Cloud Compute protege cargas de trabajo.",
+    "note": "Executions tab: cloud alerts → User Name; Prisma Cloud Compute → Host Name.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.2.8 Manage Incidents > Investigate Incident Executions"
+  },
+  {
+    "id": "N2B-016",
+    "domain": 2,
+    "sub": "2.6",
+    "difficulty": 2,
+    "qES": "Un analista quiere revisar las entradas generadas por el playbook que se ejecutó sobre una alerta específica, incluidos resultados y errores de tareas. Abre el Incident War Room pero no las encuentra. ¿Dónde debe buscar?",
+    "qEN": "An analyst wants to review the entries produced by the playbook that ran on a specific alert, including task results and errors. The analyst opens the Incident War Room but does not find them. Where should the analyst look?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "In the Action Center, under All Actions"
+      },
+      {
+        "letter": "B",
+        "text": "In the incident's Key Assets & Artifacts tab"
+      },
+      {
+        "letter": "C",
+        "text": "In the Alert War Room or the alert's Work Plan, because the Incident War Room does not include playbook-specific entries"
+      },
+      {
+        "letter": "D",
+        "text": "In the Incident Notepad of the incident header"
+      }
+    ],
+    "optionsES": {
+      "A": "En el Action Center, bajo All Actions",
+      "B": "En la pestaña Key Assets & Artifacts del incidente",
+      "C": "En el Alert War Room o en el Work Plan de la alerta, porque el Incident War Room no incluye entradas específicas de playbooks",
+      "D": "En el Incident Notepad del header del incidente"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el Action Center registra acciones sobre endpoints (aislar, escanear, recuperar), no entradas de playbooks.",
+      "B": "Incorrecta: esa pestaña lista hosts, usuarios y artefactos, no resultados de tareas de playbook.",
+      "C": "Correcta: a diferencia del Alert War Room, el Incident War Room no incluye entradas específicas de playbooks.",
+      "D": "Incorrecta: el Notepad guarda notas manuales del analista, no resultados automáticos de playbooks."
+    },
+    "expES": "En XSIAM los playbooks corren a nivel de alerta. Sus tareas, resultados, errores y advertencias se ven en el Work Plan y en el War Room de la alerta. El Incident War Room se usa para colaborar e investigar el incidente completo (comandos !, notas, @menciones), pero no contiene entradas específicas de playbooks.",
+    "hint": "Recuerda a qué nivel (alerta o incidente) se ejecutan los playbooks en XSIAM.",
+    "note": "Playbooks = nivel alerta → Alert War Room / Work Plan. Incident War Room = colaboración del incidente completo.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.5.2 Alert Investigation > War Room"
+  },
+  {
+    "id": "N2B-017",
+    "domain": 2,
+    "sub": "2.6",
+    "difficulty": 2,
+    "qES": "Revisa la sección Hosts de Key Assets & Artifacts. El analista selecciona el host fw-dmz-01 esperando abrir el panel Details con Endpoint Details, Agent Details, Network y Policy, pero el panel no está disponible. ¿Qué lo explica?",
+    "qEN": "Review the Hosts section of Key Assets & Artifacts. The analyst selects host fw-dmz-01 expecting to open the Details panel with Endpoint Details, Agent Details, Network and Policy information, but the panel is not available. What explains this?",
+    "exhibit": "Incident 3381 - Key Assets & Artifacts - Hosts\nHost          Agent         IP            Alerts (H/M/L)\nFIN-WS-022    yes (green)   10.1.4.22     2 / 1 / 0\nfw-dmz-01     no            172.16.0.1    0 / 2 / 0\n10.1.9.77     no            10.1.9.77     0 / 1 / 1",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The Details panel is only available for hosts with the Cortex XDR agent installed."
+      },
+      {
+        "letter": "B",
+        "text": "The analyst must first set the incident status to Under Investigation."
+      },
+      {
+        "letter": "C",
+        "text": "The host has no High-severity alerts, so its details are hidden."
+      },
+      {
+        "letter": "D",
+        "text": "The host is not a Featured asset, so its details are not collected."
+      }
+    ],
+    "optionsES": {
+      "A": "El panel Details solo está disponible para hosts con el agente Cortex XDR instalado.",
+      "B": "El analista debe primero cambiar el estado del incidente a Under Investigation.",
+      "C": "El host no tiene alertas de severidad High, por lo que sus detalles se ocultan.",
+      "D": "El host no es un asset Featured, por lo que no se recolectan sus detalles."
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: la guía indica que el panel Details solo existe para hosts con agente; fw-dmz-01 no tiene agente.",
+      "B": "Incorrecta: el estado del incidente no condiciona la disponibilidad del panel de host.",
+      "C": "Incorrecta: la severidad de las alertas no oculta detalles del host.",
+      "D": "Incorrecta: Featured resalta assets en alertas; no determina si existen datos de agente del host."
+    },
+    "expES": "En Key Assets & Artifacts (y en el widget Assets del Overview), seleccionar un host abre el panel Details solo si tiene agente instalado: muestra conexión, Endpoint Details, Agent Details, Network y Policy, más acciones de respuesta. Hosts vistos solo por logs de red (firewall, IP sin agente) aparecen como assets, pero sin datos de agente; para investigarlos se usa Open Asset View, IP View o XQL.",
+    "hint": "Agent Details y Policy, ¿de dónde provienen?",
+    "note": "Panel Details de host = solo con agente. Ícono verde = host conectado. Sin agente: usa Asset View, IP View o XQL.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §4.2.8 Investigate Incident Key Assets and Artifacts (Hosts) e Investigate Incident Overview (Assets widget)"
+  },
+  {
+    "id": "N2B-018",
+    "domain": 2,
+    "sub": "2.7",
+    "difficulty": 1,
+    "qES": "En la tabla Incidents, el campo Alerts Grouping Status de un incidente muestra Disabled. ¿Qué condición puede causarlo?",
+    "qEN": "In the Incidents table, an incident's Alerts Grouping Status is Disabled. Which condition can cause this?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The incident was starred by an Incident Configuration starring policy"
+      },
+      {
+        "letter": "B",
+        "text": "The incident was assigned to an analyst"
+      },
+      {
+        "letter": "C",
+        "text": "The incident severity was changed manually"
+      },
+      {
+        "letter": "D",
+        "text": "The incident reached the limit of 1,000 alerts"
+      }
+    ],
+    "optionsES": {
+      "A": "El incidente fue destacado (starred) por una política de starring de Incident Configuration",
+      "B": "El incidente se asignó a un analista",
+      "C": "La severidad del incidente se cambió manualmente",
+      "D": "El incidente alcanzó el límite de 1.000 alertas"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el starring prioriza incidentes; no cierra el incidente a nuevas alertas.",
+      "B": "Incorrecta: asignar un incidente no afecta el agrupamiento de alertas.",
+      "C": "Incorrecta: cambiar la severidad no deshabilita el agrupamiento.",
+      "D": "Correcta: Disabled indica que se alcanzó un umbral de agrupamiento o el límite de 1.000 alertas."
+    },
+    "expES": "Para mantener incidentes acotados, un incidente deja de aceptar alertas a los 30 días de creado, a los 14 días desde la última alerta detectada (sin contar alertas de backward scan) o al llegar a 1.000 alertas. Entonces Alerts Grouping Status pasa de Enabled a Disabled (al pasar el cursor se ve el motivo) y las alertas relacionadas siguientes crean un nuevo incidente.",
+    "hint": "Disabled significa que el incidente ya no acepta alertas nuevas: busca un umbral.",
+    "note": "Umbrales: 30 días desde la creación, 14 días sin alertas nuevas, 1.000 alertas. Estado visible en Alerts Grouping Status.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §Incidents (Incident thresholds, Alerts Grouping Status)"
+  },
+  {
+    "id": "N2B-019",
+    "domain": 2,
+    "sub": "2.7",
+    "difficulty": 3,
+    "qES": "Revisa los datos del incidente. El 26 de marzo se genera una nueva alerta que normalmente se agruparía en el incidente 5310. ¿Qué ocurre?",
+    "qEN": "Review the incident data. On March 26, a new alert is raised that would normally be grouped into incident 5310. What happens?",
+    "exhibit": "Incident 5310\nCreated:              2025-03-01 08:12\nLast alert detected:  2025-03-10 17:40 (excluding backward scan alerts)\nAlerts in incident:   37\nStatus:               Under Investigation\nNew related alert:    2025-03-26 09:05 (same causality chain)",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It is added to incident 5310 because the 30-day threshold since creation has not been reached."
+      },
+      {
+        "letter": "B",
+        "text": "It creates a new incident, because more than 14 days have passed since the last alert was detected in 5310."
+      },
+      {
+        "letter": "C",
+        "text": "It creates a new incident, because 30 days have passed since incident 5310 was created."
+      },
+      {
+        "letter": "D",
+        "text": "It is added to 5310, because alerts on the same causality chain are grouped regardless of thresholds."
+      }
+    ],
+    "optionsES": {
+      "A": "Se agrega al incidente 5310 porque no se ha alcanzado el umbral de 30 días desde la creación.",
+      "B": "Crea un nuevo incidente, porque pasaron más de 14 días desde la última alerta detectada en 5310.",
+      "C": "Crea un nuevo incidente, porque pasaron 30 días desde que se creó el incidente 5310.",
+      "D": "Se agrega a 5310, porque las alertas de la misma cadena de causalidad se agrupan sin importar los umbrales."
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: basta alcanzar cualquiera de los umbrales; el de 14 días sin alertas venció el 24 de marzo.",
+      "B": "Correcta: 10/03 + 14 días = 24/03; el 26/03 el incidente ya no acepta alertas y se crea uno nuevo.",
+      "C": "Incorrecta: 01/03 + 30 días = 31/03; el umbral de 30 días aún no se cumple el 26/03.",
+      "D": "Incorrecta: la misma cadena de causalidad agrupa solo si existe un incidente abierto a nuevas alertas."
+    },
+    "expES": "Un incidente deja de aceptar alertas al cumplirse cualquiera de los umbrales: 30 días desde su creación o 14 días desde la última alerta detectada (sin backward scan), además del límite de 1.000 alertas. Aquí la última alerta fue el 10/03, por lo que el 24/03 el incidente pasó a Alerts Grouping Status = Disabled. La alerta del 26/03 crea un nuevo incidente, que el analista puede fusionar manualmente si corresponde.",
+    "hint": "Calcula ambos umbrales y recuerda que basta con que se cumpla uno.",
+    "note": "Cualquier umbral cierra el agrupamiento: 30 d desde creación O 14 d sin alertas O 1.000 alertas. Luego, Merge Incidents si aplica.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §Incidents (Incident thresholds)"
+  },
+  {
+    "id": "N2B-020",
+    "domain": 2,
+    "sub": "2.7",
+    "difficulty": 2,
+    "qES": "Un analista nuevo confunde data stitching con alert grouping. ¿Qué dos afirmaciones los describen correctamente? (Elige dos.)",
+    "qEN": "A new analyst confuses data stitching with alert grouping. Which two statements correctly describe them? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Data stitching correlates logs from different sensors, such as NGFW, endpoint and cloud data, about the same activity into a unified view or story."
+      },
+      {
+        "letter": "B",
+        "text": "Data stitching combines several incidents into one when they share the same host."
+      },
+      {
+        "letter": "C",
+        "text": "Alert grouping assigns alerts to incidents using rules over alert attributes and shared artifacts, such as alerts on the same causality chain."
+      },
+      {
+        "letter": "D",
+        "text": "Alert grouping and SmartScore are supported in every incident domain, including custom domains."
+      },
+      {
+        "letter": "E",
+        "text": "Alert grouping requires a playbook to run on each alert before the alert can be added to an incident."
+      }
+    ],
+    "optionsES": {
+      "A": "Data stitching correlaciona logs de distintos sensores (NGFW, endpoint, nube) sobre la misma actividad en una vista o story unificada.",
+      "B": "Data stitching combina varios incidentes en uno cuando comparten el mismo host.",
+      "C": "Alert grouping asigna alertas a incidentes con reglas sobre atributos de la alerta y artefactos compartidos, como alertas de la misma cadena de causalidad.",
+      "D": "Alert grouping y SmartScore están soportados en todos los dominios de incidentes, incluidos los custom.",
+      "E": "Alert grouping requiere que un playbook se ejecute en cada alerta antes de agregarla a un incidente."
+    },
+    "answer": [
+      "A",
+      "C"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Correcta: log stitching correlaciona logs de firewall, endpoint y nube para formar stories y vistas de causalidad.",
+      "B": "Incorrecta: combinar incidentes es Merge Incidents (acción del analista), no stitching.",
+      "C": "Correcta: la lógica de agrupamiento compara artefactos y atributos; alertas de la misma cadena van al incidente abierto.",
+      "D": "Incorrecta: alert grouping y SmartScore solo se soportan en el dominio Security.",
+      "E": "Incorrecta: el agrupamiento es automático del motor; no depende de playbooks."
+    },
+    "expES": "Data (log) stitching trabaja a nivel de datos: une firewall, endpoint, nube y SaaS sobre la misma actividad en stories (ej. network_story) y habilita Network/Cloud/SaaS Causality View. Alert grouping trabaja a nivel de alertas: decide a qué incidente va cada alerta según atributos, artefactos y cadena de causalidad, con umbrales de 30/14 días y 1.000 alertas. Grouping y SmartScore solo aplican al dominio Security.",
+    "hint": "Uno opera sobre logs crudos; el otro sobre alertas ya generadas.",
+    "note": "Stitching = logs → stories/causalidad. Grouping = alertas → incidentes. Merge = acción manual entre incidentes.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §Log Stitching; §Incidents (grouping logic); §4.2.1.3 Create an incident domain (grouping solo Security)"
+  },
+  {
+    "id": "N2B-021",
+    "domain": 2,
+    "sub": "2.7",
+    "difficulty": 2,
+    "qES": "Revisa las dos alertas. Entre el lunes y el jueves se desplegó un agente Cortex XDR en el equipo 10.1.4.31. ¿Qué capacidad explica que la Alerta B muestre nombre de host y Causality View, mientras que la Alerta A no los tenía?",
+    "qEN": "Review the two alerts. Between Monday and Thursday, a Cortex XDR agent was deployed on the machine at 10.1.4.31. Which capability explains why Alert B shows a host name and a Causality View while Alert A did not?",
+    "exhibit": "Alert A (Mon)  Source: NGFW threat log\n  HOST: (blank)          Causality View: not available\n  10.1.4.31 -> 185.220.101.4:443  App: ssl  Bytes out: 48 MB\nAlert B (Thu)  Same activity from 10.1.4.31\n  HOST: HR-WS-031        Causality View: available\n  Process: rclone.exe -> 185.220.101.4:443  Bytes out: 51 MB",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Alert grouping, which placed both alerts in the same incident"
+      },
+      {
+        "letter": "B",
+        "text": "Incident merge, which copied host context from a later incident"
+      },
+      {
+        "letter": "C",
+        "text": "Log stitching, which correlates the firewall network logs with the endpoint data collected by the agent"
+      },
+      {
+        "letter": "D",
+        "text": "Featured fields, which highlight the host in alerts"
+      }
+    ],
+    "optionsES": {
+      "A": "Alert grouping, que colocó ambas alertas en el mismo incidente",
+      "B": "Merge de incidentes, que copió el contexto del host desde un incidente posterior",
+      "C": "Log stitching, que correlaciona los logs de red del firewall con los datos de endpoint recolectados por el agente",
+      "D": "Featured fields, que resaltan el host en las alertas"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: agrupar alertas en un incidente no agrega datos de proceso ni habilita Causality View.",
+      "B": "Incorrecta: el merge combina incidentes; no enriquece una alerta de red con datos de endpoint.",
+      "C": "Correcta: la Causality View existe para alertas de tráfico de red stitched con datos de endpoint; el HOST aparece con datos EDR.",
+      "D": "Incorrecta: featured fields solo resaltan hosts/usuarios ya conocidos; no aportan el proceso ni la causalidad."
+    },
+    "expES": "Log stitching une el log del firewall (bytes, App-ID, destino) con los datos del agente (proceso, cadena de ejecución) sobre la misma conexión. Sin agente, la alerta de red no tiene HOST ni Causality View. Con agente, la alerta se stitchea con EDR: aparece HR-WS-031, el proceso rclone.exe y la Causality View/Network Causality View. Alert grouping es otra cosa: decide a qué incidente va la alerta.",
+    "hint": "La diferencia es que ahora hay datos de endpoint que se pueden unir a los del firewall.",
+    "note": "Causality View en alertas de red = requiere stitching con datos de endpoint. HOST en blanco suele indicar que no hubo EDR.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §Log Stitching; §4.5.1 Alerts (HOST field); §4.5.6 Causality View; §4.5.7 Network Causality View"
+  },
+  {
+    "id": "N2B-022",
+    "domain": 2,
+    "sub": "2.7",
+    "difficulty": 3,
+    "qES": "Un analista caza sobre datos de NGFW de Palo Alto Networks recibidos vía Strata Logging Service y stitched con datos de endpoint. ¿Qué dos afirmaciones son verdaderas? (Elige dos.)",
+    "qEN": "An analyst is hunting in Palo Alto Networks NGFW data received through Strata Logging Service and stitched with endpoint data. Which two statements are true? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "IOC and BIOC alerts can be raised directly on raw, non-stitched NGFW datasets such as panw_ngfw_traffic_raw."
+      },
+      {
+        "letter": "B",
+        "text": "To query stitched data, the analyst can use the xdr_data dataset or a preset designated for stitched data, such as network_story."
+      },
+      {
+        "letter": "C",
+        "text": "Correlation Rule alerts can be raised only on normalized logs."
+      },
+      {
+        "letter": "D",
+        "text": "IOC and BIOC alerts are applicable on stitched data only and are not available on raw data."
+      },
+      {
+        "letter": "E",
+        "text": "Analytics alerts are raised on non-normalized logs only."
+      }
+    ],
+    "optionsES": {
+      "A": "Las alertas IOC y BIOC pueden generarse directamente sobre datasets NGFW crudos no stitched, como panw_ngfw_traffic_raw.",
+      "B": "Para consultar datos stitched, el analista puede usar el dataset xdr_data o un preset para datos stitched, como network_story.",
+      "C": "Las alertas de Correlation Rules solo pueden generarse sobre logs normalizados.",
+      "D": "Las alertas IOC y BIOC aplican solo sobre datos stitched y no están disponibles sobre datos crudos.",
+      "E": "Las alertas de Analytics se generan solo sobre logs no normalizados."
+    },
+    "answer": [
+      "B",
+      "D"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: la guía indica que IOC y BIOC aplican solo a datos stitched, no a datos crudos.",
+      "B": "Correcta: para datos crudos stitched se consulta xdr_data o un preset de datos stitched como network_story.",
+      "C": "Incorrecta: las Correlation Rules generan alertas sobre logs normalizados y no normalizados.",
+      "D": "Correcta: IOC y BIOC son aplicables solo sobre datos stitched; no sobre datos crudos.",
+      "E": "Incorrecta: Analytics, IOC y BIOC se generan solo sobre logs normalizados."
+    },
+    "expES": "Con NGFW vía Strata Logging Service, XSIAM stitchea los logs con otros datos de Palo Alto Networks para formar stories. Los datos crudos se consultan en panw_ngfw_*_raw; los stitched en xdr_data o presets como network_story. Las Correlation Rules funcionan sobre logs normalizados y no normalizados, pero Analytics, IOC y BIOC requieren logs normalizados, e IOC/BIOC aplican solo a datos stitched.",
+    "hint": "Distingue qué tipos de alerta dependen de datos stitched/normalizados y cuál puede usar cualquier log.",
+    "note": "Correlation = normalizado y no normalizado. Analytics/IOC/BIOC = normalizado; IOC/BIOC solo stitched. Stitched: xdr_data / network_story.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md — §Ingest detection data from Strata Logging Service (IOC and BIOC alerts applicable on stitched data only)"
+  }
+]

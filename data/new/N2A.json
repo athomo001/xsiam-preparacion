@@ -1,0 +1,1078 @@
+[
+  {
+    "id": "N2A-001",
+    "domain": 2,
+    "sub": "2.1",
+    "difficulty": 2,
+    "qES": "Un analista revisa las siguientes alertas generadas en pocos minutos en hosts distintos. Ninguna coincide con un incidente abierto. ¿Qué dos alertas harán que Cortex XSIAM cree un incidente nuevo? (Elige dos.)",
+    "qEN": "An analyst reviews the following alerts raised within a few minutes on different hosts. None of them matches an existing open incident. Which two alerts will cause Cortex XSIAM to create a new incident? (Choose two.)",
+    "exhibit": "Time   Severity       Source              Alert name\n10:01  Informational  XDR Analytics BIOC  Rare process execution by user\n10:03  Low            Correlation         Multiple failed VPN logins\n10:05  Medium         XDR BIOC            Suspicious PowerShell download cradle\n10:07  Low            IOC                 Connection to known bad domain\n10:09  High           Correlation         Admin account created out of hours",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The 10:01 Informational XDR Analytics BIOC alert"
+      },
+      {
+        "letter": "B",
+        "text": "The 10:03 Low Correlation alert"
+      },
+      {
+        "letter": "C",
+        "text": "The 10:05 Medium XDR BIOC alert"
+      },
+      {
+        "letter": "D",
+        "text": "The 10:07 Low IOC alert"
+      },
+      {
+        "letter": "E",
+        "text": "The 10:09 High Correlation alert"
+      }
+    ],
+    "optionsES": {
+      "A": "La alerta XDR Analytics BIOC Informational de las 10:01",
+      "B": "La alerta Correlation Low de las 10:03",
+      "C": "La alerta XDR BIOC Medium de las 10:05",
+      "D": "La alerta IOC Low de las 10:07",
+      "E": "La alerta Correlation High de las 10:09"
+    },
+    "answer": [
+      "C",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: las alertas Informational se incluyen en los incidentes como Insights; no crean un incidente nuevo.",
+      "B": "Incorrecta: las alertas Low generadas por correlation rules no se agrupan en incidentes.",
+      "C": "Correcta: solo las alertas Medium, High o Critical crean un incidente nuevo cuando no calzan con uno abierto.",
+      "D": "Incorrecta: una alerta IOC Low no crea incidente; las excepciones con severidad Low son de algunos detectores de Analytics.",
+      "E": "Correcta: severidad High crea un incidente nuevo, sin importar que la fuente sea una correlation rule."
+    },
+    "expES": "XSIAM vincula cada alerta nueva a un incidente abierto si su contenido calza; si no, crea uno nuevo, pero solo para alertas Medium, High o Critical. Las alertas Low e Informational funcionan como Insights (contexto que no levanta incidentes) y las Low de correlation rules no se agrupan. Algunos detectores de Analytics son la excepción y crean incidentes con severidad Low.",
+    "hint": "Fíjate en la severidad de cada alerta, no en su fuente.",
+    "note": "Regla de oro: Medium o superior crea incidente; Low/Informational = Insights. Por eso una correlation rule Low \"no crea incidentes\".",
+    "ref": "05_PaloAlto_Cortex_XDR_Admin_Guide.md §6.1.1 What are incidents? (\"Only medium, high, or critical alerts lead to the creation of a new incident\"); 02_PaloAlto_XSIAM_Admin_Guide.md §4.5.1 Alerts, campo SEVERITY (Insights)"
+  },
+  {
+    "id": "N2A-002",
+    "domain": 2,
+    "sub": "2.1",
+    "difficulty": 3,
+    "qES": "Una alerta nueva en el host FIN-SRV-03 comparte el hash del CGO con alertas del incidente 2291, pero Cortex XSIAM la dejó en un incidente nuevo. Según el exhibit, ¿cuál es la razón más probable?",
+    "qEN": "A new alert on host FIN-SRV-03 shares the same CGO hash as alerts in incident 2291, yet Cortex XSIAM placed it in a new incident. Based on the exhibit, what is the most likely reason?",
+    "exhibit": "Incident 2291 (Domain: Security)\nCreation Time:           2026-09-01 10:12\nLast alert detected:     2026-09-04 16:40\nTotal Alerts:            37\nStatus:                  Under Investigation\nAlerts Grouping Status:  Disabled\nNew related alert:       2026-09-22 08:05 (FIN-SRV-03)",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The incident passed the 14-day threshold since its last alert, so it stopped accepting alerts"
+      },
+      {
+        "letter": "B",
+        "text": "The incident passed the 30-day threshold since its creation, so it stopped accepting alerts"
+      },
+      {
+        "letter": "C",
+        "text": "The incident reached the maximum number of alerts allowed in a single incident"
+      },
+      {
+        "letter": "D",
+        "text": "Incidents with the Under Investigation status no longer accept new alerts"
+      }
+    ],
+    "optionsES": {
+      "A": "El incidente superó el umbral de 14 días desde su última alerta, por lo que dejó de aceptar alertas",
+      "B": "El incidente superó el umbral de 30 días desde su creación, por lo que dejó de aceptar alertas",
+      "C": "El incidente alcanzó el máximo de alertas permitido en un solo incidente",
+      "D": "Los incidentes en estado Under Investigation ya no aceptan alertas nuevas"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: del 4 al 22 de septiembre pasaron 18 días (>14) sin alertas; por eso Alerts Grouping Status quedó en Disabled.",
+      "B": "Incorrecta: entre la creación (1 sep) y la alerta nueva (22 sep) hay 21 días, bajo el umbral de 30.",
+      "C": "Incorrecta: el límite es 1.000 alertas y el incidente tiene solo 37.",
+      "D": "Incorrecta: el estado Under Investigation no detiene el agrupamiento; lo detienen los umbrales de tiempo o cantidad."
+    },
+    "expES": "Para mantener los incidentes frescos, XSIAM deja de agregarles alertas al cumplirse 30 días desde la creación, 14 días desde la última alerta (sin contar alertas de backward scan) o 1.000 alertas. Las alertas relacionadas posteriores van a un incidente nuevo. El campo Alerts Grouping Status pasa de Enabled a Disabled y, al pasar el cursor, muestra el motivo exacto.",
+    "hint": "Calcula los días transcurridos desde la creación y desde la última alerta.",
+    "note": "Memoriza 30 días / 14 días / 1.000 alertas y el campo Alerts Grouping Status (Enabled/Disabled).",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.1 Incidents → Incident thresholds"
+  },
+  {
+    "id": "N2A-003",
+    "domain": 2,
+    "sub": "2.1",
+    "difficulty": 1,
+    "qES": "Un analista crea manualmente un incidente desde Incident Response → Incidents → New Incident para hacer seguimiento a un reporte de phishing. ¿Qué dos afirmaciones sobre los incidentes creados manualmente son verdaderas? (Elige dos.)",
+    "qEN": "An analyst manually creates an incident from Incident Response → Incidents → New Incident to track a phishing report. Which two statements about manually created incidents are true? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Creating the incident generates one alert that mirrors the incident name, severity, and description"
+      },
+      {
+        "letter": "B",
+        "text": "The incident severity can be set to Low for minor reports"
+      },
+      {
+        "letter": "C",
+        "text": "Files such as the original .eml message can be attached to the incident"
+      },
+      {
+        "letter": "D",
+        "text": "The assigned incident domain cannot be changed after the incident is created"
+      },
+      {
+        "letter": "E",
+        "text": "The domain is always Security and cannot be selected during creation"
+      }
+    ],
+    "optionsES": {
+      "A": "Crear el incidente genera una alerta que replica el nombre, la severidad y la descripción del incidente",
+      "B": "La severidad del incidente puede fijarse en Low para reportes menores",
+      "C": "Se pueden adjuntar archivos, como el mensaje .eml original, al incidente",
+      "D": "El incident domain asignado no se puede cambiar después de crear el incidente",
+      "E": "El dominio siempre es Security y no se puede elegir al crearlo"
+    },
+    "answer": [
+      "A",
+      "D"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Correcta: cada creación manual genera una alerta cuyo nombre, severidad y descripción replican los del incidente.",
+      "B": "Incorrecta: la severidad de un incidente creado manualmente no puede ser Low.",
+      "C": "Incorrecta: no se pueden adjuntar archivos a incidentes creados manualmente.",
+      "D": "Correcta: un incidente pertenece a un solo dominio y este no se puede cambiar después de su creación.",
+      "E": "Incorrecta: Security es el dominio por defecto, pero puedes elegir otro (Health, IT, Hunting o uno custom)."
+    },
+    "expES": "Con el permiso Create incident, el analista puede crear incidentes desde New Incident. Puntos clave: se elige un dominio (por defecto Security) que luego no se puede cambiar; la severidad no puede ser Low; se pueden elegir varias tácticas y técnicas MITRE; no se adjuntan archivos; y cada creación genera una alerta que refleja nombre, severidad y descripción del incidente. El playbook corre por trigger, según la configuración.",
+    "hint": "Piensa en qué objeto se crea \"por debajo\" del incidente y qué atributo queda fijo para siempre.",
+    "note": "Incidente manual: sin severidad Low, sin adjuntos, dominio inmutable y una alerta espejo.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.2 Create an Incident"
+  },
+  {
+    "id": "N2A-004",
+    "domain": 2,
+    "sub": "2.1",
+    "difficulty": 3,
+    "qES": "Dos analistas acuerdan fusionar el incidente #418 en el incidente #422 (destino). Según el exhibit, ¿cómo quedará el incidente fusionado?",
+    "qEN": "Two analysts agree to merge incident #418 into incident #422 (the target). Based on the exhibit, what will the merged incident look like?",
+    "exhibit": "Incident  Role    Assignee     Context data             Score\n#418      Source  bruno.diaz   Yes (playbook outputs)   Rule-based (40)\n#422      Target  Unassigned   None                     Rule-based (35)",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Unassigned; the context data of #418 is copied into #422"
+      },
+      {
+        "letter": "B",
+        "text": "Assigned to bruno.diaz; the context data of #418 is copied into #422"
+      },
+      {
+        "letter": "C",
+        "text": "Assigned to bruno.diaz; the context data of #418 is lost"
+      },
+      {
+        "letter": "D",
+        "text": "Unassigned; the context data of #418 is lost"
+      }
+    ],
+    "optionsES": {
+      "A": "Sin asignar; el context data de #418 se copia en #422",
+      "B": "Asignado a bruno.diaz; el context data de #418 se copia en #422",
+      "C": "Asignado a bruno.diaz; el context data de #418 se pierde",
+      "D": "Sin asignar; el context data de #418 se pierde"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el context data del origen nunca se conserva y el incidente no queda sin asignar si uno de los dos lo estaba.",
+      "B": "Incorrecta: se mantiene el asignado existente, pero el context data del incidente origen se pierde siempre.",
+      "C": "Correcta: si el destino está sin asignar y el origen sí, se mantiene el asignado existente; el contexto del origen se pierde.",
+      "D": "Incorrecta: el resultado queda sin asignar solo si ambos incidentes estaban sin asignar."
+    },
+    "expES": "Merge Incidents (menú de la elipsis, indicando el ID destino): el Rule Based Score se recalcula incluyendo los puntajes fusionados; si ambos tienen asignado, gana el del destino; si solo uno lo tiene, se mantiene ese; si ninguno, queda sin asignar. Todo el context data del origen se pierde, exista o no contexto en el destino; si el destino tenía contexto, ese se preserva.",
+    "hint": "Separa dos reglas: quién queda asignado y qué pasa con el context data del incidente origen.",
+    "note": "Trampa típica: el context data del origen NO se fusiona. Revisa o exporta lo necesario antes del merge.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.8 Manage Incidents → Merge incidents"
+  },
+  {
+    "id": "N2A-005",
+    "domain": 2,
+    "sub": "2.1",
+    "difficulty": 2,
+    "qES": "Durante el triage, un analista encuentra un incidente del dominio Health (un error de una correlation rule) que ocurrió al mismo tiempo que un incidente del dominio Security que está investigando. Intenta fusionar el incidente Health en el incidente Security. ¿Cuál es el resultado esperado?",
+    "qEN": "During triage, an analyst finds a Health domain incident about a correlation rule error that occurred at the same time as a Security domain incident under investigation. The analyst tries to merge the Health incident into the Security incident. What is the expected result?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The merge succeeds and the merged incident adopts the domain of the target incident"
+      },
+      {
+        "letter": "B",
+        "text": "The merge succeeds only if both incidents are unassigned"
+      },
+      {
+        "letter": "C",
+        "text": "The merge succeeds after the Health incident is set to Under Investigation"
+      },
+      {
+        "letter": "D",
+        "text": "The merge is not allowed, because incidents from different domains cannot be merged"
+      }
+    ],
+    "optionsES": {
+      "A": "La fusión funciona y el incidente fusionado adopta el dominio del incidente destino",
+      "B": "La fusión funciona solo si ambos incidentes están sin asignar",
+      "C": "La fusión funciona después de cambiar el incidente Health a Under Investigation",
+      "D": "La fusión no está permitida, porque no se pueden fusionar incidentes de dominios distintos"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el dominio de un incidente nunca cambia y XSIAM no fusiona incidentes de dominios distintos.",
+      "B": "Incorrecta: la asignación solo define quién queda asignado tras un merge válido; no habilita fusiones entre dominios.",
+      "C": "Incorrecta: el estado del incidente no influye; la restricción es por dominio.",
+      "D": "Correcta: no se pueden fusionar incidentes de distintos dominios ni mover alertas entre incidentes de dominios distintos."
+    },
+    "expES": "Cada incidente y alerta pertenece a un único dominio (Security, Health, IT, Hunting o custom) que no se puede cambiar. XSIAM no permite fusionar incidentes de dominios diferentes ni mover alertas entre ellos. Además, alert grouping y SmartScore solo funcionan en el dominio Security.",
+    "hint": "Recuerda qué atributo del incidente es inmutable desde su creación.",
+    "note": "Dominios built-in: Security, Health, IT, Hunting. No hay merge entre dominios y el dominio no se edita.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.1.2 Incident and alert domains"
+  },
+  {
+    "id": "N2A-006",
+    "domain": 2,
+    "sub": "2.1",
+    "difficulty": 3,
+    "qES": "Según el exhibit, ¿qué ocurre con la alerta generada a las 13:50?",
+    "qEN": "Based on the exhibit, what happens to the alert raised at 13:50?",
+    "exhibit": "Incident 3107 - host HR-LT-14\n08:40  Last alert grouped into the incident (Medium, XDR BIOC)\n09:15  Analyst resolves all 3 alerts from the Alerts table\n09:15  Incident status changes to Resolved - Auto Resolved\n13:50  New Medium alert whose artifacts match incident 3107",
+    "options": [
+      {
+        "letter": "A",
+        "text": "A new incident is created, because incident 3107 is already resolved"
+      },
+      {
+        "letter": "B",
+        "text": "The alert is grouped into incident 3107, and the incident is reopened"
+      },
+      {
+        "letter": "C",
+        "text": "The alert is suppressed as a duplicate of the 08:40 alert"
+      },
+      {
+        "letter": "D",
+        "text": "The alert is kept as an Insight and is not linked to any incident"
+      }
+    ],
+    "optionsES": {
+      "A": "Se crea un incidente nuevo, porque el incidente 3107 ya está resuelto",
+      "B": "La alerta se agrupa en el incidente 3107 y el incidente se reabre",
+      "C": "La alerta se suprime como duplicada de la alerta de las 08:40",
+      "D": "La alerta queda como Insight y no se vincula a ningún incidente"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: eso solo ocurre si la alerta llega después de la ventana de seis horas; aquí llegó antes.",
+      "B": "Correcta: XSIAM sigue agrupando en un incidente Auto-Resolved hasta seis horas y lo reabre si llega una alerta que calza.",
+      "C": "Incorrecta: nada indica que sea un duplicado idéntico; es una alerta nueva cuyos artefactos calzan con el incidente.",
+      "D": "Incorrecta: los Insights son alertas Low o Informational; esta alerta es Medium."
+    },
+    "expES": "Cuando todas las alertas de un incidente se marcan como resueltas, el incidente pasa solo a Resolved - Auto Resolved. Durante seis horas (contadas desde la última alerta agrupada) XSIAM puede seguir agregándole alertas y lo reabre si llega una que calza. Pasado ese plazo, las alertas nuevas generan otro incidente. Las 13:50 están dentro de las seis horas desde las 08:40.",
+    "hint": "Calcula cuánto tiempo pasó desde la última alerta agrupada en el incidente.",
+    "note": "Auto Resolved = todas las alertas resueltas (o solo alertas excluidas). Ventana de reapertura: 6 horas.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.5.1 Alerts → campo RESOLUTION STATUS; 05_PaloAlto_Cortex_XDR_Admin_Guide.md §6.1.1 What are incidents?"
+  },
+  {
+    "id": "N2A-007",
+    "domain": 2,
+    "sub": "2.1",
+    "difficulty": 1,
+    "qES": "¿Qué condición hace que Cortex XSIAM agregue una alerta nueva de endpoint a un incidente existente en vez de crear uno nuevo?",
+    "qEN": "Which condition causes Cortex XSIAM to add a new endpoint alert to an existing incident instead of creating a new one?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The alert belongs to the same causality chain as alerts in an open incident"
+      },
+      {
+        "letter": "B",
+        "text": "The alert has the same severity as the highest alert in an open incident"
+      },
+      {
+        "letter": "C",
+        "text": "The alert was raised by the same alert source as an open incident"
+      },
+      {
+        "letter": "D",
+        "text": "The alert is assigned to the same analyst as an open incident"
+      }
+    ],
+    "optionsES": {
+      "A": "La alerta pertenece a la misma cadena de causalidad que alertas de un incidente abierto",
+      "B": "La alerta tiene la misma severidad que la alerta más alta de un incidente abierto",
+      "C": "La alerta fue generada por la misma fuente de alertas que un incidente abierto",
+      "D": "La alerta está asignada al mismo analista que un incidente abierto"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: las alertas de la misma cadena de causalidad (mismo CID) se agrupan en el incidente abierto existente.",
+      "B": "Incorrecta: la severidad define si una alerta puede crear un incidente, no con cuál se agrupa.",
+      "C": "Incorrecta: la fuente es solo uno de varios atributos; compartirla no implica que sea la misma amenaza.",
+      "D": "Incorrecta: la asignación de analistas no participa en la lógica de agrupamiento de alertas."
+    },
+    "expES": "La lógica de agrupamiento compara los artefactos de cada alerta (considerando fuente, tipo y período de tiempo) con los de alertas existentes. Las alertas de la misma cadena de causalidad se agregan al mismo incidente si ya hay uno abierto. Cada cadena tiene un CID único que comparten todas sus acciones. Si nada calza, la alerta crea un incidente nuevo.",
+    "hint": "Piensa en el identificador que comparten todas las acciones de una misma cadena de ejecución.",
+    "note": "CID = ID de la Causality Instance. Mismo CID → misma cadena → mismo incidente (si sigue abierto).",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.1 Incidents; 05_PaloAlto_Cortex_XDR_Admin_Guide.md §Concepts → CID (\"Alerts on the same CID is also one of the methods ... to group alerts into an incident\")"
+  },
+  {
+    "id": "N2A-008",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 3,
+    "qES": "Según la cadena de causalidad del exhibit, ¿qué dos afirmaciones son correctas? (Elige dos.)",
+    "qEN": "Based on the causality chain in the exhibit, which two statements are correct? (Choose two.)",
+    "exhibit": "Alert: Suspicious rundll32 execution (XDR BIOC, High)\nHost: FIN-WS-022    User: CORP\\mrojas\nexplorer.exe\n └─ WINWORD.EXE  \"Invoice_0921.docm\"\n     └─ cmd.exe /c powershell -enc SQBFAFgA...\n         └─ powershell.exe\n             └─ rundll32.exe C:\\Users\\Public\\a.dll,Start   [ALERT]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "explorer.exe is the CGO because it is the first process displayed in the chain"
+      },
+      {
+        "letter": "B",
+        "text": "WINWORD.EXE is the Causality Group Owner (CGO) of this chain"
+      },
+      {
+        "letter": "C",
+        "text": "For the event that raised the alert, actor_process_image_name is WINWORD.EXE"
+      },
+      {
+        "letter": "D",
+        "text": "cmd.exe is the CGO because it is the first process that launched a script interpreter"
+      },
+      {
+        "letter": "E",
+        "text": "For the event that raised the alert, action_process_image_name is rundll32.exe and actor_process_image_name is powershell.exe"
+      }
+    ],
+    "optionsES": {
+      "A": "explorer.exe es el CGO porque es el primer proceso que aparece en la cadena",
+      "B": "WINWORD.EXE es el Causality Group Owner (CGO) de esta cadena",
+      "C": "Para el evento que generó la alerta, actor_process_image_name es WINWORD.EXE",
+      "D": "cmd.exe es el CGO porque es el primer proceso que lanzó un intérprete de scripts",
+      "E": "Para el evento que generó la alerta, action_process_image_name es rundll32.exe y actor_process_image_name es powershell.exe"
+    },
+    "answer": [
+      "B",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: explorer.exe es un spawner del flujo normal del SO; el CGO es su hijo, el primer proceso no esperado.",
+      "B": "Correcta: WINWORD.EXE es el primer proceso fuera del flujo normal del SO y el responsable de toda la cadena.",
+      "C": "Incorrecta: el actor es quien ejecutó la acción (powershell.exe); WINWORD.EXE aparece en causality_actor_*.",
+      "D": "Incorrecta: cmd.exe es un proceso intermedio; el CGO es el responsable de toda la cadena, no el primer intérprete.",
+      "E": "Correcta: action_* describe la actividad (inicio de rundll32.exe) y actor_* el proceso que la realizó (powershell.exe)."
+    },
+    "expES": "El CGO (causality actor) es el proceso que el Causality Analysis Engine identifica como responsable de toda la cadena: siempre es hijo de un spawner y es el primer proceso que no forma parte del flujo normal del SO. En el Causality View aparece a la izquierda. En xdr_data: action_* = la actividad (p. ej., proceso iniciado), actor_* = el proceso que la hizo, causality_actor_* = el CGO.",
+    "hint": "Distingue al spawner del SO, al responsable de la cadena y al proceso que ejecutó la acción final.",
+    "note": "actor_* = quién hizo la acción; action_* = qué se hizo; causality_actor_* = CGO (raíz responsable de la cadena).",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §1.2 Concepts (Causality Group Owner) y §4.5.6 Causality View; 05_PaloAlto_Cortex_XDR_Admin_Guide.md Concepts → Actor types"
+  },
+  {
+    "id": "N2A-009",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 2,
+    "qES": "El analista sospecha que mshta.exe lanzó procesos hijos adicionales que no aparecen en la cadena del exhibit. ¿Qué debe hacer en el Causality View?",
+    "qEN": "The analyst suspects that mshta.exe spawned additional child processes that are not displayed in the chain shown in the exhibit. What should the analyst do in the Causality View?",
+    "exhibit": "Causality View - Alert: Possible credential dumping (High)\n[Showing Partial Causality]\nContext: HR-LT-07 | Connected | Windows 11\nCGO: mshta.exe ─> powershell.exe ─> rundll32.exe [ALERT]\nAdditional branches displayed: 9",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Select Hide branch on the CGO to reload the full chain"
+      },
+      {
+        "letter": "B",
+        "text": "Open Hash View on mshta.exe to list its child processes"
+      },
+      {
+        "letter": "C",
+        "text": "Switch to the Network Causality View of the same alert"
+      },
+      {
+        "letter": "D",
+        "text": "Right-click mshta.exe and select Show parents and children"
+      }
+    ],
+    "optionsES": {
+      "A": "Seleccionar Hide branch en el CGO para recargar la cadena completa",
+      "B": "Abrir Hash View sobre mshta.exe para listar sus procesos hijos",
+      "C": "Cambiar a la Network Causality View de la misma alerta",
+      "D": "Hacer clic derecho en mshta.exe y seleccionar Show parents and children"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: Hide branch oculta una rama del gráfico; no agrega los procesos que faltan.",
+      "B": "Incorrecta: Hash View muestra detalles del archivo y procesos asociados al hash, no agrega ramas al árbol.",
+      "C": "Incorrecta: la Network Causality View es para alertas de red unidas (stitched) con endpoint; no revela ramas ocultas.",
+      "D": "Correcta: con Showing Partial Causality puedes agregar ramas padre o hijo manualmente con clic derecho en el nodo."
+    },
+    "expES": "El Causality View muestra la rama entre el CGO y el actor de la alerta, más hasta nueve ramas adicionales con alertas relacionadas (primero las más cercanas en tiempo). Si existe más causalidad aparece el indicador Showing Partial Causality, y puedes agregar ramas con clic derecho → Show parents and children, que abre un diálogo con Start Time, Name, CMD y Username de los procesos hijos.",
+    "hint": "El indicador del exhibit te avisa que hay más datos; busca la acción contextual del nodo.",
+    "note": "Showing Partial Causality = hay más ramas de las que se ven. Por defecto se muestran hasta 9 ramas adicionales.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.5.6 Causality View"
+  },
+  {
+    "id": "N2A-010",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 3,
+    "qES": "Un analista investiga una alerta del XDR agent y quiere ver, a lo largo del tiempo, TODOS los eventos, alertas y BIOCs y Correlation Rules informativos relacionados con la causality instance, incluida la actividad que el Causality View no destacó como importante. ¿Qué vista debe abrir?",
+    "qEN": "An analyst investigating an XDR agent alert wants to see ALL events, alerts, and informational BIOCs and Correlation Rules related to the causality instance plotted over time, including activity that the Causality View did not surface as important. Which view should the analyst open?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The incident Timeline tab"
+      },
+      {
+        "letter": "B",
+        "text": "The Timeline View of the alert"
+      },
+      {
+        "letter": "C",
+        "text": "The Causality View of the alert"
+      },
+      {
+        "letter": "D",
+        "text": "The Analytics Alert View"
+      }
+    ],
+    "optionsES": {
+      "A": "La pestaña Timeline del incidente",
+      "B": "La Timeline View de la alerta",
+      "C": "El Causality View de la alerta",
+      "D": "La Analytics Alert View"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: la pestaña Timeline del incidente muestra alertas y acciones sobre el incidente, no los eventos de la CI.",
+      "B": "Correcta: la Timeline View muestra en el tiempo todos los eventos, alertas y BIOCs/Correlation Rules informativos relacionados.",
+      "C": "Incorrecta: el Causality View solo destaca los eventos y procesos que XSIAM considera importantes o interesantes.",
+      "D": "Incorrecta: resume el comportamiento que gatilló una alerta Analytics o Analytics BIOC; no es una línea de tiempo forense."
+    },
+    "expES": "La Timeline View es la línea de tiempo forense de la alerta: CGO y host arriba a la izquierda, 24 horas por defecto, carriles Alerts, BIOCs and Correlation Rules y Event Information, y hasta 100.000 eventos y alertas relacionados. El Causality View solo muestra lo relevante. No la confundas con la pestaña Timeline del incidente, que registra alertas y acciones (respuesta, gestión, automatización) del incidente.",
+    "hint": "Hay dos \"timelines\": una del incidente (acciones) y otra de la alerta (eventos de la cadena).",
+    "note": "La Timeline View no existe para alertas cloud ni SaaS; ahí solo hay Cloud/SaaS Causality View.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.5.11 Timeline View y §4.2.8 Manage Incidents → Investigate Incident Timeline"
+  },
+  {
+    "id": "N2A-011",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 2,
+    "qES": "Un analista abre una alerta generada sobre los logs de auditoría de AWS CloudTrail (alerta cloud). ¿Qué afirmación describe correctamente cómo puede investigarla?",
+    "qEN": "An analyst opens an alert raised on AWS CloudTrail audit logs (a cloud alert). Which statement correctly describes how the analyst can investigate it?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Use the Timeline View, which shows the CGO and the host in the top-left corner"
+      },
+      {
+        "letter": "B",
+        "text": "Use the Causality View and run Terminate Causality (CGO) to stop the chain"
+      },
+      {
+        "letter": "C",
+        "text": "Use the Cloud Causality View, whose chain is built from identity and resource nodes and has no CGO"
+      },
+      {
+        "letter": "D",
+        "text": "Use the Network Causality View, which stitches firewall logs with the CloudTrail events"
+      }
+    ],
+    "optionsES": {
+      "A": "Usar la Timeline View, que muestra el CGO y el host en la esquina superior izquierda",
+      "B": "Usar el Causality View y ejecutar Terminate Causality (CGO) para detener la cadena",
+      "C": "Usar la Cloud Causality View, cuya cadena se arma con nodos de identidad y recurso y no tiene CGO",
+      "D": "Usar la Network Causality View, que une (stitch) logs de firewall con los eventos de CloudTrail"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: la Timeline View no está disponible para alertas cloud ni para Cloud Audit Logs.",
+      "B": "Incorrecta: en la Cloud Causality View no hay CGO, así que no aplica terminar la causalidad.",
+      "C": "Correcta: la Cloud Causality View presenta la identidad, la IP y las acciones sobre el recurso cloud, sin CGO.",
+      "D": "Incorrecta: la Network Causality View analiza alertas de firewall unidas con datos de endpoint, no auditoría cloud."
+    },
+    "expES": "Para alertas cloud y Cloud Audit Logs, XSIAM ofrece la Cloud Causality View: una cadena CI de un solo evento con nodos Identity (claves, service accounts, usuarios) y Resource (interfaces de red, buckets, discos), más la IP y las alertas cuando existen. No hay CGO ni Timeline View; lo mismo aplica a la SaaS Causality View (por ejemplo, Office 365).",
+    "hint": "En la nube no hay árbol de procesos: piensa en qué tipo de nodos forman la cadena.",
+    "note": "Cloud y SaaS Causality View: sin CGO y sin Timeline View. Nodos: Identity + Resource.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.5.8 Cloud Causality View y §4.5.11 Timeline View (nota)"
+  },
+  {
+    "id": "N2A-012",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 2,
+    "qES": "Una investigación forense revela un ejecutable malicioso llamado upd_svc.exe. El responder debe determinar cuáles de 400 endpoints Windows lo ejecutaron en el pasado. ¿Qué colección forense debe usar?",
+    "qEN": "A forensic investigation reveals a malicious executable named upd_svc.exe. The incident responder must determine which of 400 Windows endpoints executed it in the past. Which forensics collection should be used?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "A hunt collection that uses the Process Execution category"
+      },
+      {
+        "letter": "B",
+        "text": "A triage collection that targets all 400 endpoints"
+      },
+      {
+        "letter": "C",
+        "text": "A Retrieve Endpoint Files action for upd_svc.exe on all endpoints"
+      },
+      {
+        "letter": "D",
+        "text": "An offline triage package created on one of the endpoints"
+      }
+    ],
+    "optionsES": {
+      "A": "Una hunt collection que use la categoría Process Execution",
+      "B": "Una triage collection dirigida a los 400 endpoints",
+      "C": "Una acción Retrieve Endpoint Files de upd_svc.exe en todos los endpoints",
+      "D": "Un paquete de offline triage creado en uno de los endpoints"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: la hunt busca una actividad puntual en muchos hosts; Process Execution (Prefetch, Amcache, etc.) evidencia ejecuciones.",
+      "B": "Incorrecta: la triage recoge mucho detalle por equipo y está limitada a diez o menos endpoints por colección.",
+      "C": "Incorrecta: recuperar archivos trae copias del archivo, no la evidencia de en qué equipos se ejecutó.",
+      "D": "Incorrecta: el offline triage recoge el detalle profundo de un equipo; no sirve para buscar una actividad en cientos de hosts."
+    },
+    "expES": "Forensics ofrece dos tipos de colección: Hunt, para buscar una actividad específica en muchos hosts (qué equipos ejecutaron un malware, quién accedió a un archivo), y Triage, para recolectar información detallada de un equipo (todos los artefactos, listado completo de archivos, event logs y registry hives), limitada a 10 endpoints o menos. La categoría Process Execution incluye Amcache, Prefetch, Shimcache, UserAssist y BAM, entre otros.",
+    "hint": "¿Necesitas profundidad en un equipo o amplitud sobre muchos?",
+    "note": "Hunt = amplitud (muchos hosts, una actividad). Triage = profundidad (≤10 endpoints). Requiere Forensics add-on.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.8 Forensic investigations y §4.8.2.1.1 Create a hunt"
+  },
+  {
+    "id": "N2A-013",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 2,
+    "qES": "En una estación Windows 10, un atacante escribió comandos de reconocimiento en una consola interactiva de PowerShell y luego envió su herramienta a la Papelera de reciclaje. ¿Qué dos categorías de hunt collection debe incluir el responder para recuperar esta evidencia? (Elige dos.)",
+    "qEN": "On a Windows 10 workstation, an attacker typed reconnaissance commands into an interactive PowerShell console and later moved the attack tool to the Recycle Bin. Which two hunt collection categories should the responder include to recover this evidence? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "User Searches"
+      },
+      {
+        "letter": "B",
+        "text": "Archive History"
+      },
+      {
+        "letter": "C",
+        "text": "System Statistics"
+      },
+      {
+        "letter": "D",
+        "text": "Command History"
+      },
+      {
+        "letter": "E",
+        "text": "Deleted Files"
+      }
+    ],
+    "optionsES": {
+      "A": "User Searches",
+      "B": "Archive History",
+      "C": "System Statistics",
+      "D": "Command History",
+      "E": "Deleted Files"
+    },
+    "answer": [
+      "D",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: User Searches (WordWheelQuery) recoge términos buscados en el Explorador de Windows, no comandos.",
+      "B": "Incorrecta: Archive History lista archivos comprimidos abiertos con 7-Zip o WinRAR.",
+      "C": "Incorrecta: System Statistics entrega estadísticas de uso de recursos y de red por aplicación.",
+      "D": "Correcta: Command History recoge PSReadline, el historial de comandos escritos en PowerShell (por defecto desde PS 5 en Windows 10+).",
+      "E": "Correcta: Deleted Files recoge la Recycle Bin, el almacenamiento temporal de archivos borrados antes de su eliminación definitiva."
+    },
+    "expES": "Las hunt collections se arman por categorías de artefactos. Command History incluye PSReadline (Windows) y Shell History de Bash/Zsh (macOS). Deleted Files (solo Windows) revisa la Recycle Bin. Otras: User Searches (WordWheelQuery/Spotlight), Archive History (7-Zip/WinRAR), System Statistics (uso de recursos y red), Persistence, Process Execution, Remote Access, Network Data y Browser History.",
+    "hint": "Busca la categoría del historial de la consola y la de los archivos enviados a la papelera.",
+    "note": "PSReadline = Command History. Recycle Bin = Deleted Files. WordWheelQuery = User Searches.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.8.2.1.1 Create a hunt → Configuration for hunt collection"
+  },
+  {
+    "id": "N2A-014",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 2,
+    "qES": "Una alerta de Identity Analytics reporta una cantidad anómala de logins fallidos de una service account. El tenant tiene habilitado el add-on Identity Threat Module. ¿Dónde puede ver el analista la desviación que gatilló la alerta graficada contra el comportamiento base (baseline) de la cuenta?",
+    "qEN": "An Identity Analytics alert reports an abnormal number of failed logins for a service account. The tenant has the Identity Threat Module add-on enabled. Where can the analyst see the deviation that triggered the alert plotted against the account's baseline behavior?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The Events table of the Causality View"
+      },
+      {
+        "letter": "B",
+        "text": "The Key Assets & Artifacts tab of the incident"
+      },
+      {
+        "letter": "C",
+        "text": "The Timeline View of the alert"
+      },
+      {
+        "letter": "D",
+        "text": "The Behavioral Analytics section of the Alert Panel"
+      }
+    ],
+    "optionsES": {
+      "A": "El Events table del Causality View",
+      "B": "La pestaña Key Assets & Artifacts del incidente",
+      "C": "La Timeline View de la alerta",
+      "D": "La sección Behavioral Analytics del Alert Panel"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el Events table lista eventos relacionados con el nodo, sin compararlos contra un baseline.",
+      "B": "Incorrecta: muestra hosts, usuarios y artefactos del incidente, no la anomalía frente al baseline.",
+      "C": "Incorrecta: muestra la secuencia de eventos de la cadena en el tiempo, no el baseline del detector.",
+      "D": "Correcta: con Identity Threat Module, Behavioral Analytics grafica la anomalía frente al baseline (formato tabla o timeline)."
+    },
+    "expES": "El Identity Threat Module (add-on de ITDR) agrega la clasificación de Asset Roles, la sección Behavioral Analytics del Alert Panel, el dashboard Risk Management y las vistas User Risk View y Host Risk View. Behavioral Analytics muestra los factores que gatillaron la alerta frente al baseline: en tabla (anomalía resaltada en una línea aparte) o en timeline (valor atípico vs. mínimo, máximo y promedio).",
+    "hint": "Busca la función que depende del add-on de identidad y que compara contra lo \"normal\".",
+    "note": "ITM habilita: Asset Roles, Behavioral Analytics, Risk Management dashboard y User/Host Risk View.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.5.5 Alert Panel View (BEHAVIORAL ANALYTICS) y sección Identity Threat Module"
+  },
+  {
+    "id": "N2A-015",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 3,
+    "qES": "Un analista revisa la User Risk View del exhibit. ¿Qué dos conclusiones están respaldadas? (Elige dos.)",
+    "qEN": "An analyst reviews the User Risk View shown in the exhibit. Which two conclusions are supported? (Choose two.)",
+    "exhibit": "User Risk View - CORP\\jtorres     Asset Role: Finance User\nUser Score: 78 (+41 in selected period)\nCommon Locations: Chile, Peru\nRegular Activity Hours: Mon-Fri 08:00-19:00\nScore Trend: solid line jumps on Oct 14; dashed line steady near 20\nOct 14: large bubble on the score trend\nLogin Attempts (Oct 14): 03:12  Success  Romania  UA: python-requests",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The dashed line shows the average score of peers that share the Finance User asset role"
+      },
+      {
+        "letter": "B",
+        "text": "Common Locations lists only the countries the user connected from in the last 24 hours"
+      },
+      {
+        "letter": "C",
+        "text": "The solid line represents the number of failed logins per day"
+      },
+      {
+        "letter": "D",
+        "text": "The large bubble on Oct 14 represents the number of successful logins that day"
+      },
+      {
+        "letter": "E",
+        "text": "The Oct 14 login falls outside both the user's common locations and regular activity hours, supporting a compromised-account hypothesis"
+      }
+    ],
+    "optionsES": {
+      "A": "La línea punteada muestra el puntaje promedio de los pares que comparten el asset role Finance User",
+      "B": "Common Locations lista solo los países desde donde el usuario se conectó en las últimas 24 horas",
+      "C": "La línea continua representa la cantidad de logins fallidos por día",
+      "D": "La burbuja grande del 14 de octubre representa la cantidad de logins exitosos de ese día",
+      "E": "El login del 14 de octubre está fuera de las ubicaciones comunes y del horario habitual del usuario, lo que apoya la hipótesis de cuenta comprometida"
+    },
+    "answer": [
+      "A",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Correcta: al comparar con un asset role (Compare To), la línea punteada es el puntaje promedio de los pares con ese rol.",
+      "B": "Incorrecta: Common Locations son los países desde donde más se conectó durante las últimas semanas.",
+      "C": "Incorrecta: la línea continua es el User Score, basado en los puntajes de los incidentes asociados al usuario.",
+      "D": "Incorrecta: las burbujas representan las alertas e insights del día; más grande = más alertas y posible riesgo.",
+      "E": "Correcta: Rumania a las 03:12 escapa del baseline (Chile/Perú, 08-19 h), un indicio típico de cuenta comprometida."
+    },
+    "expES": "La User Risk View (con Identity Threat Module) usa Identity Analytics: Common Locations y Common UAs de las últimas semanas, Regular Activity Hours, Score Trend (línea continua = User Score; línea punteada = promedio de pares con el mismo asset role; burbujas = alertas e insights del día), Related Incidents, Login Attempts y Latest Authentication Attempts. Comparar la actividad contra ese baseline acelera el veredicto en casos ITDR.",
+    "hint": "Distingue qué representa cada elemento gráfico y contra qué baseline se compara el login.",
+    "note": "User Risk View: Assets → Asset Scores → Users → clic derecho → Open User Risk View.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.4.5 Investigate a User (User Risk View)"
+  },
+  {
+    "id": "N2A-016",
+    "domain": 2,
+    "sub": "2.2",
+    "difficulty": 1,
+    "qES": "¿Qué pestaña del panel de detalles del incidente muestra las cadenas de causalidad asociadas al incidente?",
+    "qEN": "Which tab of the incident details pane displays the causality chains associated with the incident?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Key Assets & Artifacts"
+      },
+      {
+        "letter": "B",
+        "text": "Timeline"
+      },
+      {
+        "letter": "C",
+        "text": "Executions"
+      },
+      {
+        "letter": "D",
+        "text": "Incident War Room"
+      }
+    ],
+    "optionsES": {
+      "A": "Key Assets & Artifacts",
+      "B": "Timeline",
+      "C": "Executions",
+      "D": "Incident War Room"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: muestra los hosts, usuarios y artefactos clave (archivos, IP, dominios) del incidente.",
+      "B": "Incorrecta: es la representación cronológica de alertas y acciones relacionadas con el incidente.",
+      "C": "Correcta: Executions muestra las cadenas de causalidad asociadas al incidente.",
+      "D": "Incorrecta: es el espacio ChatOps para colaborar y ejecutar comandos, scripts y playbooks."
+    },
+    "expES": "El panel de detalles del incidente tiene las pestañas Overview (header, MITRE, widgets), Key Assets & Artifacts (hosts, usuarios, artefactos), Alerts & Insights (tabla de alertas e insights), Timeline (alertas y acciones en orden cronológico), Incident War Room (ChatOps y comandos) y Executions (cadenas de causalidad del incidente).",
+    "hint": "Piensa en la pestaña que muestra \"ejecuciones\" de procesos.",
+    "note": "Puedes fijar (pin) una pestaña para que siempre se abra primero al investigar incidentes.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.7 Triage Incidents"
+  },
+  {
+    "id": "N2A-017",
+    "domain": 2,
+    "sub": "2.3",
+    "difficulty": 1,
+    "qES": "Un red team contratado ejecutó una prueba de penetración programada y XSIAM generó un incidente por esa actividad. Tras confirmarlo con el ticket del ejercicio, ¿qué motivo de resolución debe elegir el analista?",
+    "qEN": "A contracted red team ran a scheduled penetration test, and Cortex XSIAM raised an incident for the activity. After confirming it with the engagement ticket, which resolution reason should the analyst select?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Resolved - False Positive"
+      },
+      {
+        "letter": "B",
+        "text": "Resolved - Security Testing"
+      },
+      {
+        "letter": "C",
+        "text": "Resolved - Known Issue"
+      },
+      {
+        "letter": "D",
+        "text": "Resolved - True Positive"
+      }
+    ],
+    "optionsES": {
+      "A": "Resolved - False Positive",
+      "B": "Resolved - Security Testing",
+      "C": "Resolved - Known Issue",
+      "D": "Resolved - True Positive"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: existe un motivo específico para pruebas autorizadas; además FP influye en el scoring de incidentes futuros.",
+      "B": "Correcta: Security Testing corresponde a actividad de prueba o simulación, como BAS, pentest o red team.",
+      "C": "Incorrecta: Known Issue es para un problema ya existente o que ya se está gestionando.",
+      "D": "Incorrecta: True Positive indica una amenaza real que fue manejada, no un ejercicio autorizado."
+    },
+    "expES": "Motivos de resolución built-in: True Positive (amenaza real manejada), False Positive (no es una amenaza real), Security Testing (BAS, pentest, red team), Known Issue (problema existente o ya en gestión) y Duplicate Incident (duplicado de otro incidente). Elegir el motivo correcto mantiene métricas limpias y no distorsiona el aprendizaje del scoring.",
+    "hint": "Hay un motivo pensado exactamente para simulaciones y ejercicios ofensivos autorizados.",
+    "note": "Pentest, BAS o red team → Resolved - Security Testing.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.8.2 Resolution Reasons for Incidents and Alerts"
+  },
+  {
+    "id": "N2A-018",
+    "domain": 2,
+    "sub": "2.3",
+    "difficulty": 2,
+    "qES": "Un líder de SOC pide cuidado con los motivos de resolución que Cortex XSIAM usa para comparar incidentes y alertas futuras, porque afectan cómo se manejan y puntúan los incidentes futuros. ¿Qué dos motivos tienen este efecto? (Elige dos.)",
+    "qEN": "A SOC lead asks analysts to be careful with the resolution reasons that Cortex XSIAM uses to compare future incidents and associated alerts, because they affect how future incidents are handled and scored. Which two resolution reasons have this effect? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Resolved - Known Issue"
+      },
+      {
+        "letter": "B",
+        "text": "Resolved - True Positive"
+      },
+      {
+        "letter": "C",
+        "text": "Resolved - False Positive"
+      },
+      {
+        "letter": "D",
+        "text": "Resolved - Duplicate Incident"
+      },
+      {
+        "letter": "E",
+        "text": "Resolved - Security Testing"
+      }
+    ],
+    "optionsES": {
+      "A": "Resolved - Known Issue",
+      "B": "Resolved - True Positive",
+      "C": "Resolved - False Positive",
+      "D": "Resolved - Duplicate Incident",
+      "E": "Resolved - Security Testing"
+    },
+    "answer": [
+      "B",
+      "C"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: Known Issue indica un problema existente o ya en gestión; la documentación no le asigna efecto en el scoring.",
+      "B": "Correcta: los incidentes True Positive se comparan con incidentes futuros y afectan su manejo y scoring.",
+      "C": "Correcta: los incidentes False Positive también se usan para identificar amenazas reales y afectan el scoring futuro.",
+      "D": "Incorrecta: Duplicate Incident solo marca un duplicado de otro incidente.",
+      "E": "Incorrecta: Security Testing marca actividad de prueba (BAS, pentest, red team); no es el motivo documentado con ese efecto."
+    },
+    "expES": "La guía indica que los incidentes resueltos como True Positive y False Positive ayudan a Cortex XSIAM a identificar amenazas reales: compara incidentes y alertas futuras con los ya resueltos, por lo que el manejo y el scoring de los futuros se ve afectado. Por eso un mal uso de TP/FP degrada la priorización.",
+    "hint": "Piensa en los dos veredictos \"puros\": amenaza real o no amenaza.",
+    "note": "TP y FP alimentan el aprendizaje. Los estados y motivos custom, en cambio, pueden afectarlo negativamente.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.8.2 Resolution Reasons for Incidents and Alerts (nota en True/False Positive)"
+  },
+  {
+    "id": "N2A-019",
+    "domain": 2,
+    "sub": "2.3",
+    "difficulty": 2,
+    "qES": "El jefe del SOC quiere que la pestaña Timeline del incidente muestre solo entradas del mismo tipo que la de las 09:20 del exhibit. ¿Qué filtro debe seleccionar?",
+    "qEN": "The SOC manager wants the incident Timeline tab to show only entries of the same type as the 09:20 entry in the exhibit. Which filter should be selected?",
+    "exhibit": "Incident 5520 - Timeline (All actions)\n09:02  New alert: Credential dumping via comsvcs.dll (High) - SRV-DB01\n09:05  Incident severity updated to High by the system\n09:11  Incident assigned to ana.perez\n09:14  Playbook \"Endpoint Investigation\" started\n09:20  Isolate Endpoint executed on SRV-DB01 by ana.perez\n09:21  Status changed: New -> Under Investigation",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Incident Management Actions"
+      },
+      {
+        "letter": "B",
+        "text": "Automatic Incident Updates"
+      },
+      {
+        "letter": "C",
+        "text": "Automation"
+      },
+      {
+        "letter": "D",
+        "text": "Response Actions"
+      }
+    ],
+    "optionsES": {
+      "A": "Incident Management Actions",
+      "B": "Automatic Incident Updates",
+      "C": "Automation",
+      "D": "Response Actions"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: corresponde a acciones de gestión del incidente (p. ej., asignación o estado), no a acciones sobre endpoints.",
+      "B": "Incorrecta: corresponde a cambios que hace el sistema sobre el incidente, como la severidad actualizada a las 09:05.",
+      "C": "Incorrecta: cubre la actividad de automatización, como el playbook iniciado a las 09:14.",
+      "D": "Correcta: aislar un endpoint es una acción de respuesta; el filtro Response Actions muestra este tipo de entradas."
+    },
+    "expES": "La pestaña Timeline del incidente es una representación cronológica de alertas y acciones. Se filtra por All actions, Alerts, Response Actions, Incident Management Actions, Automatic Incident Updates y Automation. Las alertas con los mismos artefactos se agrupan en una sola entrada, y en las acciones de respuesta y gestión puedes agregar comentarios.",
+    "hint": "Isolate Endpoint es una medida de contención sobre el host.",
+    "note": "Filtros del Timeline del incidente: Alerts, Response Actions, Incident Management Actions, Automatic Incident Updates, Automation.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.8 Manage Incidents → Investigate Incident Timeline"
+  },
+  {
+    "id": "N2A-020",
+    "domain": 2,
+    "sub": "2.3",
+    "difficulty": 1,
+    "qES": "Un analista intenta asignar un incidente a un colega recién incorporado, pero su email no aparece en las sugerencias del campo de asignación. ¿Cuál es la causa más probable?",
+    "qEN": "An analyst tries to assign an incident to a newly onboarded colleague, but the colleague's email does not appear in the assignee suggestions. What is the most likely reason?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The colleague has not yet logged in to the Cortex XSIAM app"
+      },
+      {
+        "letter": "B",
+        "text": "The incident is still in the New status"
+      },
+      {
+        "letter": "C",
+        "text": "The incident is not starred"
+      },
+      {
+        "letter": "D",
+        "text": "The incident score was set manually"
+      }
+    ],
+    "optionsES": {
+      "A": "El colega todavía no ha iniciado sesión en la app de Cortex XSIAM",
+      "B": "El incidente sigue en estado New",
+      "C": "El incidente no tiene estrella (starred)",
+      "D": "El score del incidente se fijó manualmente"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: los usuarios deben haber iniciado sesión en la app para aparecer en la lista autogenerada de asignados.",
+      "B": "Incorrecta: los incidentes en estado New pueden asignarse; normalmente se asignan antes de investigarlos.",
+      "C": "Incorrecta: el starring destaca incidentes según políticas de priorización; no afecta la asignación.",
+      "D": "Incorrecta: el score manual reemplaza al rule-based score, pero no influye en a quién se puede asignar."
+    },
+    "expES": "En el header del incidente seleccionas el assignee (o Unassigned) y escribes el email para recibir sugerencias automáticas. Solo aparecen usuarios que ya iniciaron sesión en la app. Los incidentes sin asignar figuran como Unassigned en el campo Assigned To.",
+    "hint": "La lista de sugerencias se construye con usuarios que ya tienen actividad en el tenant.",
+    "note": "Para aparecer como assignee, el usuario debe haber hecho login al menos una vez.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.8 Manage Incidents → Assign an incident"
+  },
+  {
+    "id": "N2A-021",
+    "domain": 2,
+    "sub": "2.3",
+    "difficulty": 2,
+    "qES": "Al inicio del turno, un analista debe tomar 15 incidentes nuevos de phishing y marcarlos como Under Investigation en una sola operación. ¿Qué método soporta la tabla de Incidents?",
+    "qEN": "At the start of a shift, an analyst must take ownership of 15 new phishing incidents and mark them as Under Investigation in a single operation. Which approach does the Incidents table support?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Merge the 15 incidents into one and assign the merged incident"
+      },
+      {
+        "letter": "B",
+        "text": "Select the incidents with their check boxes, then bulk-assign them and change their status"
+      },
+      {
+        "letter": "C",
+        "text": "Change the incidents' domain to Hunting so they are auto-assigned"
+      },
+      {
+        "letter": "D",
+        "text": "Create an alert exclusion so the incidents move to the analyst's queue"
+      }
+    ],
+    "optionsES": {
+      "A": "Fusionar los 15 incidentes en uno y asignar el incidente fusionado",
+      "B": "Seleccionar los incidentes con sus casillas y luego asignarlos en bloque y cambiar su estado",
+      "C": "Cambiar el dominio de los incidentes a Hunting para que se autoasignen",
+      "D": "Crear una alert exclusion para que los incidentes pasen a la cola del analista"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el merge consolida incidentes que pertenecen a un mismo ataque; no es una herramienta de asignación.",
+      "B": "Correcta: la casilla de selección permite asignar en bloque y cambiar el estado o la severidad de varios incidentes.",
+      "C": "Incorrecta: el dominio de un incidente no se puede cambiar después de su creación.",
+      "D": "Incorrecta: una exclusion oculta alertas que calzan con el criterio y puede auto-resolver incidentes; no asigna trabajo."
+    },
+    "expES": "En la tabla de Incidents, la casilla de selección permite elegir uno o más incidentes y aplicar acciones en bloque: asignarlos a un analista, cambiar su estado o cambiar su severidad. El flujo típico es: tomar el incidente (assignee), pasarlo a Under Investigation, investigar y finalmente resolverlo con un motivo de resolución.",
+    "hint": "Busca la opción que actúa sobre varios incidentes sin alterar su contenido.",
+    "note": "Acciones en bloque: asignar, cambiar estado y cambiar severidad.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.1 Incidents → Incident table reference (check box)"
+  },
+  {
+    "id": "N2A-022",
+    "domain": 2,
+    "sub": "2.3",
+    "difficulty": 3,
+    "qES": "Un líder de SOC propone crear el estado custom \"Waiting for Customer\" y el motivo de resolución custom \"Closed - Other\" en vez de usar los valores built-in. ¿Qué consideración documentada debe plantear el analista?",
+    "qEN": "A SOC team lead proposes adding a custom incident status, \"Waiting for Customer\", and a custom resolution reason, \"Closed - Other\", instead of using the built-in values. Which documented consideration should the analyst raise?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Custom statuses apply only to alerts and cannot be set on incidents"
+      },
+      {
+        "letter": "B",
+        "text": "Custom resolution reasons are automatically treated as False Positive by SmartScore"
+      },
+      {
+        "letter": "C",
+        "text": "Custom statuses might not be supported by all content and affect the ability of Cortex XSIAM to learn, identify, and score future incidents"
+      },
+      {
+        "letter": "D",
+        "text": "Custom statuses cannot be referenced in playbooks, so existing automation must be rebuilt"
+      }
+    ],
+    "optionsES": {
+      "A": "Los estados custom aplican solo a alertas y no se pueden asignar a incidentes",
+      "B": "SmartScore trata automáticamente los motivos de resolución custom como False Positive",
+      "C": "Los estados custom podrían no ser soportados por todo el contenido y afectan la capacidad de Cortex XSIAM de aprender, identificar y puntuar incidentes futuros",
+      "D": "Los estados custom no se pueden referenciar en playbooks, por lo que hay que reconstruir la automatización existente"
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: los estados y motivos custom aplican tanto a incidentes como a alertas.",
+      "B": "Incorrecta: no se convierten en False Positive; la guía solo advierte que afectan el aprendizaje y el scoring.",
+      "C": "Correcta: Palo Alto recomienda los valores built-in; los custom pueden no ser soportados por el contenido y afectan el scoring futuro.",
+      "D": "Incorrecta: los estados y motivos custom sí pueden usarse en playbooks."
+    },
+    "expES": "Los estados built-in son New, Under Investigation y Resolved (con motivo de resolución). Se pueden crear estados y motivos custom (requiere permiso sobre Incident Properties), que aplican a incidentes y alertas y se pueden usar en playbooks. Sin embargo, la guía recomienda los built-in: los custom pueden no ser soportados por todo el contenido, la sincronización de estados puede demorar y afectan la capacidad de aprender y puntuar incidentes futuros.",
+    "hint": "Piensa en el impacto sobre el contenido y sobre el aprendizaje del scoring.",
+    "note": "Recomendación oficial: usar New / Under Investigation / Resolved + motivos built-in siempre que sea posible.",
+    "ref": "02_PaloAlto_XSIAM_Admin_Guide.md §4.2.8.2.1 Adding Custom Incident Statuses and Resolution Reasons"
+  }
+]

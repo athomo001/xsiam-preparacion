@@ -1,0 +1,614 @@
+[
+{
+"id": "N6A-001", "domain": 6, "sub": "6.1", "difficulty": 2,
+"qES": "Durante una investigación, un analista abre el Quick View de un indicador de tipo IP y quiere ejecutar manualmente, desde el botón Actions, un script que busque ese IP en el SIEM corporativo. El script no forma parte del flujo de extracción. ¿Qué tipo de script, configurado en el perfil del tipo de indicador, cumple este propósito?",
+"qEN": "During an investigation, an analyst opens the Quick View of an IP indicator and wants to manually run, from the Actions button, a script that searches the corporate SIEM for that IP. The script is not part of the indicator extraction flow. Which script type, configured in the indicator type profile, serves this purpose?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Reputation Script"},
+ {"letter": "B", "text": "Formatting Script"},
+ {"letter": "C", "text": "Enhancement Script"},
+ {"letter": "D", "text": "Reputation Command"}
+],
+"optionsES": {"A": "Reputation Script", "B": "Formatting Script", "C": "Enhancement Script", "D": "Reputation Command"},
+"answer": ["C"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: el Reputation Script (tag reputation) calcula el score de veredicto y corre en el flujo de extracción, no como acción manual.",
+ "B": "Incorrecta: el Formatting Script (tag indicator-format) solo modifica cómo se muestra el indicador.",
+ "C": "Correcta: el Enhancement Script (tag enhancement) no es parte del flujo de extracción y se ejecuta manualmente desde Quick View → Actions.",
+ "D": "Incorrecta: el Reputation Command calcula la reputación del indicador; no es una acción manual de búsqueda en SIEM."
+},
+"expES": "El perfil de tipo de indicador define Regex, Formatting Script, Reputation Command, Reputation Script y Enhancement Script. En la extracción el orden es regex → formatting → reputation command → reputation script. El Enhancement Script queda fuera de ese flujo: se ejecuta a mano desde el Quick View (Actions) y debe tener el tag 'enhancement'. Ejemplos típicos: enriquecimiento adicional o búsqueda del indicador en un SIEM.",
+"hint": "Piensa en qué script NO participa en la extracción automática y se lanza a mano.",
+"note": "Asocia tags: reputation → veredicto; indicator-format → visualización; enhancement → acción manual desde Quick View.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.5.1.2 Indicator Type Profile"
+},
+{
+"id": "N6A-002", "domain": 6, "sub": "6.1", "difficulty": 2,
+"qES": "El SOC ingesta una feed de direcciones IP de nodos de salida TOR. Los IP rotan con frecuencia y el equipo quiere que un indicador quede expirado en XSIAM apenas desaparezca de la feed, sin importar la configuración del tipo de indicador IP. ¿Qué debe configurarse?",
+"qEN": "The SOC ingests a feed of TOR exit node IP addresses. The IPs rotate frequently, and the team wants an indicator to be expired in Cortex XSIAM as soon as it disappears from the feed, regardless of the IP indicator type settings. What should be configured?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Set the IP indicator type profile Indicator Expiration Method to Never Expire"},
+ {"letter": "B", "text": "Enable Bypass exclusion list on the feed integration instance"},
+ {"letter": "C", "text": "Lower the Feed Fetch Interval of the feed integration instance"},
+ {"letter": "D", "text": "Set the feed integration instance Indicator Expiration Method to When removed from the feed"}
+],
+"optionsES": {"A": "Configurar en el perfil del tipo IP el Indicator Expiration Method en Never Expire", "B": "Habilitar Bypass exclusion list en la instancia de la feed", "C": "Reducir el Feed Fetch Interval de la instancia de la feed", "D": "Configurar en la instancia de la feed el Indicator Expiration Method en When removed from the feed"},
+"answer": ["D"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: Never Expire hace lo contrario; además el pedido es no depender del tipo de indicador.",
+ "B": "Incorrecta: Bypass exclusion list solo ignora la lista de exclusión para esa feed; no controla la expiración.",
+ "C": "Incorrecta: el intervalo define cada cuánto se consulta la feed, no cuándo expira un indicador.",
+ "D": "Correcta: la opción When removed from the feed expira los indicadores al salir de la feed y, a nivel de instancia, sobrescribe el método del tipo."
+},
+"expES": "La instancia de una feed puede tener su propio Indicator Expiration Method: Indicator Type (hereda), Time Interval, Never Expire o When removed from the feed. La configuración de instancia sobrescribe la del tipo de indicador. Para listas dinámicas como nodos TOR, 'When removed from the feed' mantiene la vigencia alineada con la fuente.",
+"hint": "La expiración también se puede definir a nivel de la instancia de integración de feed.",
+"note": "Jerarquía de expiración: Manual/script > instancia de feed > tipo de indicador (por defecto).",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.8.1 Feed Integrations (Common feed integration parameters)"
+},
+{
+"id": "N6A-003", "domain": 6, "sub": "6.1", "difficulty": 3,
+"qES": "Revisa el exhibit con la configuración de expiración y tres indicadores IP. ¿Qué dos afirmaciones son correctas? (Elige dos.)",
+"qEN": "Review the exhibit showing expiration settings and three IP indicators. Which two statements are correct? (Choose two.)",
+"exhibit": "IP indicator type profile    : Indicator Expiration Method = Time Interval (30 days)\nTAXII feed instance 'ISAC-IP' : Indicator Expiration Method = Never Expire\n\nIndicator        Source              Analyst action\n198.51.100.7     ISAC-IP feed        none\n198.51.100.9     ISAC-IP feed        !expireIndicators value=198.51.100.9\n203.0.113.20     Created manually    none (no expiration change)",
+"options": [
+ {"letter": "A", "text": "203.0.113.20 never expires because the ISAC-IP instance setting applies to all IP indicators"},
+ {"letter": "B", "text": "198.51.100.7 does not expire because the feed instance setting overrides the indicator type setting"},
+ {"letter": "C", "text": "198.51.100.9 remains active because the feed instance setting overrides automation scripts"},
+ {"letter": "D", "text": "198.51.100.7 expires after 30 days because the indicator type setting always takes precedence"},
+ {"letter": "E", "text": "198.51.100.9 is set to Expired because expireIndicators is at the same hierarchy level as a manual action"}
+],
+"optionsES": {"A": "203.0.113.20 nunca expira porque la configuración de la instancia ISAC-IP aplica a todos los IP", "B": "198.51.100.7 no expira porque la configuración de la instancia sobrescribe la del tipo de indicador", "C": "198.51.100.9 sigue activo porque la instancia de feed sobrescribe a los scripts de automatización", "D": "198.51.100.7 expira a los 30 días porque el tipo de indicador siempre tiene prioridad", "E": "198.51.100.9 pasa a Expired porque expireIndicators está al mismo nivel jerárquico que una acción manual"},
+"answer": ["B", "E"], "choose": 2,
+"whyES": {
+ "A": "Incorrecta: la instancia solo afecta a indicadores de esa feed; 203.0.113.20 hereda el tipo (30 días).",
+ "B": "Correcta: la expiración configurada en la instancia de feed sobrescribe el método por defecto del tipo de indicador.",
+ "C": "Incorrecta: manual y script (expireIndicators) están en la cima de la jerarquía y sobrescriben a la feed.",
+ "D": "Incorrecta: el tipo de indicador es el nivel más bajo (por defecto); la instancia lo sobrescribe.",
+ "E": "Correcta: !expireIndicators tiene el mismo nivel que la acción manual, que sobrescribe todos los demás métodos."
+},
+"expES": "Jerarquía de expiración en XSIAM: 1) Manual (o script expireIndicators/setIndicators, mismo nivel), 2) instancia de feed que soporte expiración propia, 3) tipo de indicador (default: intervalo o never). Por eso el IP de la feed no expira (instancia > tipo), el expirado por script queda Expired (script > feed) y el creado a mano sin cambios hereda los 30 días del tipo.",
+"hint": "Ordena los tres niveles: acción manual/script, instancia de feed y tipo de indicador.",
+"note": "Recuerda: un indicador expirado sigue existiendo y es buscable; el estado lo actualiza un job semanal.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.6 Indicator Expiration (hierarchy table)"
+},
+{
+"id": "N6A-004", "domain": 6, "sub": "6.1", "difficulty": 1,
+"qES": "¿Qué ocurre con un indicador en Cortex XSIAM cuando su Expiration Status cambia a Expired?",
+"qEN": "What happens to an indicator in Cortex XSIAM when its Expiration Status changes to Expired?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "It is deleted from the Indicators table and added to the Exclusion List"},
+ {"letter": "B", "text": "It still exists in the system and can still be displayed and searched"},
+ {"letter": "C", "text": "It is permanently purged from the threat intel library at the next feed fetch"},
+ {"letter": "D", "text": "It is hidden from Indicators page queries until it is enriched again"}
+],
+"optionsES": {"A": "Se elimina de la tabla Indicators y se agrega a la Exclusion List", "B": "Sigue existiendo en el sistema y se puede seguir viendo y buscando", "C": "Se purga de forma permanente de la biblioteca de threat intel en el siguiente fetch", "D": "Se oculta de las consultas de la página Indicators hasta que se enriquezca de nuevo"},
+"answer": ["B"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: eso describe la acción Delete and Exclude, no la expiración.",
+ "B": "Correcta: los indicadores expirados siguen en XSIAM; se muestran y se pueden buscar (Status = Expired).",
+ "C": "Incorrecta: la expiración no elimina el indicador de la biblioteca.",
+ "D": "Incorrecta: se pueden consultar normalmente, incluso filtrando por Status Expired."
+},
+"expES": "El campo Expiration Status puede ser Active o Expired y se determina por el campo Expiration. Al expirar, el indicador NO se borra: sigue visible y buscable. Un job semanal detecta los indicadores recién expirados y actualiza su estado. Eliminar requiere Delete (o Delete and Exclude, que además lo agrega a la Exclusion List).",
+"hint": "Expirar no es lo mismo que borrar.",
+"note": "En la búsqueda de indicadores, el campo Status distingue Active vs Expired.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.6 Indicator Expiration; §5.7 Indicator Management"
+},
+{
+"id": "N6A-005", "domain": 6, "sub": "6.1", "difficulty": 2,
+"qES": "Un ISAC sectorial envía al SOC un archivo STIX con indicadores de una campaña activa. El analista debe cargarlos manualmente en la biblioteca de Threat Intel de XSIAM. ¿Qué dos métodos son válidos? (Elige dos.)",
+"qEN": "A sector ISAC sends the SOC a STIX file containing indicators from an active campaign. The analyst must manually load them into the Cortex XSIAM threat intel library. Which two methods are valid? (Choose two.)",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Upload the STIX file from the Threat Intel Indicators page"},
+ {"letter": "B", "text": "Use Import Hash Exceptions from the Action Center"},
+ {"letter": "C", "text": "Use Import Rules on the BIOC rules page"},
+ {"letter": "D", "text": "Create a mapper in the Classification & Mapping tab and upload the file there"},
+ {"letter": "E", "text": "Run !CreateIndicatorsFromSTIX from the War Room CLI"}
+],
+"optionsES": {"A": "Subir el archivo STIX desde la página Threat Intel → Indicators", "B": "Usar Import Hash Exceptions desde el Action Center", "C": "Usar Import Rules en la página de reglas BIOC", "D": "Crear un mapper en la pestaña Classification & Mapping y subir el archivo ahí", "E": "Ejecutar !CreateIndicatorsFromSTIX desde la CLI del War Room"},
+"answer": ["A", "E"], "choose": 2,
+"whyES": {
+ "A": "Correcta: la página Indicators permite Upload a STIX file; el mapeo lo hace el parser STIX.",
+ "B": "Incorrecta: Import Hash Exceptions carga un CSV de verdict overrides a allow/block list, no indicadores STIX.",
+ "C": "Incorrecta: Import Rules de BIOC solo acepta archivos exportados desde Cortex XSIAM.",
+ "D": "Incorrecta: Classification & Mapping no es una vía de carga de archivos; el STIX se mapea en el parser.",
+ "E": "Correcta: !CreateIndicatorsFromSTIX en el War Room es el método manual por CLI documentado."
+},
+"expES": "La tabla de ingesta de indicadores lista tres vías: integraciones (feeds/enriquecimiento), extracción desde alertas, y manual. La manual incluye la CLI (!CreateIndicatorsFromSTIX en el War Room) y subir un archivo STIX en la página Threat Intel (Indicators). En la carga manual no se requiere classification & mapping; con STIX, el mapeo lo hace el código del parser STIX.",
+"hint": "Busca las dos vías manuales: una por interfaz y otra por línea de comandos.",
+"note": "Exportar es la vía inversa: CSV o STIX desde la tabla Indicators.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.3 Indicator Ingestion; §5.7 Indicator Management"
+},
+{
+"id": "N6A-006", "domain": 6, "sub": "6.2", "difficulty": 1,
+"qES": "Un indicador muestra un DBot score de 2. ¿Qué veredicto representa?",
+"qEN": "An indicator shows a DBot score of 2. Which verdict does it represent?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Suspicious"},
+ {"letter": "B", "text": "Benign"},
+ {"letter": "C", "text": "Malicious"},
+ {"letter": "D", "text": "Unknown"}
+],
+"optionsES": {"A": "Suspicious (sospechoso)", "B": "Benign (benigno)", "C": "Malicious (malicioso)", "D": "Unknown (desconocido)"},
+"answer": ["A"], "choose": 1,
+"whyES": {
+ "A": "Correcta: score 2 = Suspicious (color naranjo).",
+ "B": "Incorrecta: Benign corresponde al score 1 (verde).",
+ "C": "Incorrecta: Malicious corresponde al score 3 (rojo).",
+ "D": "Incorrecta: Unknown corresponde al score 0 (gris)."
+},
+"expES": "Los indicadores reciben un veredicto en escala 0 a 3: 0 Unknown (gris), 1 Benign (verde), 2 Suspicious (naranjo), 3 Malicious (rojo). Es la misma convención de DBotScore que usan las integraciones y scripts de reputación (NONE=0, GOOD=1, SUSPICIOUS=2, BAD=3).",
+"hint": "La escala va de 0 a 3 y crece con la gravedad.",
+"note": "Memoriza: 0 gris, 1 verde, 2 naranjo, 3 rojo.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.2 Indicator Verdict; Reputation Commands (Common.DbotScore)"
+},
+{
+"id": "N6A-007", "domain": 6, "sub": "6.2", "difficulty": 2,
+"qES": "Revisa el exhibit. Dos feeds devuelven veredictos distintos para el mismo dominio y nadie lo ha modificado manualmente. ¿Qué veredicto final asigna Cortex XSIAM?",
+"qEN": "Review the exhibit. Two feeds return different verdicts for the same domain, and no one has changed it manually. Which final verdict does Cortex XSIAM assign?",
+"exhibit": "Indicator: update-cdn-sync[.]com (Domain)\n\nSource              Source Reliability          Verdict\nTAXII-Partner feed  B - Usually reliable        Malicious\nCSV-Internal feed   A - Completely reliable     Benign",
+"options": [
+ {"letter": "A", "text": "Malicious, because the worst verdict always wins"},
+ {"letter": "B", "text": "Suspicious, because the sources disagree"},
+ {"letter": "C", "text": "Unknown, until an analyst sets the verdict manually"},
+ {"letter": "D", "text": "Benign, because it comes from the source with the highest reliability"}
+],
+"optionsES": {"A": "Malicious, porque siempre gana el peor veredicto", "B": "Suspicious, porque las fuentes no coinciden", "C": "Unknown, hasta que un analista fije el veredicto manualmente", "D": "Benign, porque viene de la fuente con mayor confiabilidad"},
+"answer": ["D"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: el peor veredicto solo se aplica cuando ambas fuentes tienen la MISMA confiabilidad.",
+ "B": "Incorrecta: XSIAM no promedia veredictos ni asigna Suspicious por desacuerdo.",
+ "C": "Incorrecta: no se requiere acción manual; el veredicto se calcula por confiabilidad de la fuente.",
+ "D": "Correcta: el veredicto se toma de la fuente con mayor Source Reliability (A > B)."
+},
+"expES": "El veredicto de un indicador se asigna según la fuente con mayor confiabilidad. Solo si dos fuentes tienen la misma confiabilidad y devuelven veredictos distintos se toma el peor. Aquí A - Completely reliable supera a B - Usually reliable, así que gana Benign. Por encima de las feeds están el cambio manual (A+++), los scripts de reputación (A++) y el enriquecimiento de terceros (A+).",
+"hint": "Primero compara la confiabilidad; el 'peor veredicto' es solo el desempate.",
+"note": "Pregunta frecuente: misma confiabilidad + veredictos distintos = gana el peor (Malicious).",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.2 Indicator Verdict (Source reliability, Examples 1-2)"
+},
+{
+"id": "N6A-008", "domain": 6, "sub": "6.2", "difficulty": 3,
+"qES": "Un mismo indicador llega desde varias fuentes y Cortex XSIAM aplica smart merge. ¿Qué dos afirmaciones describen correctamente cómo se combinan los campos? (Elige dos.)",
+"qEN": "The same indicator arrives from several sources, and Cortex XSIAM applies smart merge. Which two statements correctly describe how fields are merged? (Choose two.)",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "If two sources have the same reliability and return different verdicts, the most recent verdict is used"},
+ {"letter": "B", "text": "A lower-reliability source overwrites a field if it provides a newer value"},
+ {"letter": "C", "text": "If two sources have the same reliability and return different values for a non-verdict field, the most recently provided value is used"},
+ {"letter": "D", "text": "For Multi-select fields, only the values from the highest-reliability source are kept"},
+ {"letter": "E", "text": "For Tags fields, values from all sources are appended and nothing is overridden"}
+],
+"optionsES": {"A": "Si dos fuentes de igual confiabilidad devuelven veredictos distintos, se usa el veredicto más reciente", "B": "Una fuente de menor confiabilidad sobrescribe un campo si entrega un valor más nuevo", "C": "Si dos fuentes de igual confiabilidad entregan valores distintos en un campo que no es el veredicto, se usa el valor más reciente", "D": "En campos Multi-select solo se conservan los valores de la fuente más confiable", "E": "En campos Tags se agregan los valores de todas las fuentes y nada se sobrescribe"},
+"answer": ["C", "E"], "choose": 2,
+"whyES": {
+ "A": "Incorrecta: para el veredicto, a igual confiabilidad se usa el PEOR veredicto, no el más reciente.",
+ "B": "Incorrecta: los campos se combinan según la jerarquía de confiabilidad; manda la fuente más confiable.",
+ "C": "Correcta: a igual confiabilidad, un campo que no es veredicto toma el valor provisto más recientemente.",
+ "D": "Incorrecta: en Tags y Multi-select todos los valores se agregan.",
+ "E": "Correcta: en Tags (y Multi-select) los valores se agregan (append) sin sobrescribir."
+},
+"expES": "Smart merge: los campos se llenan con el valor de la fuente de mayor confiabilidad. Si dos fuentes empatan en confiabilidad, el campo toma el valor más reciente, salvo el veredicto, donde se usa el peor. En Tags y Multi-select todos los valores se agregan. Esta distinción entre veredicto y otros campos es una trampa típica.",
+"hint": "Distingue tres casos: campo normal, campo veredicto y campos de lista (Tags/Multi-select).",
+"note": "Empate de confiabilidad: campo normal → más reciente; veredicto → peor; Tags/Multi-select → se suman.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.2 Indicator Verdict (Source reliability); §5.1 Indicator smart merge"
+},
+{
+"id": "N6A-009", "domain": 6, "sub": "6.2", "difficulty": 2,
+"qES": "En el Timeline de un incidente, un analista selecciona un Domain artifact relacionado con una alerta de C2 y quiere que los firewalls Palo Alto Networks bloqueen ese dominio. ¿Qué acción está disponible directamente sobre el Domain artifact?",
+"qEN": "In an incident Timeline, an analyst selects a Domain artifact related to a C2 alert and wants Palo Alto Networks firewalls to block that domain. Which action is available directly on the Domain artifact?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Add to Block List"},
+ {"letter": "B", "text": "Add to EDL"},
+ {"letter": "C", "text": "View WildFire Analysis Report"},
+ {"letter": "D", "text": "Search file"}
+],
+"optionsES": {"A": "Add to Block List", "B": "Add to EDL", "C": "View WildFire Analysis Report", "D": "Search file"},
+"answer": ["B"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: Add to Block List es una acción del Hash artifact (bloqueo de ejecución en endpoints).",
+ "B": "Correcta: el Domain artifact muestra IP y score VT, y permite Add to EDL para que el firewall lo consuma.",
+ "C": "Incorrecta: el reporte WildFire se abre desde un Hash artifact, no desde un dominio.",
+ "D": "Incorrecta: Search file es una acción del Hash artifact."
+},
+"expES": "En el Timeline, cada tipo de artifact ofrece acciones distintas. Hash artifact: veredicto, nombre, estado de firma; permite ver el reporte WildFire, Add to Block list, Add to Allow list y Search file. Domain artifact: IP y score VirusTotal; permite Add to EDL. IP Address: interna/externa, Whois, score VT y Add to EDL. Un EDL (External Dynamic List) es lo que consume el firewall.",
+"hint": "¿Qué mecanismo usa el firewall para consumir listas de dominios o IP externas?",
+"note": "Block/Allow List = hashes en endpoints; EDL = dominios/IP hacia firewalls.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md Investigate incident Timeline (Hash/Domain/IP artifact actions)"
+},
+{
+"id": "N6A-010", "domain": 6, "sub": "6.2", "difficulty": 3,
+"qES": "Un analista tiene un hash de archivo que aún no existe en la biblioteca local de Threat Intel y quiere ver, desde la página Threat Intel, el veredicto y la data de WildFire que entrega Unit 42 Intel. ¿Qué consulta devolverá resultados de Unit 42 Intel?",
+"qEN": "An analyst has a file hash that does not yet exist in the local threat intel library and wants to see, from the Threat Intel page, the verdict and WildFire data provided by Unit 42 Intel. Which query will return Unit 42 Intel results?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "value = <exact SHA256 hash>"},
+ {"letter": "B", "text": "value contains <first 16 characters of the SHA256 hash>"},
+ {"letter": "C", "text": "type:File and verdict:Malicious"},
+ {"letter": "D", "text": "value = <exact MD5 hash of the same file>"}
+],
+"optionsES": {"A": "value = <hash SHA256 exacto>", "B": "value contains <primeros 16 caracteres del SHA256>", "C": "type:File and verdict:Malicious", "D": "value = <hash MD5 exacto del mismo archivo>"},
+"answer": ["A"], "choose": 1,
+"whyES": {
+ "A": "Correcta: un lookup exacto (value =) de un SHA256 se consulta en XSIAM y en Unit 42 Intel.",
+ "B": "Incorrecta: contains es una búsqueda con comodín y solo se ejecuta en la biblioteca local.",
+ "C": "Incorrecta: las búsquedas complejas (type:, verdict:) solo se ejecutan localmente.",
+ "D": "Incorrecta: para archivos, solo el hash SHA256 devuelve datos de Unit 42 Intel."
+},
+"expES": "Search y lookup son distintos. Una search (comodines, contains, consultas complejas) solo se ejecuta en la biblioteca local de XSIAM y, por defecto, en los últimos 7 días. Un lookup es un valor exacto (value =), se consulta en XSIAM y en Unit 42 Intel y devuelve un único resultado. Para archivos, solo el SHA256 trae datos de Unit 42. Luego se puede usar Add to XSIAM o Add & Enrich.",
+"hint": "Para consultar Unit 42 necesitas coincidencia exacta y el tipo de hash correcto.",
+"note": "Unit 42 Intel aplica a IP, dominio, URL y SHA256; MD5 o comodines no consultan Unit 42.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.9.2 Understanding Indicator Queries"
+},
+{
+"id": "N6A-011", "domain": 6, "sub": "6.3", "difficulty": 1,
+"qES": "En Threat Intel Management → Indicator Rules, ¿en qué tipos de indicador se puede basar una Prevention Rule?",
+"qEN": "In Threat Intel Management → Indicator Rules, which indicator types can a Prevention Rule be based on?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "File, IP address, and domain"},
+ {"letter": "B", "text": "URL and domain"},
+ {"letter": "C", "text": "SHA256 and MD5"},
+ {"letter": "D", "text": "IP address and CIDR"}
+],
+"optionsES": {"A": "File, IP address y domain", "B": "URL y domain", "C": "SHA256 y MD5", "D": "IP address y CIDR"},
+"answer": ["C"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: file, IP y domain son los tipos de una Detection Rule, no de una Prevention Rule.",
+ "B": "Incorrecta: las indicator rules no ofrecen prevención basada en URL/domain.",
+ "C": "Correcta: la Prevention Rule se crea sobre hashes SHA256 y MD5 y se aplica a perfiles de prevención del agente.",
+ "D": "Incorrecta: IP/CIDR no son la base de una Prevention Rule."
+},
+"expES": "Las Indicator Rules usan indicadores de TIM para detección y prevención. La Prevention Rule se basa en SHA256 y MD5: se ingresa nombre, se seleccionan perfiles de prevención del agente y la severidad, y luego se filtran los hashes. La Detection Rule se basa en file, IP y domain (detección server-side) y no requiere perfiles. Ambas generan alertas.",
+"hint": "La prevención en el agente actúa sobre archivos que intentan ejecutarse.",
+"note": "Prevention = hashes + perfiles; Detection = file/IP/domain sin perfiles.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.4 Indicator Rules"
+},
+{
+"id": "N6A-012", "domain": 6, "sub": "6.3", "difficulty": 2,
+"qES": "Un analista crea una Detection Rule desde Threat Intel Management → Indicator Rules usando indicadores de una campaña reciente. ¿Qué dos afirmaciones son correctas? (Elige dos.)",
+"qEN": "An analyst creates a Detection Rule from Threat Intel Management → Indicator Rules using indicators from a recent campaign. Which two statements are correct? (Choose two.)",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "The wizard requires selecting one or more profiles for prevention"},
+ {"letter": "B", "text": "The rule can only target SHA256 and MD5 indicators"},
+ {"letter": "C", "text": "The rule is published to firewalls as an External Dynamic List"},
+ {"letter": "D", "text": "The rule can target file, IP address, and domain indicators"},
+ {"letter": "E", "text": "The rule generates alerts that can be tracked and investigated"}
+],
+"optionsES": {"A": "El asistente exige seleccionar uno o más perfiles de prevención", "B": "La regla solo puede apuntar a indicadores SHA256 y MD5", "C": "La regla se publica a los firewalls como External Dynamic List", "D": "La regla puede apuntar a indicadores file, IP address y domain", "E": "La regla genera alertas que se pueden seguir e investigar"},
+"answer": ["D", "E"], "choose": 2,
+"whyES": {
+ "A": "Incorrecta: seleccionar perfiles de prevención es parte de la Prevention Rule, no de la Detection Rule.",
+ "B": "Incorrecta: SHA256/MD5 es la base de la Prevention Rule.",
+ "C": "Incorrecta: las indicator rules no publican EDL; eso se hace con integraciones de exportación.",
+ "D": "Correcta: la Detection Rule se basa en indicadores file, IP address y domain.",
+ "E": "Correcta: las indicator rules de detección y prevención generan alertas que se pueden seguir."
+},
+"expES": "Detection Rule: nombre, severidad y selección de uno o más indicadores file, IP o domain; luego Review y Save. Prevention Rule: nombre, perfiles de prevención, severidad e indicadores SHA256/MD5. Ambas generan alertas, y la tabla Indicator Rules muestra # of alerts y permite View related alerts. En la búsqueda de indicadores, los campos Detectable y Preventable muestran si un indicador tiene una regla asociada.",
+"hint": "Compara los pasos del asistente de Detection con los de Prevention.",
+"note": "Campos de búsqueda útiles: Detectable y Preventable indican si un indicador ya tiene regla.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.4 Indicator Rules; §5.7 Indicator Query"
+},
+{
+"id": "N6A-013", "domain": 6, "sub": "6.3", "difficulty": 2,
+"qES": "Tras leer un reporte de amenazas, un analista crea una IOC rule de tipo Destination IP para 203.0.113.80. Quiere saber si algún endpoint se conectó a ese IP el mes pasado, antes de crear la regla. ¿Qué sucede?",
+"qEN": "After reading a threat report, an analyst creates a Destination IP IOC rule for 203.0.113.80. The analyst wants to know whether any endpoint connected to that IP last month, before the rule was created. What happens?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "The IOC rule only evaluates new data, so a separate scheduled query is required for past activity"},
+ {"letter": "B", "text": "The IOC rule must be converted into a Correlation Rule to evaluate past data"},
+ {"letter": "C", "text": "The IOC rule only matches after the next agent content update"},
+ {"letter": "D", "text": "The IOC rule checks both previously collected endpoint data and new data, and alerts on matches"}
+],
+"optionsES": {"A": "La IOC rule solo evalúa datos nuevos, por lo que se necesita una scheduled query aparte para lo pasado", "B": "La IOC rule debe convertirse en Correlation Rule para evaluar datos pasados", "C": "La IOC rule solo genera coincidencias después de la siguiente actualización de contenido del agente", "D": "La IOC rule revisa los datos de endpoint ya recolectados y los nuevos, y alerta ante coincidencias"},
+"answer": ["D"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: las IOC rules no se limitan a datos nuevos; también revisan los históricos.",
+ "B": "Incorrecta: no se requiere una Correlation Rule; la evaluación retroactiva es nativa de las IOC rules.",
+ "C": "Incorrecta: la evaluación se hace en el tenant sobre los datos recolectados, no depende de content updates.",
+ "D": "Correcta: las IOC rules son retroactivas y continuas: buscan en los datos pasados y siguen evaluando los nuevos."
+},
+"expES": "Después de definir o cargar IOCs, el tenant busca coincidencias en los datos recolectados por los agentes. La revisión es retroactiva y continua: busca en todos los datos pasados y sigue evaluando los nuevos. Las alertas resultantes tienen source type IOC. Tipos soportados: Full path, File name, Domain, Destination IP, MD5 y SHA256.",
+"hint": "Las IOC rules miran hacia atrás y hacia adelante.",
+"note": "Límites a recordar: máx. 4.000.000 IOCs en el tenant; hasta 20.000 IOCs por archivo subido.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.1.2 Working with IOCs"
+},
+{
+"id": "N6A-014", "domain": 6, "sub": "6.3", "difficulty": 3,
+"qES": "Revisa el exhibit de la tabla de IOC rules. Nadie del equipo deshabilitó la regla 2041 manualmente. ¿Cuál es la explicación más probable de su estado?",
+"qEN": "Review the IOC rules table exhibit. No one on the team disabled rule 2041 manually. What is the most likely explanation for its status?",
+"exhibit": "Detection & Threat Intel > Detection Rules > IOC\nRULE ID  TYPE    INDICATOR            # OF HITS (24h)  EXPIRATION DATE  STATUS\n2041     Domain  cdn-assets-edge.net  5,412            No Expiration    Disabled\n2042     MD5     9e107d9d372bb682...  3                No Expiration    Enabled\nSOURCE (both): analyst@corp.cl",
+"options": [
+ {"letter": "A", "text": "Cortex XSIAM automatically disabled the rule because it reached 5,000 or more hits within 24 hours"},
+ {"letter": "B", "text": "The rule reached its expiration date and was automatically disabled"},
+ {"letter": "C", "text": "The rule hit more than 100 endpoints in 72 hours, so Cortex XSIAM disabled it"},
+ {"letter": "D", "text": "The tenant reached the maximum number of IOCs, so the newest rules were disabled"}
+],
+"optionsES": {"A": "Cortex XSIAM deshabilitó la regla automáticamente al alcanzar 5.000 o más hits en 24 horas", "B": "La regla llegó a su fecha de expiración y se deshabilitó automáticamente", "C": "La regla impactó más de 100 endpoints en 72 horas, por lo que XSIAM la deshabilitó", "D": "El tenant alcanzó el máximo de IOCs y se deshabilitaron las reglas más nuevas"},
+"answer": ["A"], "choose": 1,
+"whyES": {
+ "A": "Correcta: XSIAM deshabilita automáticamente las IOC rules con 5.000 o más hits en 24 horas para no saturar la tabla de alertas.",
+ "B": "Incorrecta: la regla tiene No Expiration; además, al expirar el IOC se elimina, no se deshabilita.",
+ "C": "Incorrecta: con más de 100 endpoints en 72 h, XSIAM crea una Rule Exception por PROCESS SHA256; no deshabilita la regla.",
+ "D": "Incorrecta: el límite de 4.000.000 IOCs no explica que solo esta regla esté deshabilitada."
+},
+"expES": "Para que las IOC rules no saturen la tabla de alertas, XSIAM: 1) deshabilita las reglas que alcanzan 5.000 o más hits en 24 horas; 2) crea una Rule Exception basada en PROCESS SHA256 para las reglas que impactan más de 100 endpoints en 72 horas. Con 5.412 hits en 24 h y sin expiración, la causa es la primera. El analista debe revisar si el dominio es legítimo (p. ej. un CDN) antes de reactivarla.",
+"hint": "Fíjate en la columna de hits de las últimas 24 horas.",
+"note": "No confundas: 5.000 hits/24 h → regla deshabilitada; >100 endpoints/72 h → excepción por PROCESS SHA256.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.1.2.2 Create an IOC Rule (note on automatic disable/exception); §4.1.2.1 IOC Rule Details"
+},
+{
+"id": "N6A-015", "domain": 6, "sub": "6.3", "difficulty": 2,
+"qES": "Las IOC rules de tipo Destination IP generan falsos positivos meses después de crearse, porque esos IP pasan a servicios legítimos. El SOC quiere que todas las IOC rules de Destination IP, existentes y futuras, expiren a los 30 días. ¿Qué debe hacer el analista?",
+"qEN": "Destination IP IOC rules generate false positives months after creation because those IPs are later reused by legitimate services. The SOC wants all Destination IP IOC rules, existing and future, to expire after 30 days. What should the analyst do?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Set the IP indicator type profile Indicator Expiration Method to Time Interval (30 days)"},
+ {"letter": "B", "text": "On the IOC rules page, configure Default Rule Expiration for the Destination IP type to 30 days"},
+ {"letter": "C", "text": "Create an Alert Exclusion rule for Destination IP alerts older than 30 days"},
+ {"letter": "D", "text": "Edit each IOC rule and set a Specific Expiration Date"}
+],
+"optionsES": {"A": "Configurar el Indicator Expiration Method del tipo IP en Time Interval (30 días)", "B": "En la página de IOC rules, configurar Default Rule Expiration del tipo Destination IP en 30 días", "C": "Crear una Alert Exclusion para alertas de Destination IP con más de 30 días", "D": "Editar cada IOC rule y fijar una Specific Expiration Date"},
+"answer": ["B"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: eso controla la expiración de indicadores TIM, no la expiración de las IOC rules.",
+ "B": "Correcta: Default Rule Expiration por tipo de IOC aplica a todas las reglas existentes y futuras (Never, 7, 30, 90 o 180 días).",
+ "C": "Incorrecta: una Alert Exclusion suprime alertas, pero la regla seguiría activa indefinidamente.",
+ "D": "Incorrecta: funciona regla por regla y no cubre las reglas futuras."
+},
+"expES": "En IOC rules, Default Rule Expiration permite fijar una expiración por tipo de IOC (Never, 7, 30, 90 o 180 días) que aplica a todas las reglas existentes y a las futuras. Por defecto XSIAM no aplica expiración. Es lo recomendado para Destination IP o Host Name, que suelen ser maliciosos solo por poco tiempo. En cada IOC se puede usar además Default, Specific Expiration Date o No Expiration.",
+"hint": "Busca una configuración por tipo de IOC que alcance también a las reglas futuras.",
+"note": "Por defecto, las IOC rules NO expiran. Los IP y hostnames son los candidatos típicos a expiración corta.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.1.2.2 Create an IOC Rule (step 4 Default Rule Expiration)"
+},
+{
+"id": "N6A-016", "domain": 6, "sub": "6.4", "difficulty": 2,
+"qES": "Cada alerta de phishing provoca que XSIAM extraiga y enriquezca los dominios internos corp.example.cl, gastando cuota de API y generando ruido. El SOC quiere que el sistema ignore esos valores y no los cree ni los use en flujos automáticos como la extracción. ¿Qué debe usar el analista?",
+"qEN": "Every phishing alert causes Cortex XSIAM to extract and enrich the internal domain corp.example.cl, consuming API quota and creating noise. The SOC wants the system to disregard these values so they are not created or used in automated flows such as indicator extraction. What should the analyst use?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "An Alert Exclusion rule in Settings → Exception Configurations"},
+ {"letter": "B", "text": "The Allow List in the Action Center"},
+ {"letter": "C", "text": "A manual verdict change of the domain indicator to Benign"},
+ {"letter": "D", "text": "The indicator Exclusion List in Object Setup → Indicators"}
+],
+"optionsES": {"A": "Una regla Alert Exclusion en Settings → Exception Configurations", "B": "La Allow List del Action Center", "C": "Cambiar manualmente el veredicto del indicador de dominio a Benign", "D": "La Exclusion List de indicadores en Object Setup → Indicators"},
+"answer": ["D"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: una Alert Exclusion evita guardar alertas que coinciden; no afecta la extracción de indicadores.",
+ "B": "Incorrecta: la Allow List del Action Center es para hashes de archivo en endpoints.",
+ "C": "Incorrecta: con veredicto Benign el indicador sigue existiendo y extrayéndose.",
+ "D": "Correcta: los indicadores en la Exclusion List no se crean ni participan en flujos automáticos como la extracción."
+},
+"expES": "La Exclusion List (Settings → Configurations → Object Setup → Indicators → Exclusion List) hace que el sistema ignore esos indicadores: no se crean ni participan en flujos como la extracción. Se pueden agregar valores únicos, regex o CIDR, o usar Delete and Exclude desde la tabla Indicators. Igual se pueden enriquecer manualmente IP y URL excluidos, pero el resultado no se publica en el War Room.",
+"hint": "Busca la lista que afecta a los indicadores de TIM, no a las alertas ni a los hashes.",
+"note": "Exclusion List = TIM; Alert Exclusion = alertas; Allow/Block List = hashes en endpoints.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.5.4 Exclusion List"
+},
+{
+"id": "N6A-017", "domain": 6, "sub": "6.4", "difficulty": 3,
+"qES": "Un analista debe excluir de la extracción el dominio example.com, todos sus subdominios y todas sus URL. Según la práctica documentada, ¿qué dos entradas de la Exclusion List debe crear? (Elige dos.)",
+"qEN": "An analyst must exclude the domain example.com, all of its subdomains, and all of its URLs from extraction. Following the documented practice, which two Exclusion List entries should be created? (Choose two.)",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Value: example.com — Use Regex selected — Indicator type: URL"},
+ {"letter": "B", "text": "Value: \\.example\\.com — Use Regex selected — No indicator types selected"},
+ {"letter": "C", "text": "Value: 192.0.2.0/24 — CIDR — Indicator type: IP"},
+ {"letter": "D", "text": "Value: http://www.example.com/login — Use Regex not selected — Indicator type: URL"},
+ {"letter": "E", "text": "Value: example.com — Use Regex not selected — No indicator types selected"}
+],
+"optionsES": {"A": "Valor: example.com — Use Regex marcado — Tipo: URL", "B": "Valor: \\.example\\.com — Use Regex marcado — Sin tipos de indicador", "C": "Valor: 192.0.2.0/24 — CIDR — Tipo: IP", "D": "Valor: http://www.example.com/login — Use Regex sin marcar — Tipo: URL", "E": "Valor: example.com — Use Regex sin marcar — Sin tipos de indicador"},
+"answer": ["B", "E"], "choose": 2,
+"whyES": {
+ "A": "Incorrecta: limitada al tipo URL; no excluye el dominio ni los subdominios de tipo Domain.",
+ "B": "Correcta: la regex \\.example\\.com sin tipos cubre subdominios y URL.",
+ "C": "Incorrecta: un CIDR excluye un rango de IP, no un dominio.",
+ "D": "Incorrecta: excluye solo esa URL específica; el dominio y los subdominios se siguen extrayendo.",
+ "E": "Correcta: el valor exacto example.com sin regex ni tipos excluye el dominio en sí."
+},
+"expES": "El ejemplo documentado 'Domain, URLs, and subdomains' usa dos entradas: 1) valor \\.example\\.com con Use Regex y sin tipos de indicador (cubre subdominios y URL); 2) valor example.com sin regex y sin tipos (el dominio exacto). Si se selecciona el tipo Domain en la segunda, solo se excluye el dominio y los subdominios/URL siguen extrayéndose. Una sintaxis incorrecta deja pasar indicadores.",
+"hint": "Necesitas una entrada para el dominio exacto y otra con regex para lo que cuelga de él.",
+"note": "Cuidado: elegir un tipo de indicador en la entrada restringe la exclusión solo a ese tipo.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.5.4 Exclusion List (Exclusion List Examples)"
+},
+{
+"id": "N6A-018", "domain": 6, "sub": "6.4", "difficulty": 2,
+"qES": "Revisa el exhibit. El dominio partner-portal.example.net está en la Exclusion List, pero igual aparece en la tabla Indicators con origen en la feed 'Vendor-Domains'. ¿Qué parámetro de la instancia lo explica?",
+"qEN": "Review the exhibit. The domain partner-portal.example.net is on the Exclusion List, yet it still appears in the Indicators table with the 'Vendor-Domains' feed as its source. Which instance parameter explains this?",
+"exhibit": "Feed integration instance: Vendor-Domains\n  Fetches indicators           : [x]\n  Feed Fetch Interval          : 1 hour\n  Indicator Reputation         : Suspicious\n  Source Reliability           : C - Fairly reliable\n  Indicator Expiration Method  : Indicator Type\n  Bypass exclusion list        : [x]\n  Trust any certificate        : [ ]\n  Do not use by default        : [x]",
+"options": [
+ {"letter": "A", "text": "Do not use by default"},
+ {"letter": "B", "text": "Indicator Reputation"},
+ {"letter": "C", "text": "Bypass exclusion list"},
+ {"letter": "D", "text": "Source Reliability"}
+],
+"optionsES": {"A": "Do not use by default", "B": "Indicator Reputation", "C": "Bypass exclusion list", "D": "Source Reliability"},
+"answer": ["C"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: excluye la instancia de los comandos genéricos que usan todas las integraciones; no afecta la exclusion list.",
+ "B": "Incorrecta: define el veredicto aplicado a los indicadores de la feed, no si se ignoran exclusiones.",
+ "C": "Correcta: con Bypass exclusion list la feed ignora la Exclusion List y sus indicadores pueden agregarse igual.",
+ "D": "Incorrecta: la confiabilidad influye en el veredicto y en el merge, no en las exclusiones."
+},
+"expES": "Bypass exclusion list hace que la Exclusion List se ignore para los indicadores de esa feed, por lo que un indicador excluido puede agregarse igual al sistema. Los demás parámetros son reales: Indicator Reputation fija el veredicto de lo que trae la feed, Source Reliability pondera el veredicto y el merge, y Do not use by default saca la instancia de los comandos genéricos.",
+"hint": "Busca el parámetro que permite a una feed saltarse la lista de exclusión.",
+"note": "Si un indicador excluido reaparece, revisa primero si la feed tiene Bypass exclusion list.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.8.1 Feed Integrations (Common feed integration parameters)"
+},
+{
+"id": "N6A-019", "domain": 6, "sub": "6.4", "difficulty": 3,
+"qES": "Para evitar que el agente termine un proceso legítimo de backup, un administrador agregó su ruta al allow list del módulo Behavioral Threat Protection en el Malware profile. El proceso ya no es terminado, pero XSIAM sigue registrando eventos y alertas de seguridad por esa actividad. ¿Qué debe configurar el analista para dejar de reportarlos?",
+"qEN": "To stop the agent from terminating a legitimate backup process, an administrator added its path to the Behavioral Threat Protection allow list in the Malware profile. The process is no longer terminated, but Cortex XSIAM still records security events and alerts for that activity. What should the analyst configure to stop reporting them?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "An Alert Exclusion rule in Settings → Exception Configurations → Alert Exclusions"},
+ {"letter": "B", "text": "An entry for the process path in the indicator Exclusion List"},
+ {"letter": "C", "text": "Delete and Exclude on the process file indicator in the Indicators table"},
+ {"letter": "D", "text": "A manual verdict change of the file indicator to Benign"}
+],
+"optionsES": {"A": "Una regla Alert Exclusion en Settings → Exception Configurations → Alert Exclusions", "B": "Una entrada con la ruta del proceso en la Exclusion List de indicadores", "C": "Delete and Exclude sobre el indicador de archivo del proceso en la tabla Indicators", "D": "Cambiar manualmente el veredicto del indicador de archivo a Benign"},
+"answer": ["A"], "choose": 1,
+"whyES": {
+ "A": "Correcta: los ítems en allow lists pueden seguir generando eventos; para excluir el reporte se usa Alert Exclusions.",
+ "B": "Incorrecta: la Exclusion List de TIM afecta la creación y extracción de indicadores, no los eventos del agente.",
+ "C": "Incorrecta: Delete and Exclude actúa sobre la biblioteca de TIM, no sobre los eventos de protección del endpoint.",
+ "D": "Incorrecta: un veredicto en TIM no suprime los eventos que genera el módulo BTP."
+},
+"expES": "La documentación indica que agregar un proceso al allow list de un módulo no impide que se genere un evento de seguridad, y que los ítems en allow lists pueden seguir generando eventos en XSIAM. Para excluir el reporte se configura una regla en Alert Exclusions (Settings → Exception Configurations). Las opciones de TIM (Exclusion List, Delete and Exclude, veredicto) gestionan indicadores, no las alertas del agente.",
+"hint": "Allow list evita la acción del agente; ¿qué evita que la alerta se guarde?",
+"note": "Allow list del perfil ≠ no alertar. Para silenciar alertas: Alert Exclusions.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §3.9.5 Add a Legacy Exception Rule (note); Add a New Malware Security Profile (allow list note); §3.9.1 Alert Exclusions"
+},
+{
+"id": "N6A-020", "domain": 6, "sub": "6.4", "difficulty": 1,
+"qES": "Cuando un archivo intenta ejecutarse, el agente Cortex XDR determina su veredicto de hash siguiendo un orden. ¿Qué método se evalúa primero y tiene prioridad sobre todos los demás?",
+"qEN": "When a file attempts to run, the Cortex XDR agent determines its hash verdict in a set order. Which method is evaluated first and takes precedence over all others?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "WildFire verdict"},
+ {"letter": "B", "text": "Local analysis"},
+ {"letter": "C", "text": "Highly trusted signers"},
+ {"letter": "D", "text": "Hash exception"}
+],
+"optionsES": {"A": "Veredicto de WildFire", "B": "Local analysis (análisis local)", "C": "Highly trusted signers (firmantes de alta confianza)", "D": "Hash exception (excepción de hash)"},
+"answer": ["D"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: WildFire se consulta después de la hash exception y de los firmantes de alta confianza.",
+ "B": "Incorrecta: el análisis local se usa al final, para archivos desconocidos.",
+ "C": "Incorrecta: los firmantes de alta confianza se evalúan en segundo lugar.",
+ "D": "Correcta: la hash exception (allow/block list del Action Center) se evalúa primero y prevalece sobre todo."
+},
+"expES": "Orden de determinación del veredicto de hash: 1) Hash exception, 2) Highly trusted signers, 3) WildFire verdict, 4) Local analysis. La hash exception permite bloquear un archivo benigno, permitir uno con veredicto malware (tras validarlo) o fijar un veredicto a un archivo sin veredicto oficial. Se gestiona con Add to Allow/Block List del Action Center y se distribuye en el siguiente heartbeat.",
+"hint": "La decisión explícita del administrador manda por sobre cualquier análisis.",
+"note": "Allow/Block list del Action Center tiene precedencia sobre cualquier otra regla de política.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md File Analysis and Protection Flow (Phase 3 Hash Verdict Determination); §4.7.1 Manage File Execution"
+},
+{
+"id": "N6A-021", "domain": 6, "sub": "6.5", "difficulty": 1,
+"qES": "Un analista quiere que una feed de threat intel que lo soporte cree relaciones entre indicadores automáticamente al ingerirlos. ¿Qué debe estar habilitado?",
+"qEN": "An analyst wants a threat intel feed that supports it to automatically create relationships between indicators during ingestion. What must be enabled?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Bypass exclusion list in the feed instance"},
+ {"letter": "B", "text": "The Create relationships checkbox in the integration settings"},
+ {"letter": "C", "text": "Inline indicator extraction mode on the alert type"},
+ {"letter": "D", "text": "A Feed Triggered Job running a TIM playbook"}
+],
+"optionsES": {"A": "Bypass exclusion list en la instancia de la feed", "B": "La casilla Create relationships en la configuración de la integración", "C": "Modo de extracción de indicadores Inline en el tipo de alerta", "D": "Un Feed Triggered Job que ejecute un playbook TIM"},
+"answer": ["B"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: Bypass exclusion list solo hace que la feed ignore la Exclusion List.",
+ "B": "Correcta: la creación automática de relaciones requiere la casilla Create relationships en la integración.",
+ "C": "Incorrecta: el modo Inline controla cuándo se extraen indicadores de alertas, no las relaciones de feeds.",
+ "D": "Incorrecta: un job por delta de feed ejecuta playbooks; no es lo que habilita las relaciones automáticas."
+},
+"expES": "Las relaciones se crean desde feeds y desde integraciones de enriquecimiento que soportan su creación automática. Para habilitarlo se marca Create relationships en la configuración de la integración. También se pueden crear a mano desde el indicador (Relationships → +Add) y revocar las que ya no apliquen.",
+"hint": "Es una casilla en la configuración de la integración.",
+"note": "Relaciones: automáticas (feeds/enriquecimiento con Create relationships) o manuales desde el indicador.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.7.2 Indicator Relationships; §5.7.2.1 Create Indicator Relationships"
+},
+{
+"id": "N6A-022", "domain": 6, "sub": "6.5", "difficulty": 2,
+"qES": "Un reporte nuevo de Unit 42 vincula dos IP que ya existen en XSIAM, pero ninguna feed creó esa relación. ¿Cómo debe registrarla manualmente el analista?",
+"qEN": "A new Unit 42 report links two IP addresses that already exist in Cortex XSIAM, but no feed created that relationship. How should the analyst record it manually?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Edit the IP indicator type in Object Setup → Indicators → Types and add the second IP as a related value"},
+ {"letter": "B", "text": "Create a mapper in Classification & Mapping that links both IP addresses"},
+ {"letter": "C", "text": "Open the first IP on the Indicators page, click +Add under Relationships, select the second IP, set the relationship type (related-to by default), and save"},
+ {"letter": "D", "text": "Create an IOC rule containing both IP addresses with the same Class value"}
+],
+"optionsES": {"A": "Editar el tipo IP en Object Setup → Indicators → Types y agregar el segundo IP como valor relacionado", "B": "Crear un mapper en Classification & Mapping que vincule ambos IP", "C": "Abrir el primer IP en Indicators, hacer clic en +Add bajo Relationships, elegir el segundo IP, definir el tipo de relación (related-to por defecto) y guardar", "D": "Crear una IOC rule con ambos IP usando el mismo valor de Class"},
+"answer": ["C"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: el tipo de indicador define regex, scripts y layout; no guarda relaciones entre indicadores.",
+ "B": "Incorrecta: Classification & Mapping mapea campos de feeds; no crea relaciones manuales.",
+ "C": "Correcta: es el flujo manual documentado; el tipo de relación por defecto es related-to.",
+ "D": "Incorrecta: una IOC rule genera alertas sobre endpoints; el campo Class no crea relaciones."
+},
+"expES": "Para crear una relación manual: ir a Indicators, abrir el indicador, en Relationships hacer clic en +Add, buscar con una query (opcionalmente acotando el rango de tiempo), seleccionar el o los indicadores, definir el tipo de relación (por defecto related-to) y guardar. Es útil cuando un reporte (p. ej. SolarStorm de Unit 42) trae vínculos que no existen en el sistema.",
+"hint": "Las relaciones se gestionan desde la vista del propio indicador.",
+"note": "Si una relación deja de ser válida (p. ej. el dominio ya no resuelve a ese IP), se revoca.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.7.2.1 Create Indicator Relationships"
+},
+{
+"id": "N6A-023", "domain": 6, "sub": "6.5", "difficulty": 3,
+"qES": "Un analista hace un lookup de un SHA256 que existe en Unit 42 Intel pero no en XSIAM. Por política, el hash no puede enviarse a servicios de terceros, pero el analista quiere que quede vinculado a los objetos de threat intel de Unit 42 (malware, campañas) ya ingeridos por la feed Unit 42 Intel Objects. ¿Qué opción debe usar?",
+"qEN": "An analyst performs a lookup of a SHA256 hash that exists in Unit 42 Intel but not in Cortex XSIAM. By policy, the hash must not be sent to third-party services, but the analyst wants it linked to the Unit 42 threat intel objects (malware, campaigns) already ingested by the Unit 42 Intel Objects feed. Which option should be used?",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "Add to XSIAM"},
+ {"letter": "B", "text": "Add to XSIAM & Enrich"},
+ {"letter": "C", "text": "Create a new indicator manually and run !file on it"},
+ {"letter": "D", "text": "Update & Enrich"}
+],
+"optionsES": {"A": "Add to XSIAM", "B": "Add to XSIAM & Enrich", "C": "Crear el indicador manualmente y ejecutar !file sobre él", "D": "Update & Enrich"},
+"answer": ["A"], "choose": 1,
+"whyES": {
+ "A": "Correcta: agrega el indicador y crea las relaciones con los objetos Unit 42 existentes, sin ejecutar enriquecimientos de terceros.",
+ "B": "Incorrecta: también crea relaciones, pero ejecuta los enriquecimientos de terceros configurados, lo que viola la política.",
+ "C": "Incorrecta: !file ejecuta las integraciones de reputación, exponiendo el hash a terceros.",
+ "D": "Incorrecta: Update aplica a indicadores que ya existen en XSIAM, y Enrich además expone el hash a terceros."
+},
+"expES": "Si el indicador no existe en XSIAM, hay dos opciones: Add to XSIAM y Add to XSIAM & Enrich. Ambas crean relaciones entre el indicador y los objetos de threat intel de Unit 42 ya presentes (traídos por la feed Unit 42 Intel Objects). Solo la variante & Enrich ejecuta los enriquecimientos de terceros; la documentación recomienda Add to XSIAM cuando por seguridad no se quiere exponer el indicador. Update/Update & Enrich aplican si el indicador ya existe.",
+"hint": "Ambas opciones crean relaciones; la diferencia está en la exposición a terceros.",
+"note": "Add vs Update dependen de si el indicador ya existe en XSIAM; '& Enrich' significa enriquecimiento de terceros.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.9.3 Add Unit 42 Intel Data; §5.9.1 Relationships"
+},
+{
+"id": "N6A-024", "domain": 6, "sub": "6.5", "difficulty": 1,
+"qES": "La feed Unit 42 Intel Objects trae objetos de threat intel que luego se relacionan con indicadores como IP, dominios o archivos. ¿Qué dos tipos de objeto incluye esta feed? (Elige dos.)",
+"qEN": "The Unit 42 Intel Objects feed brings in threat intel objects that are then related to indicators such as IP addresses, domains, or files. Which two object types does this feed include? (Choose two.)",
+"exhibit": null,
+"options": [
+ {"letter": "A", "text": "CIDR"},
+ {"letter": "B", "text": "Email"},
+ {"letter": "C", "text": "Campaign"},
+ {"letter": "D", "text": "Host"},
+ {"letter": "E", "text": "Attack Pattern"}
+],
+"optionsES": {"A": "CIDR", "B": "Email", "C": "Campaign (campaña)", "D": "Host", "E": "Attack Pattern (patrón de ataque)"},
+"answer": ["C", "E"], "choose": 2,
+"whyES": {
+ "A": "Incorrecta: CIDR es un tipo de indicador observable, no un objeto de threat intel de Unit 42.",
+ "B": "Incorrecta: Email es un tipo de indicador observable.",
+ "C": "Correcta: la feed trae Campaigns, junto con Threat Actors, Malware y Attack Patterns.",
+ "D": "Incorrecta: Host es un tipo de indicador del sistema, no un objeto de la feed.",
+ "E": "Correcta: Attack Pattern (TTP) es uno de los objetos de threat intel de la feed."
+},
+"expES": "La feed Unit 42 Intel Objects trae objetos de threat intel creados por los investigadores de Unit 42: Campaigns, Threat Actors, Malware y Attack Patterns. Se guardan como indicadores en la biblioteca, y al agregar o actualizar un indicador desde Unit 42 Intel se crean relaciones con ellos. En términos STIX son SDOs; IP, dominio, archivo, email o CIDR son observables (SCOs).",
+"hint": "Piensa en objetos que describen al adversario, no en observables técnicos.",
+"note": "SDO (Campaign, Threat Actor, Malware, Attack Pattern) vs SCO (IP, Domain, File, Email...).",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md Unit 42 Intel Objects Feed; §5.9.1 Unit 42 Intel Overview (Relationships); §5.5.2.4 Indicator Fields Structure"
+},
+{
+"id": "N6A-025", "domain": 6, "sub": "6.5", "difficulty": 2,
+"qES": "Revisa el exhibit de un indicador extraído de una alerta de phishing de severidad Low. ¿Cuál es el siguiente paso más apropiado para el analista?",
+"qEN": "Review the exhibit of an indicator extracted from a Low-severity phishing alert. What is the most appropriate next step for the analyst?",
+"exhibit": "Indicator: login-micros0ft-sso[.]com   Type: Domain\nVerdict: Suspicious (2)   Expiration Status: Active\nRelationships:\n  related-to  ->  203.0.113.45 (IP)          Verdict: Malicious\n  related-to  ->  Threat Actor: \"GoldLure\"   Source: Unit 42 Intel Objects Feed\n  related-to  ->  Campaign: \"GoldLure-SSO-2025\"",
+"options": [
+ {"letter": "A", "text": "Close the alert as a false positive because the alert severity is Low"},
+ {"letter": "B", "text": "Revoke the relationships because the domain verdict is only Suspicious"},
+ {"letter": "C", "text": "Add the domain to the Exclusion List to stop further extraction"},
+ {"letter": "D", "text": "Pivot to the related threat actor and campaign to review their TTPs, other related indicators, and alerts"}
+],
+"optionsES": {"A": "Cerrar la alerta como falso positivo porque su severidad es Low", "B": "Revocar las relaciones porque el veredicto del dominio es solo Suspicious", "C": "Agregar el dominio a la Exclusion List para que no se siga extrayendo", "D": "Pivotar al threat actor y la campaña relacionados para revisar sus TTP, otros indicadores relacionados y alertas"},
+"answer": ["D"], "choose": 1,
+"whyES": {
+ "A": "Incorrecta: la severidad baja no descarta la amenaza; las relaciones apuntan a una campaña conocida.",
+ "B": "Incorrecta: se revoca una relación cuando deja de ser válida, no por el veredicto del indicador.",
+ "C": "Incorrecta: excluir un dominio vinculado a un actor malicioso ocultaría evidencia.",
+ "D": "Correcta: las relaciones permiten pivotar de un posible falso positivo a una campaña completa."
+},
+"expES": "La guía indica que, aunque una alerta tenga severidad baja, se debe revisar el DBot score del indicador y sus relaciones, que pueden mostrar si está asociado a una campaña. Aquí el dominio se relaciona con un IP malicioso, un threat actor y una campaña. El analista debe pivotar a esos objetos para ver sus TTP (attack patterns), otros indicadores y las alertas en que participan, y reevaluar el incidente.",
+"hint": "Las relaciones sirven para ampliar el contexto más allá de la severidad inicial.",
+"note": "Frase clave: las relaciones ayudan a pasar de un aparente falso positivo a una campaña completa.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §5.7.2 Indicator Relationships"
+}
+]

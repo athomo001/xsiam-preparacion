@@ -1,0 +1,1034 @@
+[
+ {
+  "id": "Simulacro_01-Q14",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "TRIVIAL",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: Falso Positivo = actividad legítima que disparó la detección. Tip: XSIAM resuelve con motivos 'Resolved - False Positive/True Positive/Known Issue/Duplicate/Security Testing'.",
+  "hint_es": "Piensa en qué significa que una alerta se dispare sin que exista amenaza real."
+ },
+ {
+  "id": "Simulacro_01-Q15",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "La iconografía 'carpeta' de la Causality Card no es contenido documentado ni evaluable. Tip: enfócate en CGO, nodos de proceso y eventos (archivo, red, registro) del causality chain.",
+  "hint_es": "Asocia el ícono con el tipo de objeto del sistema que suele representar."
+ },
+ {
+  "id": "Simulacro_01-Q16",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "FABRICATED",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "XSIAM no tiene estado 'Pending/Monitoring'. Estados reales: New, Under Investigation y Resolved (con motivo). Tip: memoriza los estados reales del incidente.",
+  "hint_es": "Recuerda el ciclo de vida real de un incidente: nuevo, en investigación, resuelto."
+ },
+ {
+  "id": "Simulacro_01-Q17",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "FABRICATED",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Término errado: lo que publica la salida de un script en el contexto es el 'outputs mapping', no 'inputs'. Ver versión correcta en Simulacro_02-Q27. Tip: inputs=entra a la tarea; outputs=al contexto.",
+  "hint_es": "Distingue entre lo que una tarea recibe y lo que deja disponible para las siguientes."
+ },
+ {
+  "id": "Simulacro_01-Q18",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: la etapa '| limit N' restringe filas. Respuesta evidente por el enunciado. Tip: limit no ordena; combínalo con sort para un 'top N' real.",
+  "hint_es": "La etapa se llama casi igual que la acción descrita en la pregunta."
+ },
+ {
+  "id": "Simulacro_01-Q19",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "No existe un 'Cloud Storage Data Model': XDM es un único modelo unificado (campos xdm.*, ej. xdm.event, xdm.target). Tip: dataset xdm_data + reglas de modelado.",
+  "hint_es": "Recuerda que XDM es un esquema unificado, no un modelo por tipo de fuente."
+ },
+ {
+  "id": "Simulacro_01-Q20",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: el perfil de Exploit (Browser Exploits Protection, ROP, heap spray) protege la memoria de navegadores. Tip: Malware profile=archivos; Exploit profile=técnicas de memoria.",
+  "hint_es": "¿Qué tipo de perfil de endpoint se enfoca en técnicas de explotación de memoria?"
+ },
+ {
+  "id": "Simulacro_01-Q21",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Correcto en concepto: el término real es Causality Group Owner (CGO)/causality ID, que agrupa todo lo derivado del mismo proceso raíz. Tip: CGO = proceso responsable de la cadena.",
+  "hint_es": "Piensa en cómo XSIAM agrupa la actividad que nace de un mismo proceso raíz."
+ },
+ {
+  "id": "Simulacro_01-Q22",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: Marketplace instala Content Packs (playbooks, scripts, integraciones). Tip: content pack = paquete de contenido; Marketplace = dónde se obtiene.",
+  "hint_es": "¿Dónde se descargan e instalan los content packs en XSIAM?"
+ },
+ {
+  "id": "Simulacro_01-Q23",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Ningún dataset es real: los logs de AWS (CloudTrail) se ingieren en amazon_aws_raw (convención <vendor>_<product>_raw). Tip: aprende la convención de nombres de datasets.",
+  "hint_es": "Recuerda la convención vendor_product_raw de los datasets de terceros."
+ },
+ {
+  "id": "Simulacro_01-Q24",
+  "domain": 1,
+  "sub": "1.1",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: las analíticas de identidad (ITDR/Analytics BIOC) perfilan al usuario y alertan accesos fuera de horario. Tip: Analytics = baseline + desviación; BTP = endpoint.",
+  "hint_es": "¿Qué motor aprende el comportamiento normal de un usuario a lo largo del tiempo?"
+ },
+ {
+  "id": "Simulacro_01-Q25",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "FABRICATED",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "XQL no tiene función to_hex (ni convert_hex/hex_encode). Funciones to_* reales: to_string, to_integer, to_number, to_float, to_boolean, to_epoch, to_timestamp, to_json_string.",
+  "hint_es": "Revisa la familia de funciones de conversión to_* que realmente existe en XQL."
+ },
+ {
+  "id": "Simulacro_01-Q26",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "No existe 'Authentication Data Model'; XDM es un esquema unificado (ej. xdm.auth.*, xdm.event.type). Tip: VPN/auth se modelan en xdm_data mediante reglas de modelado.",
+  "hint_es": "XDM no se divide en modelos separados por categoría de log."
+ },
+ {
+  "id": "Simulacro_01-Q27",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto en concepto: el parámetro real es 'First fetch timestamp' de la instancia de integración. Tip: Fetch interval = frecuencia; first fetch = retroceso inicial.",
+  "hint_es": "Distingue entre cada cuánto se consulta y desde cuándo se trae la primera vez."
+ },
+ {
+  "id": "Simulacro_01-Q28",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "TRIVIAL",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: max() es función de agregación en '| comp max(campo) by ...'. Tip: también existen min, avg, sum, median, count_distinct, var, stddev_population.",
+  "hint_es": "El nombre de la función es la abreviación estándar de 'máximo'."
+ },
+ {
+  "id": "Simulacro_01-Q29",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: Logical Exploits Protection (DLL hijacking) es parte del perfil de Exploit. Tip: DLL hijacking/side-loading = Exploit profile, no Malware profile.",
+  "hint_es": "El side-loading de DLL es una técnica de explotación lógica, no un archivo malicioso."
+ },
+ {
+  "id": "Simulacro_01-Q30",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "top es interactivo y la consola de Live Terminal no lo es; lo ideal es el visor de procesos de Live Terminal o 'top -l 1'. Tip: Live Terminal = procesos, archivos, shell y Python.",
+  "hint_es": "Considera las herramientas nativas de Live Terminal además del shell del SO."
+ },
+ {
+  "id": "Simulacro_01-Q31",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: comp agrega (count, avg, sum...) agrupando con 'by'. Tip: comp reduce filas; alter crea campos fila a fila; windowcomp agrega sin colapsar.",
+  "hint_es": "¿Qué etapa XQL equivale a GROUP BY con funciones de agregación?"
+ },
+ {
+  "id": "Simulacro_01-Q32",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: la etapa union combina verticalmente resultados de otro dataset/consulta. Tip: join = combina columnas por clave; union = apila filas.",
+  "hint_es": "Distingue entre apilar filas y unir columnas por una clave común."
+ },
+ {
+  "id": "Simulacro_01-Q33",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Concepto correcto: las Parsing Rules transforman/ocultan datos en ingesta (el nombre 'Data Masking Parsing Rule' no es oficial). Tip: parsing=ingesta; modeling=mapeo a XDM.",
+  "hint_es": "¿Qué tipo de regla actúa sobre los datos al momento de ingerirlos?"
+ },
+ {
+  "id": "Simulacro_01-Q34",
+  "domain": 2,
+  "sub": "2.6",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "En XSIAM artefactos e indicadores se ven en 'Key Assets & Artifacts'; el Evidence Board solo guarda lo que el analista marca como evidencia. Ninguna opción es exacta.",
+  "hint_es": "¿Qué vista del incidente reúne automáticamente artefactos y activos involucrados?"
+ },
+ {
+  "id": "Simulacro_01-Q35",
+  "domain": 6,
+  "sub": "6.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: un veredicto manual se mantiene hasta otro cambio manual o su expiración. Tip: los cambios manuales prevalecen sobre los feeds.",
+  "hint_es": "Piensa qué pesa más en TIM: un cambio manual o una actualización de feed."
+ },
+ {
+  "id": "Simulacro_01-Q36",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "El estilo de línea gris sólida del Causality View no es contenido documentado ni evaluable. Tip: enfócate en relación padre-hijo, CGO y acciones de respuesta desde el causality view.",
+  "hint_es": "Piensa en la relación más básica entre procesos de una cadena."
+ },
+ {
+  "id": "Simulacro_01-Q37",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: las Correlation Rules (XQL programadas) evalúan umbrales multievento en una ventana de tiempo. Tip: BIOC = un evento de endpoint; Correlation = multievento y multifuente.",
+  "hint_es": "¿Qué regla puede contar eventos de varias fuentes dentro de un rango de tiempo?"
+ },
+ {
+  "id": "Simulacro_01-Q38",
+  "domain": 3,
+  "sub": "3.3",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: en la CLI de War Room/Playground, '!' ejecuta comandos y scripts (ej. !Print). Tip: '/' se usa para comandos del sistema como /playbook_rerun.",
+  "hint_es": "Recuerda el símbolo que antecede los comandos de integración en la CLI."
+ },
+ {
+  "id": "Simulacro_01-Q39",
+  "domain": 2,
+  "sub": "2.7",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "No existe 'Deduplication Engine': XSIAM agrupa alertas en incidentes con su motor de agrupación (alert grouping) y permite fusionar incidentes. Tip: grouping ≠ data stitching.",
+  "hint_es": "Piensa en el mecanismo que junta alertas relacionadas en un solo incidente."
+ },
+ {
+  "id": "Simulacro_01-Q40",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "XQL no tiene parse_url; la función real es extract_url_host (también extract_url_registered_domain y extract_url_pub_suffix). Tip: memoriza la familia extract_url_*.",
+  "hint_es": "Busca la función de la familia extract_url_* que devuelve el host."
+ },
+ {
+  "id": "Simulacro_01-Q41",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: una Alert Exclusion suprime alertas esperadas de fuentes autorizadas (ej. un escáner). Tip: las excluidas no van a incidentes ni a búsquedas; las históricas se ven en gris.",
+  "hint_es": "¿Qué regla evita que alertas conocidas y legítimas lleguen a incidentes?"
+ },
+ {
+  "id": "Simulacro_01-Q42",
+  "domain": 4,
+  "sub": "4.5",
+  "status": "TRIVIAL",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Correcto pero obvio: los permisos sobre dashboards se gestionan con RBAC (roles). Bajo valor para el examen.",
+  "hint_es": "Los permisos en la plataforma se asignan por roles."
+ },
+ {
+  "id": "Simulacro_01-Q43",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: '| sort asc|desc campo' ordena resultados. Tip: sort + limit = top N.",
+  "hint_es": "¿Qué etapa XQL ordena los resultados?"
+ },
+ {
+  "id": "Simulacro_01-Q44",
+  "domain": 5,
+  "sub": "5.2",
+  "status": "FABRICATED",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "No existe 'Agent Error/Broken Communication'. Estados reales: Connected, Disconnected, Connection Lost, Uninstalled; operativos: Protected, Partially Protected, Unprotected.",
+  "hint_es": "Repasa los estados de conexión y operativos reales del agente."
+ },
+ {
+  "id": "Simulacro_01-Q45",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: los Transformers (ej. To lower case, Trim, Split) modifican datos en los argumentos de la tarea. Tip: Filters reducen datos; Transformers los modifican.",
+  "hint_es": "¿Qué componente de una tarea modifica el formato de un valor?"
+ },
+ {
+  "id": "Simulacro_01-Q46",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Requisito de AES-NI para Broker VM no documentado y fuera del temario del Analyst. Tip: Broker VM recolecta logs on-prem (syslog, WEC, etc.); no es foco del examen.",
+  "hint_es": "El Broker VM es infraestructura de ingesta, no tema central del analista."
+ },
+ {
+  "id": "Simulacro_01-Q47",
+  "domain": 3,
+  "sub": "3.3",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto (duplicada): '!' invoca comandos de integración en la CLI de War Room/Playground. Tip: los comandos de integración siguen el patrón !marca-accion.",
+  "hint_es": "El mismo símbolo sirve para comandos de integración y scripts."
+ },
+ {
+  "id": "Simulacro_01-Q48",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "El score del incidente no es un valor fijo: lo define Incident Scoring (reglas del usuario) o SmartScore (0-100 ML). Tip: entiende cómo se calcula, no números fijos.",
+  "hint_es": "El puntaje del incidente depende de reglas o del modelo, no de un valor fijo."
+ },
+ {
+  "id": "Simulacro_01-Q49",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "'Compute Query Engine' no es un componente real de XSIAM. Tip: lo evaluable es la sintaxis XQL, datasets, hot/cold storage y Query Library.",
+  "hint_es": "No hay un componente con nombre propio a memorizar aquí."
+ },
+ {
+  "id": "Simulacro_01-Q50",
+  "domain": 2,
+  "sub": "2.1",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Correcto en lo esencial: un incidente con todas sus alertas resueltas/excluidas pasa a Auto-Resolved (las alertas no se 'borran'). Tip: sigue agrupando alertas hasta 6 horas.",
+  "hint_es": "¿Qué pasa con un incidente cuando ya no tiene alertas activas que lo sustenten?"
+ },
+ {
+  "id": "Simulacro_01-Q51",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: el transformer reformatea datos (fechas, arreglos, mayúsculas). Tip: se configura en los argumentos de una tarea o en mapeos.",
+  "hint_es": "Piensa en la función que cambia la forma de un dato, no su origen."
+ },
+ {
+  "id": "Simulacro_01-Q52",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: el aislamiento corta la red salvo la comunicación agente-Cortex, por eso Live Terminal y acciones siguen funcionando. Tip: algunas apps pueden ir en isolation exclusions.",
+  "hint_es": "¿Qué comunicación debe mantenerse para seguir gestionando el endpoint aislado?"
+ },
+ {
+  "id": "Simulacro_01-Q53",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: los content packs personalizados se exportan como .zip. Bajo valor para el examen.",
+  "hint_es": "Formato de archivo comprimido más común en la plataforma."
+ },
+ {
+  "id": "Simulacro_01-Q54",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "'System Health Dashboard' con errores de BD y throttling no es un panel real del Analyst. Tip: salud de ingesta está en Data Sources/Collection integrations y Health alerts.",
+  "hint_es": "Piensa en las vistas de estado de recolección de datos de la plataforma."
+ },
+ {
+  "id": "Simulacro_01-Q55",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Las Alert Exclusions de XSIAM no tienen acciones 'Review/Exclude/Drop': solo excluyen alertas de incidentes y búsquedas. Tip: no confundir con exceptions de IOC/BIOC.",
+  "hint_es": "Recuerda qué hace realmente una regla de exclusión de alertas."
+ },
+ {
+  "id": "Simulacro_02-Q02",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "XQL no tiene to_cidr; las funciones reales son incidr(), incidr6() e incidrlist() (verifican si una IP está en un CIDR). Tip: 'incidr' también existe como operador en filter.",
+  "hint_es": "Recuerda la función XQL que prueba pertenencia de una IP a un rango CIDR."
+ },
+ {
+  "id": "Simulacro_02-Q03",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: los Management Audit Logs registran quién cambió configuraciones/playbooks. Tip: los playbooks también tienen historial de versiones.",
+  "hint_es": "¿Dónde queda registrada la actividad administrativa de los usuarios?"
+ },
+ {
+  "id": "Simulacro_02-Q04",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "La purga FIFO del buffer del Broker VM no está documentada claramente y está fuera del temario del Analyst. Bajo valor de estudio.",
+  "hint_es": "El buffer local tiene capacidad finita; piensa en qué datos se priorizan."
+ },
+ {
+  "id": "Simulacro_02-Q05",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: '| filter <condición>' equivale a WHERE. Tip: la primera etapa es 'dataset = ...' o 'preset = ...'.",
+  "hint_es": "¿Qué etapa XQL descarta filas según una condición?"
+ },
+ {
+  "id": "Simulacro_02-Q06",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: el War Room registra cronológicamente comandos, salidas de scripts y notas. Tip: Work Plan = estado de tareas del playbook; War Room = bitácora.",
+  "hint_es": "Distingue entre la bitácora de actividad y la vista del flujo de tareas."
+ },
+ {
+  "id": "Simulacro_02-Q07",
+  "domain": 3,
+  "sub": "3.3",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto (duplicada): '!' ejecuta scripts y comandos en la CLI de War Room/Playground.",
+  "hint_es": "Mismo símbolo que para comandos de integración."
+ },
+ {
+  "id": "Simulacro_02-Q08",
+  "domain": 6,
+  "sub": "6.6",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: dispositivos sin agente (red, IoT) figuran como no gestionados (unmanaged) en Asset Inventory. Tip: Disconnected/Connection Lost aplican a endpoints con agente.",
+  "hint_es": "¿El dispositivo tiene o no un agente Cortex instalado?"
+ },
+ {
+  "id": "Simulacro_02-Q09",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "No existe acción 'Exclude' configurable: una Alert Exclusion excluye alertas futuras de incidentes y resultados de búsqueda (históricas en gris). Pregunta inventada.",
+  "hint_es": "Recuerda qué hace realmente una regla de exclusión de alertas."
+ },
+ {
+  "id": "Simulacro_02-Q11",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: Standard ejecuta acciones (scripts/comandos, o manual); Conditional bifurca según condiciones. Tip: tipos: Standard, Conditional, Data Collection, Section Header.",
+  "hint_es": "¿Qué tipo de tarea decide por qué rama sigue el flujo?"
+ },
+ {
+  "id": "Simulacro_02-Q13",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "TRIVIAL",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Concepto correcto pero el atributo 'window' no existe: las Correlation Rules usan 'Time Frame' y una frecuencia de ejecución. Distractores absurdos.",
+  "hint_es": "Piensa en el rango temporal que evalúa cada ejecución de la regla."
+ },
+ {
+  "id": "Simulacro_02-Q14",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "XQL no tiene 'stddev' a secas: las funciones reales son stddev_population y stddev_sample (además de var). C es la más cercana.",
+  "hint_es": "Revisa los nombres exactos de las funciones estadísticas de comp."
+ },
+ {
+  "id": "Simulacro_02-Q15",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: el perfil de Exploit bloquea shellcode/ROP/heap spray. Tip: BTP detecta cadenas de comportamiento; Exploit profile protege memoria.",
+  "hint_es": "¿Qué perfil protege la memoria de procesos vulnerables?"
+ },
+ {
+  "id": "Simulacro_02-Q16",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: 'campo in (\"a\",\"b\")' valida pertenencia a lista. Tip: contains busca subcadena; ~= es regex.",
+  "hint_es": "¿Qué operador compara contra varios valores discretos?"
+ },
+ {
+  "id": "Simulacro_02-Q19",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "XQL no tiene BETWEEN: se usa 'filter x >= min and x <= max'. Operadores reales: =, !=, >, <, in, contains, ~=, incidr.",
+  "hint_es": "Revisa la lista real de operadores de filter en XQL."
+ },
+ {
+  "id": "Simulacro_02-Q20",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "El significado de líneas discontinuas en el Causality View no es contenido documentado ni evaluable. Tip: céntrate en CGO, inyecciones y acciones desde el causality view.",
+  "hint_es": "Piensa en relaciones entre procesos que no son padre-hijo directas."
+ },
+ {
+  "id": "Simulacro_02-Q21",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: los feeds TAXII/STIX se configuran como instancias de integración de feed en TIM. Tip: el feed define fetch, reputación por defecto y expiración.",
+  "hint_es": "¿Dónde se configuran las fuentes externas de indicadores?"
+ },
+ {
+  "id": "Simulacro_02-Q23",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "No existe acción 'Drop' en Alert Exclusions de XSIAM. Pregunta inventada; las exclusiones solo suprimen alertas de incidentes y búsquedas.",
+  "hint_es": "Recuerda qué hace realmente una regla de exclusión de alertas."
+ },
+ {
+  "id": "Simulacro_02-Q26",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: netstat -ano lista puertos y PID en Windows desde el shell de Live Terminal. Tip: Live Terminal ofrece process manager, file explorer, cmd/PowerShell y Python.",
+  "hint_es": "Comando clásico de Windows para ver conexiones y puertos."
+ },
+ {
+  "id": "Simulacro_02-Q27",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: el outputs mapping guarda la salida en claves de contexto para tareas siguientes. Tip: contexto = memoria compartida del incidente/playbook.",
+  "hint_es": "¿Cómo comparten datos las tareas de un playbook?"
+ },
+ {
+  "id": "Simulacro_02-Q29",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "No existe pestaña 'Action Center Exceptions'. El Action Center lista acciones (isolate, scan, retrieve); las excepciones se gestionan en Exception Configuration.",
+  "hint_es": "Distingue entre historial de acciones y configuración de excepciones."
+ },
+ {
+  "id": "Simulacro_02-Q31",
+  "domain": 4,
+  "sub": "4.5",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Premisa difusa: dashboards se exportan como JSON y layouts usan widgets/Markdown, pero no hay 'lenguaje' de plantillas. Bajo valor de estudio.",
+  "hint_es": "Piensa en el formato de exportación de objetos de configuración."
+ },
+ {
+  "id": "Simulacro_02-Q32",
+  "domain": 6,
+  "sub": "6.6",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto (similar a Q08): activo descubierto sin agente = unmanaged en Asset Inventory. Tip: Asset Inventory/ASM incluye activos sin agente.",
+  "hint_es": "¿El activo tiene agente instalado?"
+ },
+ {
+  "id": "Simulacro_02-Q34",
+  "domain": 4,
+  "sub": "4.5",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Ningún tipo de widget es 'obligatorio'; premisa inventada. Tip: widgets XQL soportan tabla, barras, pie, línea, single value, etc.",
+  "hint_es": "No hay visualización obligatoria; piensa en la más idónea."
+ },
+ {
+  "id": "Simulacro_02-Q35",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto en concepto: el Broker VM almacena en buffer local y reenvía al recuperar conexión. Fuera del foco principal del Analyst.",
+  "hint_es": "¿Qué hace un recolector intermedio ante una caída temporal de conexión?"
+ },
+ {
+  "id": "Simulacro_02-Q38",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "El parámetro real es 'Trust any certificate (not secure)'; tanto A como D aproximan el concepto. Tip: úsalo solo en laboratorio o con certificados autofirmados.",
+  "hint_es": "Busca la opción que desactiva la validación del certificado."
+ },
+ {
+  "id": "Simulacro_02-Q39",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: el aislamiento bloquea todo el tráfico salvo la comunicación con Cortex XSIAM. Tip: se revierte desde la consola o un playbook (cancel isolation).",
+  "hint_es": "¿Qué conexión se mantiene para no perder control del endpoint?"
+ },
+ {
+  "id": "Simulacro_02-Q40",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "El timeout de 60 min de Live Terminal no está documentado (ni en docs locales ni oficiales). Trivia inventada; no memorizar.",
+  "hint_es": "No memorices números no documentados."
+ },
+ {
+  "id": "Simulacro_02-Q43",
+  "domain": 6,
+  "sub": "6.7",
+  "status": "TRIVIAL",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Correcto y obvio: MTTR = tiempo medio de remediación. Tip: ASM mide remediación de issues/exposiciones en el Threat Response Center.",
+  "hint_es": "¿Qué métrica mide el tiempo hasta corregir?"
+ },
+ {
+  "id": "Simulacro_02-Q44",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "No existe k8s_audit_raw como dataset nativo; los datasets siguen el formato <vendor>_<product>_raw según la integración. Pregunta inventada.",
+  "hint_es": "Recuerda la convención de nombres de datasets de terceros."
+ },
+ {
+  "id": "Simulacro_02-Q46",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "FABRICATED",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "No hay 'Parser Configuration' para feeds: un feed JSON genérico se mapea con los parámetros de la integración de feed y el mapper de indicadores. Bajo valor.",
+  "hint_es": "Piensa dónde se definen los campos de un indicador al ingerir un feed."
+ },
+ {
+  "id": "Simulacro_02-Q48",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: las Parsing Rules extraen campos de logs crudos en ingesta; luego las Data Model Rules mapean a XDM. Tip: parsing ≠ modeling.",
+  "hint_es": "¿Qué regla convierte texto crudo en campos al ingerir?"
+ },
+ {
+  "id": "Simulacro_02-Q49",
+  "domain": 6,
+  "sub": "6.4",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: los cambios de veredicto/reputación son locales al tenant y no alteran WildFire ni feeds externos. Tip: overrides locales prevalecen en tu tenant.",
+  "hint_es": "¿El alcance de un cambio manual es local o global?"
+ },
+ {
+  "id": "Simulacro_02-Q51",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: trim() quita espacios a ambos lados (existen también ltrim y rtrim). Tip: trim(campo, \"chars\") puede quitar caracteres específicos.",
+  "hint_es": "Existe una función general y dos variantes por lado."
+ },
+ {
+  "id": "Simulacro_02-Q53",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Nombre real: Password Theft Protection / Credential Gathering Protection (perfil Malware/Exploit); BTP también puede bloquear dumping de LSASS. A es la más cercana.",
+  "hint_es": "¿Qué módulo protege específicamente el robo de credenciales de LSASS?"
+ },
+ {
+  "id": "Simulacro_02-Q54",
+  "domain": 1,
+  "sub": "1.1",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: 'impossible traveler' es una detección analítica (Analytics/ITDR) basada en perfiles. Tip: Analytics/ABIOC usan baselines; BTP actúa en el endpoint.",
+  "hint_es": "¿Qué motor compara geolocalización de accesos contra un perfil?"
+ },
+ {
+  "id": "Simulacro_02-Q55",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "'Automation Execution History' no es una vista real; la ejecución del script se verifica en War Room/Work Plan del incidente o en Playground. Bajo valor.",
+  "hint_es": "Busca dónde quedan registradas las salidas de scripts ejecutados."
+ },
+ {
+  "id": "Simulacro_03-Q02",
+  "domain": 6,
+  "sub": "6.6",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: Cloud Identity Engine sincroniza AD/IdP en la nube sin agentes locales y aporta contexto de usuarios/grupos. Tip: alimenta inventario de identidades e ITDR.",
+  "hint_es": "¿Qué ventaja da un servicio de directorio en la nube frente a sondeos locales?"
+ },
+ {
+  "id": "Simulacro_03-Q06",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Correcto (duplicada): la Conditional Task elige rama según valores del contexto. Tip: puede ser automática (condición) o manual (pregunta al analista).",
+  "hint_es": "¿Qué tarea bifurca el flujo?"
+ },
+ {
+  "id": "Simulacro_03-Q10",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Correcto en esencia: correlation rules usan XQL y en XSIAM se puede crear un BIOC desde una consulta XQL (además del builder). Tip: BIOC = eventos de endpoint en xdr_data.",
+  "hint_es": "¿Qué lenguaje de consulta usa la plataforma para reglas de detección?"
+ },
+ {
+  "id": "Simulacro_03-Q11",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: el Exploit Protection Profile protege procesos vulnerables (navegadores, servidores web, Office). Tip: no confundir con BTP ni Local Analysis.",
+  "hint_es": "¿Qué perfil protege procesos contra técnicas de explotación?"
+ },
+ {
+  "id": "Simulacro_03-Q12",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "MTTE no es una métrica estándar de XSIAM; pregunta inventada. Tip: métricas relevantes: MTTD, MTTR y tiempos de respuesta de incidentes.",
+  "hint_es": "No memorices siglas que no aparecen en la documentación."
+ },
+ {
+  "id": "Simulacro_03-Q13",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: Live Terminal sigue funcionando en un endpoint aislado porque usa el canal con Cortex. Tip: aislar no impide investigar ni remediar.",
+  "hint_es": "¿Qué canal se mantiene abierto tras aislar el endpoint?"
+ },
+ {
+  "id": "Simulacro_03-Q16",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: el Work Plan muestra el árbol de tareas del playbook y sub-playbooks con entradas/salidas. Tip: War Room = bitácora; Work Plan = flujo.",
+  "hint_es": "¿Qué pestaña muestra el flujo de tareas en ejecución?"
+ },
+ {
+  "id": "Simulacro_03-Q17",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Correcto: killall (o kill -9 PID) termina procesos en Linux; taskkill/Stop-Process son de Windows. Tip: también se puede matar desde el process manager.",
+  "hint_es": "¿Cuál de los comandos pertenece a Linux?"
+ }
+]

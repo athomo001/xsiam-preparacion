@@ -1,0 +1,1034 @@
+[
+ {
+  "id": "Simulacro_03-Q20",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Database Collector es un applet real de la Broker VM (consultas SQL vía JDBC). Tema de ingesta, fuera del blueprint estricto.",
+  "hint_es": "Piensa en qué applet de la Broker VM habla SQL con una base de datos."
+ },
+ {
+  "id": "Simulacro_03-Q24",
+  "domain": 6,
+  "sub": "6.4",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Un override de verdict Malicious sobre un hash lo pasa a la block list global y se distribuye a todos los endpoints del tenant.",
+  "hint_es": "Un cambio de verdict sobre un hash afecta al tenant, no a un solo host."
+ },
+ {
+  "id": "Simulacro_03-Q25",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "La etapa real se llama windowcomp (sum, rank, lag... con sort/between). 'window' es la opción más cercana. Tip: memoriza windowcomp.",
+  "hint_es": "Busca la etapa de funciones analíticas de ventana, no un alter ni un comp."
+ },
+ {
+  "id": "Simulacro_03-Q31",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Nombre de dataset no verificable en la doc; los cambios administrativos se consultan en Management Audit Logs (Settings). Pregunta poco fiable.",
+  "hint_es": "Piensa en dónde audita XSIAM las acciones de administración."
+ },
+ {
+  "id": "Simulacro_03-Q34",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Contra frameworks tipo Cobalt Strike actúa sobre todo In-process Shellcode Protection (perfil Malware), que no aparece. 'Core System Hardening' es inventado.",
+  "hint_es": "Pregúntate qué módulo protege contra inyección en memoria más que contra archivos."
+ },
+ {
+  "id": "Simulacro_03-Q35",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "XQL no tiene starts_with. Para prefijos se usa comodín (filter f = \"abc*\") o regex con ~= \"^abc\". No estudies esta función.",
+  "hint_es": "Recuerda cómo XQL hace coincidencias por patrón con comodines o regex."
+ },
+ {
+  "id": "Simulacro_03-Q36",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "'| fields' proyecta solo las columnas indicadas. 'select' es SQL, no XQL.",
+  "hint_es": "¿Qué etapa XQL limita columnas en vez de filas?"
+ },
+ {
+  "id": "Simulacro_03-Q40",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Instance Administrator es el rol con permisos completos (retención, licencias de almacenamiento, configuración global). Tema administrativo, poco peso.",
+  "hint_es": "Busca el rol predefinido con privilegios totales del tenant."
+ },
+ {
+  "id": "Simulacro_03-Q43",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "TRIVIAL",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Las demás opciones son absurdas. Un Suspicious suele llevar a ramas de enriquecimiento/escalado según la lógica del playbook.",
+  "hint_es": "La respuesta depende de cómo esté diseñado el playbook."
+ },
+ {
+  "id": "Simulacro_03-Q46",
+  "domain": 4,
+  "sub": "4.5",
+  "status": "TRIVIAL",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Un KPI único se muestra con un widget 'Single Value'. Dashboards no son foco del blueprint.",
+  "hint_es": "¿Qué widget muestra un solo número?"
+ },
+ {
+  "id": "Simulacro_03-Q48",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "La doc confirma okta_sso_raw; se normaliza además a xdr_data o saas_audit_logs según el evento.",
+  "hint_es": "Los datasets raw siguen el patrón <vendor>_<producto>_raw."
+ },
+ {
+  "id": "Simulacro_03-Q51",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Ninguna opción es correcta: Live Terminal 'Download Binary' permite archivos de hasta 200 MB (Retrieve files: 20 archivos/200 MB). Clave A inventada.",
+  "hint_es": "Recuerda el límite documentado de descarga de binarios desde Live Terminal."
+ },
+ {
+  "id": "Simulacro_03-Q55",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "BTP detecta cadenas de comportamiento sin firmas. Ojo: es un módulo del perfil Malware, no un 'perfil' propio.",
+  "hint_es": "Busca el motor basado en comportamiento, no en firmas ni en exploits."
+ },
+ {
+  "id": "Simulacro_04-Q01",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "La doc no documenta un límite de sesiones concurrentes por endpoint. Pregunta generada, no fiable para el examen.",
+  "hint_es": "Piensa en el control exclusivo de una consola remota sobre un host."
+ },
+ {
+  "id": "Simulacro_04-Q02",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "'| sort asc|desc campo' ordena resultados. 'order by' es SQL.",
+  "hint_es": "XQL usa una palabra corta distinta de la de SQL para ordenar."
+ },
+ {
+  "id": "Simulacro_04-Q03",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "XDM es un modelo unificado; los campos de red son xdm.source.*, xdm.target.* (no xdm.destination). D es la única opción de modelo de datos.",
+  "hint_es": "Diferencia un dataset raw de un modelo de datos normalizado."
+ },
+ {
+  "id": "Simulacro_04-Q04",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "El incident score no se deriva de la severidad: proviene de reglas de scoring (manual) o del SmartScore ML (0-100). No hay '0 = Informational'.",
+  "hint_es": "Pregúntate de dónde sale realmente el score de un incidente."
+ },
+ {
+  "id": "Simulacro_04-Q05",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Local Analysis (ML estático) evalúa el archivo en el agente sin conexión a WildFire. La redacción 'historical trends' es imprecisa.",
+  "hint_es": "¿Qué motor del agente funciona offline evaluando el propio archivo?"
+ },
+ {
+  "id": "Simulacro_04-Q06",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Doc: las alertas excluidas se ocultan y no entran en incidentes ni búsquedas (no se guardan). No existe acción 'Suppress'. Los eventos raw sí permanecen.",
+  "hint_es": "Distingue entre el evento raw ingerido y la alerta que se excluye."
+ },
+ {
+  "id": "Simulacro_04-Q08",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "En XSIAM el mapeo se hace con Parsing Rules + Data Model Rules (datos) o Classifiers/Mappers (alertas/incidentes). 'Classification Schema' no es un término real.",
+  "hint_es": "Piensa en qué reglas transforman campos del proveedor a campos estándar."
+ },
+ {
+  "id": "Simulacro_04-Q09",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "El aislamiento mantiene el canal con el tenant Cortex, por lo que Live Terminal sigue funcionando. Tip: isolation no corta la gestión.",
+  "hint_es": "¿Qué canal de comunicación conserva un endpoint aislado?"
+ },
+ {
+  "id": "Simulacro_04-Q10",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "'join' combina filas de dos datasets por un campo común (inner/left/right). 'union' apila filas.",
+  "hint_es": "Distingue combinar horizontalmente (por clave) de apilar filas."
+ },
+ {
+  "id": "Simulacro_04-Q11",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Los cambios de configuración (reglas, políticas) quedan en Management Audit Logs.",
+  "hint_es": "Los cambios administrativos se rastrean en un registro de auditoría."
+ },
+ {
+  "id": "Simulacro_04-Q13",
+  "domain": 3,
+  "sub": "3.3",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "En War Room/Playground los comandos y scripts se ejecutan con '!' (ej. !Print value=x).",
+  "hint_es": "Recuerda el prefijo de la CLI de la War Room."
+ },
+ {
+  "id": "Simulacro_04-Q14",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Los transformers manipulan datos en tareas, pero el mapeo a contexto depende de los outputs de la integración/Extend Context. C es la mejor opción.",
+  "hint_es": "¿Qué componente modifica el valor de una entrada antes de usarlo?"
+ },
+ {
+  "id": "Simulacro_04-Q15",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "FIXED",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Corregida a B. XSIAM solo tiene estados New, Under Investigation y Resolved-*. 'Escalated/Tier-3' y 'Pending' no existen.",
+  "hint_es": "Recuerda los tres estados base de un incidente en XSIAM."
+ },
+ {
+  "id": "Simulacro_04-Q16",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "El applet Files and Folders Collector de la Broker VM lee recursos compartidos Windows por SMB/CIFS. Tema de ingesta.",
+  "hint_es": "¿Qué protocolo nativo usan los recursos compartidos de Windows?"
+ },
+ {
+  "id": "Simulacro_04-Q17",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Los inputs de la tarea toman valores del contexto o de tareas previas. Distractores absurdos.",
+  "hint_es": "Un input alimenta a la tarea con datos ya existentes."
+ },
+ {
+  "id": "Simulacro_04-Q18",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Las tareas condicionales bifurcan el flujo según valores (p.ej. tipo de indicador).",
+  "hint_es": "¿Qué tipo de tarea tiene varias ramas de salida?"
+ },
+ {
+  "id": "Simulacro_04-Q19",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "En la causality view se destaca el proceso/nodo asociado a la alerta. 'Glowing red' es redacción inventada pero el concepto es correcto.",
+  "hint_es": "El nodo resaltado indica dónde se disparó la detección."
+ },
+ {
+  "id": "Simulacro_04-Q20",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "No se pudo verificar 'panw_xsiam_audit_raw' en la doc; los inicios de sesión de la consola se ven en Management Audit Logs. Verificar antes de estudiar.",
+  "hint_es": "Piensa en dónde se registran los logins y cambios de administradores."
+ },
+ {
+  "id": "Simulacro_04-Q21",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Al expirar, el indicador pasa a estado Expired y deja de usarse en detección/prevención; no 'revierte' exactamente el verdict. B es la menos mala.",
+  "hint_es": "Un indicador expirado deja de ser activo, no se borra ni bloquea nada."
+ },
+ {
+  "id": "Simulacro_04-Q22",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "No hay 'Enrichment Rules' en el pipeline de ingesta (hay Parsing y Data Model Rules). GeoIP se agrega automáticamente o con la etapa XQL iploc.",
+  "hint_es": "Recuerda qué tipos de reglas existen al ingerir y normalizar datos."
+ },
+ {
+  "id": "Simulacro_04-Q23",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Solo BTP es un motor de comportamiento en tiempo real; el resto son distractores obvios.",
+  "hint_es": "Busca el motor que observa comportamiento en ejecución."
+ },
+ {
+  "id": "Simulacro_04-Q24",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "En Live Terminal la acción real es 'Download Binary' (hasta 200 MB); en Action Center es 'Retrieve file'. 'Get File' no es el nombre real.",
+  "hint_es": "Recuerda el nombre de la acción en el File Explorer de Live Terminal."
+ },
+ {
+  "id": "Simulacro_04-Q26",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "'in (\"a\",\"b\")' compara contra una lista. 'contains' busca subcadenas.",
+  "hint_es": "¿Qué operador compara contra varios valores discretos?"
+ },
+ {
+  "id": "Simulacro_04-Q28",
+  "domain": 5,
+  "sub": "5.2",
+  "status": "FIXED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Corregida a D. Estados reales: Connected, Disconnected, Connection Lost (tras 30 días por defecto), Uninstalled, VDI Pending Login... 'Offline' no existe.",
+  "hint_es": "Distingue entre desconexión reciente y pérdida de conexión prolongada."
+ },
+ {
+  "id": "Simulacro_04-Q29",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "BTP detecta persistencia en registro, pero 'Local OS Hardening' es inventado y Ransomware/Exploit no aplican. D es la mejor opción.",
+  "hint_es": "Piensa en qué motor analiza secuencias de acciones como escrituras en registro."
+ },
+ {
+  "id": "Simulacro_04-Q30",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "TRIVIAL",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Marketplace distribuye content packs (playbooks, integraciones). Distractores inventados.",
+  "hint_es": "¿Dónde se instalan los content packs?"
+ },
+ {
+  "id": "Simulacro_04-Q31",
+  "domain": 6,
+  "sub": "6.6",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Cloud Identity Engine sincroniza directorio/identidades vía API nube a nube con XSIAM.",
+  "hint_es": "CIE es un servicio cloud, no un appliance on-prem."
+ },
+ {
+  "id": "Simulacro_04-Q32",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "El estado de integraciones se revisa en Settings (Data Sources/instancias, alertas de salud). 'System Health Dashboard' es plausible pero no exacto.",
+  "hint_es": "Busca la vista de salud/estado, no la de contenido ni respuesta."
+ },
+ {
+  "id": "Simulacro_04-Q33",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Layouts de incidentes e indicadores se exportan/importan en JSON. Bajo valor para el examen.",
+  "hint_es": "Formato de exportación estándar del contenido de layouts."
+ },
+ {
+  "id": "Simulacro_04-Q34",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "'| dedup campo' elimina filas duplicadas según los campos.",
+  "hint_es": "Etapa XQL que elimina duplicados."
+ },
+ {
+  "id": "Simulacro_04-Q36",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Los content packs offline se cargan como .zip.",
+  "hint_es": "Formato comprimido usado para packs."
+ },
+ {
+  "id": "Simulacro_04-Q37",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Alert Exclusion Rules ocultan alertas benignas conocidas (p.ej. escáneres) y no se agrupan en incidentes.",
+  "hint_es": "Busca la regla que hace que ciertas alertas no se muestren."
+ },
+ {
+  "id": "Simulacro_04-Q38",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "XQL no tiene regex_match: se usa el operador ~= o funciones regextract/regexcapture. No estudies este nombre.",
+  "hint_es": "Recuerda el operador XQL de coincidencia por regex."
+ },
+ {
+  "id": "Simulacro_04-Q39",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Las Correlation Rules (XQL, programadas o en tiempo real) correlacionan múltiples eventos/fuentes. BIOC evalúa eventos de endpoint individuales.",
+  "hint_es": "Multi-evento y multi-fuente apunta a correlación."
+ },
+ {
+  "id": "Simulacro_04-Q40",
+  "domain": 2,
+  "sub": "2.1",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "No existe 'Deduplication Engine' con ventana de 10 min. La consolidación real es alert grouping en incidentes (y deduplicación de alertas duplicadas).",
+  "hint_es": "Recuerda cómo XSIAM agrupa alertas relacionadas en un incidente."
+ },
+ {
+  "id": "Simulacro_04-Q41",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "La cadena de causalidad muestra la actividad del proceso, conexiones remotas y saltos a otros hosts.",
+  "hint_es": "¿Qué vista sigue la actividad de un proceso a lo largo del ataque?"
+ },
+ {
+  "id": "Simulacro_04-Q42",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "TRIVIAL",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "MTTA = tiempo hasta reconocer/asignar. Métrica genérica de SOC.",
+  "hint_es": "'Acknowledge' = tomar posesión."
+ },
+ {
+  "id": "Simulacro_04-Q43",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "len() devuelve la longitud de una cadena en XQL.",
+  "hint_es": "Nombre corto heredado de Python."
+ },
+ {
+  "id": "Simulacro_04-Q44",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "El ciclo de vida define expiración/estado de indicadores. Distractores absurdos.",
+  "hint_es": "Ciclo de vida = cuándo un indicador deja de ser válido."
+ },
+ {
+  "id": "Simulacro_04-Q45",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Las agregaciones requieren la etapa comp: '| comp count() by campo'.",
+  "hint_es": "Etapa XQL de cálculo/agregación."
+ },
+ {
+  "id": "Simulacro_04-Q46",
+  "domain": 4,
+  "sub": "4.5",
+  "status": "TRIVIAL",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Series temporales continuas = gráfico de línea. Fuera del foco del blueprint.",
+  "hint_es": "¿Qué gráfico muestra tendencia en el tiempo?"
+ },
+ {
+  "id": "Simulacro_04-Q47",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "El Work Plan del incidente muestra el playbook en ejecución con tareas completadas/pendientes/fallidas.",
+  "hint_es": "Vista del incidente con el diagrama del playbook."
+ },
+ {
+  "id": "Simulacro_04-Q48",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Las analíticas de ITDR/UEBA comparan usuarios con su peer group. Única opción de comportamiento.",
+  "hint_es": "Línea base y peer groups son analítica de identidad."
+ },
+ {
+  "id": "Simulacro_04-Q49",
+  "domain": 6,
+  "sub": "6.2",
+  "status": "TRIVIAL",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Malicious se muestra en rojo. Bajo valor.",
+  "hint_es": "Color de mayor peligro."
+ },
+ {
+  "id": "Simulacro_04-Q50",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Las integraciones de feed usan un intervalo de fetch (Feed Fetch Interval).",
+  "hint_es": "Parámetro de frecuencia de consulta del feed."
+ },
+ {
+  "id": "Simulacro_04-Q51",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Doc: mínimo estándar Broker VM 4 núcleos, 8 GB RAM, 512 GB disco; 8 núcleos para caché de instaladores/contenido. 'High-throughput' no está documentado.",
+  "hint_es": "Recuerda el mínimo documentado de la Broker VM estándar."
+ },
+ {
+  "id": "Simulacro_04-Q52",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "XSIAM no tiene resolución 'Benign'; lo equivalente es Resolved - Security Testing o Known Issue. Concepto correcto: actividad legítima esperada.",
+  "hint_es": "Diferencia actividad legítima esperada de una alerta falsa."
+ },
+ {
+  "id": "Simulacro_04-Q53",
+  "domain": 6,
+  "sub": "6.6",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Asset/Network discovery (incluido Pathfinder) identifica dispositivos sin agente en subredes.",
+  "hint_es": "Función que descubre activos no gestionados."
+ },
+ {
+  "id": "Simulacro_04-Q54",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "En XSIAM las instancias se configuran en Settings > Integrations tras instalar el pack, no en una pestaña del Marketplace. B es la mejor opción.",
+  "hint_es": "Una integración se usa al crear una instancia de ella."
+ },
+ {
+  "id": "Simulacro_05-Q01",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "'Output Mapping Expressions' no es un término real; los outputs vienen definidos por la integración y se amplían con 'Extend context' en la tarea.",
+  "hint_es": "Recuerda la opción avanzada de una tarea para guardar más datos en contexto."
+ },
+ {
+  "id": "Simulacro_05-Q02",
+  "domain": 1,
+  "sub": "1.1",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Las detecciones de anomalía por línea base (p.ej. gran volumen de subida) son Analytics/ABIOC, no correlaciones estáticas.",
+  "hint_es": "Línea base + anomalía = motor analítico."
+ },
+ {
+  "id": "Simulacro_05-Q03",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "El dataset real es msft_azure_ad_raw (auditoría: msft_azure_ad_audit_raw). 'azure_ad_raw' no existe; D es solo la más cercana.",
+  "hint_es": "Los datasets de Microsoft empiezan por el prefijo del vendor."
+ },
+ {
+  "id": "Simulacro_05-Q04",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Un sub-playbook en bucle 'For Each' ejecuta la secuencia por cada elemento de una lista.",
+  "hint_es": "Iterar sobre cada elemento de una lista."
+ },
+ {
+  "id": "Simulacro_05-Q05",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Alert Exclusion Rules evitan que alertas informativas conocidas generen ruido en incidentes.",
+  "hint_es": "¿Qué regla hace que alertas no se muestren ni agrupen?"
+ },
+ {
+  "id": "Simulacro_05-Q06",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "SmartScore (ML) usa escala 0-100; el score por reglas de scoring suma puntos y no tiene ese tope claro. B es la mejor opción.",
+  "hint_es": "Recuerda la escala del SmartScore."
+ },
+ {
+  "id": "Simulacro_05-Q07",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "TRIVIAL",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Live Terminal: consola remota (procesos, archivos, CMD, Python).",
+  "hint_es": "Herramienta interactiva remota sobre el agente."
+ },
+ {
+  "id": "Simulacro_05-Q08",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "TRIVIAL",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Las correlation rules se definen en XQL. Pregunta obvia.",
+  "hint_es": "El lenguaje nativo de consultas de Cortex."
+ },
+ {
+  "id": "Simulacro_05-Q09",
+  "domain": 1,
+  "sub": "1.3",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Las Incident Scoring Rules suman puntos según atributos (usuario VIP, activo crítico) para priorizar. Ajustan score, no la severidad de alertas.",
+  "hint_es": "Priorización personalizada basada en atributos."
+ },
+ {
+  "id": "Simulacro_05-Q10",
+  "domain": 6,
+  "sub": "6.6",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "El descubrimiento de dispositivos no gestionados es Asset Discovery/Pathfinder; mezclarlo con ITDR es incorrecto. C es la mejor opción.",
+  "hint_es": "Separa descubrimiento de activos de analítica de identidad."
+ },
+ {
+  "id": "Simulacro_05-Q11",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "BTP vigila en el agente comportamientos en memoria/APIs para detectar inyecciones.",
+  "hint_es": "Motor local de comportamiento en ejecución."
+ },
+ {
+  "id": "Simulacro_05-Q12",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Agent Tamper Protection (perfil Agent Settings) impide detener servicios o modificar archivos/registro del agente.",
+  "hint_es": "Protección del propio agente contra manipulación."
+ },
+ {
+  "id": "Simulacro_05-Q13",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Las Correlation Rules generan alertas cuando varios eventos/técnicas coinciden en una ventana temporal.",
+  "hint_es": "Secuencia de eventos en ventana temporal."
+ },
+ {
+  "id": "Simulacro_05-Q14",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "La Broker VM recibe eventos Windows con el applet Windows Event Collector vía WEF. Winlogbeat se usa con el XDR Collector, no con la Broker VM.",
+  "hint_es": "¿Qué mecanismo nativo de Windows reenvía eventos a un colector?"
+ },
+ {
+  "id": "Simulacro_05-Q15",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "to_timestamp(epoch, \"SECONDS\") convierte epoch a timestamp legible; format_timestamp solo formatea un timestamp existente. Se combinan.",
+  "hint_es": "Separa convertir un tipo de dato de darle formato de texto."
+ },
+ {
+  "id": "Simulacro_05-Q16",
+  "domain": 4,
+  "sub": "4.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "XDM normaliza autenticación de varios proveedores (xdm.auth.*, xdm.source.user.*). Es un modelo unificado, no 'modelos' separados.",
+  "hint_es": "Diferencia datos raw de datos normalizados."
+ },
+ {
+  "id": "Simulacro_05-Q17",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Syslog de terceros llega a la Broker VM con el applet Syslog Collector y luego se parsea en el tenant.",
+  "hint_es": "¿Qué componente on-prem recibe syslog?"
+ },
+ {
+  "id": "Simulacro_05-Q18",
+  "domain": 6,
+  "sub": "6.2",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Escala DBot: 0 Unknown, 1 Good/Benign, 2 Suspicious, 3 Bad. Benign es 1, no '0 a 1'. B es la más cercana.",
+  "hint_es": "Recuerda la escala DBotScore de 0 a 3."
+ },
+ {
+  "id": "Simulacro_05-Q19",
+  "domain": 2,
+  "sub": "2.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Merge Incidents combina incidentes en uno con sus alertas y artefactos.",
+  "hint_es": "Acción manual para unir incidentes."
+ },
+ {
+  "id": "Simulacro_05-Q20",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "La War Room centraliza notas, chat, historial y comandos CLI del incidente.",
+  "hint_es": "Sala colaborativa del incidente."
+ },
+ {
+  "id": "Simulacro_05-Q21",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "La Broker VM es el intermediario on-prem: recolección (syslog, NetFlow, DB, archivos), proxy y caché.",
+  "hint_es": "Rol de puente entre red local y nube."
+ },
+ {
+  "id": "Simulacro_05-Q22",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Desde creación hasta cierre puede ser MTTR (resolve) o MTTC (close); ambas defendibles. Métrica genérica, no del blueprint.",
+  "hint_es": "Fíjate en si mide hasta respuesta o hasta cierre formal."
+ },
+ {
+  "id": "Simulacro_05-Q23",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "TRIVIAL",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Marketplace es el repositorio de content packs.",
+  "hint_es": "Tienda de contenido de Cortex."
+ },
+ {
+  "id": "Simulacro_05-Q24",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Por defecto aplica a alertas futuras, pero la doc permite aplicarla también a históricas (se muestran en gris, no se borran). D es la mejor opción.",
+  "hint_es": "Las exclusiones no borran datos; piensa en el alcance temporal por defecto."
+ }
+]

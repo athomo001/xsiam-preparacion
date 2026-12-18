@@ -1,0 +1,735 @@
+[
+ {
+  "id": "N4-001",
+  "domain": 4,
+  "sub": "4.4",
+  "difficulty": 3,
+  "qES": "Un analista corre las dos queries del exhibit en un tenant con la sensibilidad de mayúsculas por defecto (no se modificó). Los eventos de proceso registran el nombre de imagen como \"powershell.exe\" (minúsculas). ¿Qué resultado obtiene?",
+  "qEN": "An analyst runs the two queries in the exhibit on a tenant that uses the default XQL case-sensitivity setting. The process events record the image name as \"powershell.exe\" (lowercase). Which result does the analyst get?",
+  "exhibit": "Query 1:\ndataset = xdr_data\n| filter event_type = ENUM.PROCESS\n| filter action_process_image_name = \"POWERSHELL.EXE\"\n\nQuery 2:\ndataset = xdr_data\n| filter event_type = ENUM.PROCESS\n| filter action_process_image_name ~= \"POWERSHELL\\.EXE\"",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Both queries return the powershell.exe events."
+   },
+   {
+    "letter": "B",
+    "text": "Only Query 1 returns the powershell.exe events."
+   },
+   {
+    "letter": "C",
+    "text": "Only Query 2 returns the powershell.exe events."
+   },
+   {
+    "letter": "D",
+    "text": "Neither query returns them unless config case_sensitive = false is added at the beginning."
+   }
+  ],
+  "optionsES": {
+   "A": "Ambas queries devuelven los eventos de powershell.exe.",
+   "B": "Solo la Query 1 devuelve los eventos de powershell.exe.",
+   "C": "Solo la Query 2 devuelve los eventos de powershell.exe.",
+   "D": "Ninguna los devuelve a menos que se agregue config case_sensitive = false al inicio."
+  },
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: la Query 2 usa ~= (regex RE2), que distingue mayúsculas; \"POWERSHELL\\.EXE\" no calza con \"powershell.exe\".",
+   "B": "Correcta: '=' compara sin distinguir mayúsculas por defecto (case_sensitive = false), pero la regex de ~= sí distingue mayúsculas.",
+   "C": "Incorrecta: es al revés; el '=' es insensible a mayúsculas por defecto y la regex es la que falla por mayúsculas.",
+   "D": "Incorrecta: case_sensitive = false ya es el valor por defecto en XSIAM; la Query 1 funciona sin agregarlo."
+  },
+  "expES": "En XQL las comparaciones de valores son case-insensitive por defecto (config case_sensitive = false), así que \"POWERSHELL.EXE\" = \"powershell.exe\" calza. El operador ~= usa expresiones regulares RE2, que distinguen mayúsculas: para una regex insensible hay que anteponer (?i) al patrón, p.ej. ~= \"(?i)powershell\\.exe\".",
+  "hint": "Compara cómo trata las mayúsculas el operador '=' versus una expresión regular.",
+  "note": "Default XQL = insensible a mayúsculas; regex (~=, regextract, wildcard_match) = sensible. Usa (?i) al inicio del patrón para ignorar mayúsculas.",
+  "ref": "02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §8.3.6.1 case_sensitive; https://cortex-docs.paloaltonetworks.com/cortex-xdr-3.x/cortex-xdr-3.x-documentation/cortex-xdr-xql/functions/regexcapture (RE2, (?i))"
+ },
+ {
+  "id": "N4-002",
+  "domain": 4,
+  "sub": "4.3",
+  "difficulty": 1,
+  "qES": "Un analista ejecuta la query del exhibit para ver las IP remotas más contactadas. ¿Qué describe mejor la tabla de resultados?",
+  "qEN": "An analyst runs the query in the exhibit to see the most contacted remote IP addresses. Which option best describes the results table?",
+  "exhibit": "dataset = xdr_data\n| filter event_type = ENUM.NETWORK and action_remote_ip != null\n| top 5 action_remote_ip",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Up to 10 rows with the columns ACTION_REMOTE_IP and COUNT."
+   },
+   {
+    "letter": "B",
+    "text": "Exactly 5 rows with all xdr_data fields plus a COUNT column."
+   },
+   {
+    "letter": "C",
+    "text": "Up to 5 rows with the columns ACTION_REMOTE_IP, TOP_COUNT and TOP_PERCENT, using approximate counts."
+   },
+   {
+    "letter": "D",
+    "text": "Up to 5 rows with the columns ACTION_REMOTE_IP and COUNT_ACTION_REMOTE_IP, using exact counts."
+   }
+  ],
+  "optionsES": {
+   "A": "Hasta 10 filas con las columnas ACTION_REMOTE_IP y COUNT.",
+   "B": "Exactamente 5 filas con todos los campos de xdr_data más una columna COUNT.",
+   "C": "Hasta 5 filas con las columnas ACTION_REMOTE_IP, TOP_COUNT y TOP_PERCENT, con conteos aproximados.",
+   "D": "Hasta 5 filas con las columnas ACTION_REMOTE_IP y COUNT_ACTION_REMOTE_IP, con conteos exactos."
+  },
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: 10 es el valor por defecto solo si no se indica número; aquí se pidió 5. Además las columnas son TOP_COUNT y TOP_PERCENT.",
+   "B": "Incorrecta: top devuelve solo el campo evaluado más TOP_COUNT y TOP_PERCENT, no todos los campos del dataset.",
+   "C": "Correcta: top <n> <campo> devuelve hasta n valores con TOP_COUNT (conteo aproximado) y TOP_PERCENT.",
+   "D": "Incorrecta: esos nombres solo aparecen si se renombran con top_count as ...; y top entrega conteos aproximados, no exactos."
+  },
+  "expES": "El stage top devuelve el conteo aproximado de los valores más frecuentes de un campo y su porcentaje. Las columnas por defecto se llaman TOP_COUNT y TOP_PERCENT (se pueden renombrar con top_count as <col>, top_percent as <col>). Si no se indica número, devuelve hasta 10 elementos. Para conteos exactos se usa comp count() by <campo> | sort desc | limit.",
+  "hint": "Piensa en los nombres de columna que genera este stage y en si su conteo es exacto o aproximado.",
+  "note": "top = rápido y aproximado (TOP_COUNT/TOP_PERCENT, default 10). comp count() = exacto. Recuerda ambas columnas.",
+  "ref": "02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §8.3.18 top (Cortex XQL stage reference)"
+ },
+ {
+  "id": "N4-003",
+  "domain": 4,
+  "sub": "4.4",
+  "difficulty": 1,
+  "qES": "Un analista quiere limpiar la tabla de resultados de una query sobre xdr_data. ¿Cuáles DOS afirmaciones sobre el stage fields son correctas? (Elige dos.)",
+  "qEN": "An analyst wants to clean up the results table of an xdr_data query. Which two statements about the fields stage are correct? (Choose two.)",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "fields - action_file_md5 removes that field from the result set."
+   },
+   {
+    "letter": "B",
+    "text": "fields - _time removes the timestamp column from the result set."
+   },
+   {
+    "letter": "C",
+    "text": "After fields action_country as ac, later stages can still refer to the field as action_country."
+   },
+   {
+    "letter": "D",
+    "text": "After a fields stage, later stages can still filter on any field of the dataset, even if it was not listed."
+   },
+   {
+    "letter": "E",
+    "text": "fields event_* returns all fields whose names start with event_."
+   }
+  ],
+  "optionsES": {
+   "A": "fields - action_file_md5 elimina ese campo del result set.",
+   "B": "fields - _time elimina la columna de timestamp del result set.",
+   "C": "Tras fields action_country as ac, los stages siguientes aún pueden referirse al campo como action_country.",
+   "D": "Tras un stage fields, los stages siguientes aún pueden filtrar por cualquier campo del dataset, aunque no se haya listado.",
+   "E": "fields event_* devuelve todos los campos cuyo nombre empieza con event_."
+  },
+  "answer": [
+   "A",
+   "E"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Correcta: el signo menos (-) en fields excluye ese campo del result set.",
+   "B": "Incorrecta: _time es un campo de sistema que no se puede excluir; siempre se muestra.",
+   "C": "Incorrecta: si usas 'as', los stages siguientes deben usar el alias (ac).",
+   "D": "Incorrecta: tras fields, los stages siguientes solo operan sobre los campos declarados en ese stage.",
+   "E": "Correcta: fields admite comodín (*) para incluir todos los campos que calzan con el patrón."
+  },
+  "expES": "fields declara qué campos se devuelven: admite comodín (fields event_*), exclusión con '-' (fields - event_type) y alias con 'as'. Si se usa alias, los stages posteriores deben usar el alias, y solo pueden operar sobre los campos declarados. Campos de sistema como _time, _insert_time, _raw_log, _product o _vendor no se pueden excluir.",
+  "hint": "Recuerda qué hace el signo menos, los comodines y los alias, y qué campos de sistema son 'intocables'.",
+  "note": "fields - x excluye; fields x as y obliga a usar y después; _time y otros campos de sistema siempre se muestran.",
+  "ref": "02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §8.3.8 fields (Cortex XQL stage reference)"
+ },
+ {
+  "id": "N4-004",
+  "domain": 4,
+  "sub": "4.3",
+  "difficulty": 3,
+  "qES": "Un analista cruza eventos de proceso con un lookup dataset de hosts VIP (vip_hosts) usando la query del exhibit. Ambos result sets contienen un campo llamado team. ¿Cuáles DOS afirmaciones describen el resultado? (Elige dos.)",
+  "qEN": "An analyst correlates process events with a lookup dataset of VIP hosts (vip_hosts) by using the query in the exhibit. Both result sets contain a field named team. Which two statements describe the output? (Choose two.)",
+  "exhibit": "dataset = xdr_data\n| filter event_type = ENUM.PROCESS\n| alter team = \"unassigned\"\n| fields agent_hostname, actor_process_image_name, team\n| join (dataset = vip_hosts | fields hostname, team) as vip\n    vip.hostname = agent_hostname",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Process events whose agent_hostname has no match in vip_hosts are returned with a null team value."
+   },
+   {
+    "letter": "B",
+    "text": "Only process events whose agent_hostname matches a hostname in vip_hosts are returned."
+   },
+   {
+    "letter": "C",
+    "text": "The team column keeps the value \"unassigned\" because the parent query wins column conflicts."
+   },
+   {
+    "letter": "D",
+    "text": "The team column shows the value that comes from vip_hosts."
+   },
+   {
+    "letter": "E",
+    "text": "Both team columns are kept, and the one from vip_hosts is renamed team_joined_10."
+   }
+  ],
+  "optionsES": {
+   "A": "Los eventos cuyo agent_hostname no calza en vip_hosts se devuelven con team en null.",
+   "B": "Solo se devuelven los eventos cuyo agent_hostname calza con un hostname de vip_hosts.",
+   "C": "La columna team mantiene \"unassigned\" porque la query padre gana los conflictos de columnas.",
+   "D": "La columna team muestra el valor que viene de vip_hosts.",
+   "E": "Se mantienen ambas columnas team y la de vip_hosts se renombra team_joined_10."
+  },
+  "answer": [
+   "B",
+   "D"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Incorrecta: eso sería type = left. Sin type, join es inner y descarta los registros sin coincidencia.",
+   "B": "Correcta: el tipo por defecto de join es inner; solo quedan los registros en común entre ambas queries.",
+   "C": "Incorrecta: eso ocurriría con conflict_strategy = left; el valor por defecto es right.",
+   "D": "Correcta: conflict_strategy por defecto es right, así que en un conflicto se usa la columna de la query del join.",
+   "E": "Incorrecta: el sufijo _joined_10 solo aparece con conflict_strategy = both."
+  },
+  "expES": "Sintaxis: join conflict_strategy = both|left|right type = inner|left|right (<query>) as <alias> <condición>. Sin parámetros, type = inner (solo registros en común) y conflict_strategy = right (si hay columnas con el mismo nombre, gana la de la query interna del join). Con both se conservan ambas y la del join recibe el sufijo _joined_10, _joined_11, etc.",
+  "hint": "Identifica los valores por defecto de type y de conflict_strategy en join.",
+  "note": "join default: type = inner, conflict_strategy = right. left = conserva todo el padre; both = sufijo _joined_10.",
+  "ref": "02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §8.3.12 join (parámetros conflict_strategy y type)"
+ },
+ {
+  "id": "N4-005",
+  "domain": 4,
+  "sub": "4.3",
+  "difficulty": 2,
+  "qES": "Durante una cacería de exfiltración, un analista filtró todos los eventos de proceso de rclone.exe. Necesita, para cada usuario (actor_primary_username), el registro COMPLETO de la PRIMERA vez que lo ejecutó. ¿Qué stage debe agregar?",
+  "qEN": "During an exfiltration hunt, an analyst filtered all rclone.exe process events. For each user (actor_primary_username), the analyst needs the complete record of the FIRST time that user ran the tool. Which stage should the analyst append?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "| comp min(_time) by actor_primary_username"
+   },
+   {
+    "letter": "B",
+    "text": "| dedup actor_primary_username by desc _time"
+   },
+   {
+    "letter": "C",
+    "text": "| top 1 actor_primary_username"
+   },
+   {
+    "letter": "D",
+    "text": "| dedup actor_primary_username by asc _time"
+   }
+  ],
+  "optionsES": {
+   "A": "| comp min(_time) by actor_primary_username",
+   "B": "| dedup actor_primary_username by desc _time",
+   "C": "| top 1 actor_primary_username",
+   "D": "| dedup actor_primary_username by asc _time"
+  },
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: comp agrega y solo devuelve el valor calculado y los campos del by; pierde el resto del registro.",
+   "B": "Incorrecta: by desc _time conserva la ÚLTIMA ocurrencia de cada usuario, no la primera.",
+   "C": "Incorrecta: top devuelve el valor más frecuente con TOP_COUNT/TOP_PERCENT, no un registro por usuario.",
+   "D": "Correcta: dedup elimina duplicados por usuario y by asc _time conserva el registro cronológicamente primero."
+  },
+  "expES": "dedup <campo> by asc|desc <campo> elimina registros con valores repetidos y el by decide qué registro se conserva: asc _time = primera ocurrencia, desc _time = última. A diferencia de comp, dedup mantiene el registro completo (comando, host, hash), útil para ver el 'primer avistamiento' de cada usuario.",
+  "hint": "Necesitas un registro completo por usuario, no un agregado; fíjate además en el orden cronológico.",
+  "note": "XQL no tiene 'distinct': usa dedup. by asc _time = primero; by desc _time = último. comp = agregados sin el resto de columnas.",
+  "ref": "02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §8.3.7 dedup (ejemplos by asc/desc _time)"
+ },
+ {
+  "id": "N4-006",
+  "domain": 4,
+  "sub": "4.3",
+  "difficulty": 3,
+  "qES": "Un dataset de enriquecimiento tiene el campo ip_list, que contiene un ARRAY de direcciones IPv4 por registro. El analista necesita el país de cada IP para filtrar las conexiones a países inusuales. ¿Qué secuencia de stages debe usar?",
+  "qEN": "An enrichment dataset has a field named ip_list that contains an ARRAY of IPv4 addresses in each record. The analyst needs the country of every IP address to filter connections to unusual countries. Which stage sequence should the analyst use?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "| arrayexpand ip_list | iploc ip_list"
+   },
+   {
+    "letter": "B",
+    "text": "| iploc ip_list | arrayexpand ip_list"
+   },
+   {
+    "letter": "C",
+    "text": "| dedup ip_list | iploc ip_list"
+   },
+   {
+    "letter": "D",
+    "text": "| bin ip_list bins = 10 | iploc ip_list"
+   }
+  ],
+  "optionsES": {
+   "A": "| arrayexpand ip_list | iploc ip_list",
+   "B": "| iploc ip_list | arrayexpand ip_list",
+   "C": "| dedup ip_list | iploc ip_list",
+   "D": "| bin ip_list bins = 10 | iploc ip_list"
+  },
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Correcta: arrayexpand crea un registro por cada IP del array y luego iploc agrega LOC_COUNTRY, LOC_CITY, etc. a cada fila.",
+   "B": "Incorrecta: iploc solo funciona sobre campos con números o strings; aplicado al array antes de expandirlo no geolocaliza cada IP.",
+   "C": "Incorrecta: dedup quita registros duplicados pero no separa los elementos del array en filas.",
+   "D": "Incorrecta: bin agrupa números o fechas en rangos; no expande arrays ni sirve para IPs."
+  },
+  "expES": "arrayexpand <campo_array> [limit n] genera un registro por cada elemento del array. Recién entonces el campo tiene un valor simple por fila y iploc puede asociarle los atributos de geolocalización (LOC_COUNTRY, LOC_CITY, LOC_ASN, LOC_LATLON...). La documentación indica que iploc solo trabaja con campos numéricos o string y recomienda filtrar antes para mejorar el rendimiento.",
+  "hint": "Primero hay que lograr un valor por fila; recién después se puede geolocalizar.",
+  "note": "arrayexpand = un array → varias filas. iploc = agrega columnas LOC_* (país, ciudad, ASN). El orden importa.",
+  "ref": "02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §8.3.2 arrayexpand y §8.3.11 iploc"
+ },
+ {
+  "id": "N4-007",
+  "domain": 4,
+  "sub": "4.3",
+  "difficulty": 1,
+  "qES": "Un analista quiere consultar las conexiones de red ya unidas (stitched) que combinan telemetría del agente XDR y de los firewalls en una sola historia. ¿Qué fuente de query debe usar?",
+  "qEN": "An analyst wants to query network connections that are already stitched, combining XDR agent and firewall telemetry into a single story. Which query source should the analyst use?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "dataset = panw_ngfw_traffic_raw"
+   },
+   {
+    "letter": "B",
+    "text": "cold_dataset = network_story"
+   },
+   {
+    "letter": "C",
+    "text": "preset = network_story"
+   },
+   {
+    "letter": "D",
+    "text": "datamodel dataset = network_story"
+   }
+  ],
+  "optionsES": {
+   "A": "dataset = panw_ngfw_traffic_raw",
+   "B": "cold_dataset = network_story",
+   "C": "preset = network_story",
+   "D": "datamodel dataset = network_story"
+  },
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: panw_ngfw_traffic_raw contiene solo los logs de tráfico crudos del NGFW, sin unir con la telemetría del endpoint.",
+   "B": "Incorrecta: network_story no es un dataset; es un preset de xdr_data. cold_dataset se usa para datos en cold storage.",
+   "C": "Correcta: network_story es el preset de xdr_data diseñado para los datos de red stitched (historias de conexión).",
+   "D": "Incorrecta: datamodel dataset apunta a datasets mapeados a XDM; network_story es un preset, no un dataset."
+  },
+  "expES": "XSIAM une (data stitching) la telemetría de distintas fuentes sobre el mismo evento en 'stories'. Para los datos stitched se consulta el dataset xdr_data o un preset diseñado para ello, como network_story (conexiones de red) o authentication_story (autenticaciones). Los datasets *_raw contienen los logs de cada proveedor sin unir.",
+  "hint": "Las 'historias' stitched se exponen como colecciones predefinidas dentro de xdr_data.",
+  "note": "Presets clave: network_story (red) y authentication_story (autenticación), ambos sobre xdr_data. Se consultan con 'preset ='.",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md (NGFW / Strata Logging Service: 'For stitched raw data, use the xdr_data dataset or any preset ... such as network_story')"
+ },
+ {
+  "id": "N4-008",
+  "domain": 4,
+  "sub": "4.4",
+  "difficulty": 2,
+  "qES": "Un analista tiene una query que filtra los inicios de sesión fallidos de las últimas 24 horas y quiere un gráfico de columnas con la cantidad de fallos POR HORA. ¿Qué debe agregar al final de la query?",
+  "qEN": "An analyst has a query that filters failed logons from the last 24 hours and wants a column chart that shows the number of failures PER HOUR. What should the analyst append to the query?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "| bin _time bins = 1H | comp count() by _time"
+   },
+   {
+    "letter": "B",
+    "text": "| bin _time span = 1H | comp count() as failures by _time"
+   },
+   {
+    "letter": "C",
+    "text": "| top 24 _time"
+   },
+   {
+    "letter": "D",
+    "text": "| dedup _time by asc _time | comp count() by _time"
+   }
+  ],
+  "optionsES": {
+   "A": "| bin _time bins = 1H | comp count() by _time",
+   "B": "| bin _time span = 1H | comp count() as failures by _time",
+   "C": "| top 24 _time",
+   "D": "| dedup _time by asc _time | comp count() by _time"
+  },
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: bins = <número> agrupa por cantidad sobre un campo numérico; para intervalos de tiempo se usa span = <tiempo>.",
+   "B": "Correcta: bin ... span = 1H agrupa _time en intervalos de una hora y comp count() cuenta los eventos de cada intervalo.",
+   "C": "Incorrecta: top devuelve los valores de _time más frecuentes, no buckets por hora; los timestamps casi nunca se repiten.",
+   "D": "Incorrecta: dedup sobre _time solo elimina timestamps repetidos; no crea intervalos horarios."
+  },
+  "expES": "bin tiene dos formas: por cantidad (bin <campo numérico> bins = <n>) y por tiempo (bin <campo fecha> span = <tiempo> [timeshift, timezone]), con sufijos como M, H, D, W. El caso típico es el timechart: bin _time span = 1H | comp count() by _time, y luego se visualiza en el Chart Editor o con view graph.",
+  "hint": "Hay dos modos de agrupar con este stage: por cantidad o por intervalo de tiempo.",
+  "note": "Timechart en XQL: bin _time span = 1H | comp count() by _time. bins = cantidad; span = tiempo.",
+  "ref": "02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §8.3.3 bin y §8.3.5 comp"
+ },
+ {
+  "id": "N4-009",
+  "domain": 4,
+  "sub": "4.1",
+  "difficulty": 3,
+  "qES": "Un analista ejecuta la query XDM del exhibit. El dataset microsoft_windows_raw NO tiene una Data Model Rule que mapee xdm.source.location.country. ¿Cuáles DOS afirmaciones describen el resultado? (Elige dos.)",
+  "qEN": "An analyst runs the XDM query in the exhibit. The microsoft_windows_raw dataset does NOT have a Data Model Rule that maps xdm.source.location.country. Which two statements describe the output? (Choose two.)",
+  "exhibit": "datamodel dataset in (okta_sso_raw, microsoft_windows_raw)\n| filter xdm.source.user.username = \"jdoe\"\n| fields xdm.source.user.username, xdm.source.ipv4,\n         xdm.source.location.country",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The query fails because microsoft_windows_raw does not map one of the requested fields."
+   },
+   {
+    "letter": "B",
+    "text": "The xdm_core fieldset is returned in addition to the three listed fields."
+   },
+   {
+    "letter": "C",
+    "text": "For rows from microsoft_windows_raw, xdm.source.location.country is NULL."
+   },
+   {
+    "letter": "D",
+    "text": "The raw vendor fields of both datasets are also returned."
+   },
+   {
+    "letter": "E",
+    "text": "The _time system field is added to the results automatically."
+   }
+  ],
+  "optionsES": {
+   "A": "La query falla porque microsoft_windows_raw no mapea uno de los campos pedidos.",
+   "B": "Se devuelve el fieldset xdm_core además de los tres campos listados.",
+   "C": "En las filas de microsoft_windows_raw, xdm.source.location.country aparece como NULL.",
+   "D": "También se devuelven los campos crudos del proveedor de ambos datasets.",
+   "E": "El campo de sistema _time se agrega automáticamente a los resultados."
+  },
+  "answer": [
+   "C",
+   "E"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Incorrecta: un campo xdm no mapeado no genera error; simplemente se trata como NULL.",
+   "B": "Incorrecta: xdm_core se devuelve solo cuando NO se indican campos; aquí se listan campos exactos.",
+   "C": "Correcta: los campos xdm sin mapear desde un dataset (por Data Model Rule) se tratan como NULL.",
+   "D": "Incorrecta: en una query datamodel se devuelven campos XDM; los campos de sistema de todos los datasets aplican a queries de dataset.",
+   "E": "Correcta: _time se agrega por defecto a toda query de data model, salvo que contenga un stage comp."
+  },
+  "expES": "Reglas de resultados en queries XDM: si fields lista campos, se devuelven exactamente esos; si no hay campos, se devuelve el fieldset xdm_core. Los campos xdm no mapeados por una Data Model Rule se tratan como NULL. _time se agrega a toda query de data model excepto cuando hay comp. Por eso puedes consultar varias fuentes con un mismo esquema sin errores.",
+  "hint": "Recuerda qué pasa con un campo xdm no mapeado y qué campo de sistema se agrega solo.",
+  "note": "XDM: sin fields → xdm_core; campo no mapeado → NULL; _time se agrega salvo con comp.",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.3.1.3 Expected Results when Querying Fields"
+ },
+ {
+  "id": "N4-010",
+  "domain": 4,
+  "sub": "4.2",
+  "difficulty": 2,
+  "qES": "Un analista quiere encontrar, en todas las fuentes de firewall mapeadas a XDM, las conexiones RDP ENTRANTES hacia el servidor 10.1.1.5 (puerto 3389). La query comienza con datamodel dataset in (<datasets de firewall>). ¿Qué filtro debe usar?",
+  "qEN": "An analyst wants to find, across all firewall sources mapped to XDM, INBOUND RDP connections to the server 10.1.1.5 (port 3389). The query starts with datamodel dataset in (<firewall datasets>). Which filter should the analyst use?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "| filter xdm.source.ipv4 = \"10.1.1.5\" and xdm.source.port = 3389"
+   },
+   {
+    "letter": "B",
+    "text": "| filter action_remote_ip = \"10.1.1.5\" and action_remote_port = 3389"
+   },
+   {
+    "letter": "C",
+    "text": "| filter xdm.target.ipv4 = \"10.1.1.5\" and xdm.network.ip_protocol = 3389"
+   },
+   {
+    "letter": "D",
+    "text": "| filter xdm.target.ipv4 = \"10.1.1.5\" and xdm.target.port = 3389"
+   }
+  ],
+  "optionsES": {
+   "A": "| filter xdm.source.ipv4 = \"10.1.1.5\" and xdm.source.port = 3389",
+   "B": "| filter action_remote_ip = \"10.1.1.5\" and action_remote_port = 3389",
+   "C": "| filter xdm.target.ipv4 = \"10.1.1.5\" and xdm.network.ip_protocol = 3389",
+   "D": "| filter xdm.target.ipv4 = \"10.1.1.5\" and xdm.target.port = 3389"
+  },
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: source describe el origen de la conexión; el servidor que recibe RDP es el destino (target).",
+   "B": "Incorrecta: action_remote_ip/port son campos de xdr_data, no campos XDM; no sirven en una query datamodel.",
+   "C": "Incorrecta: xdm.network.ip_protocol es un enum de protocolo (TCP/UDP...), no el puerto de destino.",
+   "D": "Correcta: en XDM el destino se modela en el contexto target: xdm.target.ipv4 y xdm.target.port."
+  },
+  "expES": "Los campos XDM siguen el formato xdm.<context>.[<compound>].<field>. Los contextos source y target representan origen y destino del evento (p.ej. xdm.source.ipv4, xdm.target.port); xdm.network.* describe la conexión (ip_protocol es un enum como XDM_CONST.IP_PROTOCOL_TCP). Así, una sola query normalizada cubre todos los firewalls mapeados.",
+  "hint": "Piensa en qué lado de la conexión está el servidor que recibe el RDP.",
+  "note": "XDM: source = quien inicia, target = quien recibe. Para tráfico entrante a un servidor, filtra xdm.target.*.",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §10.3.2.3 Field Structure (xdm.<context>.[<compound>].<field>, ENUM ip_protocol); Cortex XSIAM Data Model Schema"
+ },
+ {
+  "id": "N4-011",
+  "domain": 4,
+  "sub": "4.4",
+  "difficulty": 2,
+  "qES": "Un auditor pide la actividad de procesos del host FIN-WS-07 de hace 14 meses. La retención en hot storage del tenant ya expiró para ese período, pero la organización tiene licencia de cold storage que lo cubre. ¿Qué query debe ejecutar el analista?",
+  "qEN": "An auditor requests process activity for host FIN-WS-07 from 14 months ago. The tenant's hot storage retention has already expired for that period, but the organization has a cold storage license that covers it. Which query should the analyst run?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "cold_dataset = xdr_data | filter agent_hostname = \"FIN-WS-07\""
+   },
+   {
+    "letter": "B",
+    "text": "dataset = xdr_data | filter agent_hostname = \"FIN-WS-07\" (with a custom 14-month time range)"
+   },
+   {
+    "letter": "C",
+    "text": "config timeframe = 14MO | dataset = xdr_data | filter agent_hostname = \"FIN-WS-07\""
+   },
+   {
+    "letter": "D",
+    "text": "datamodel dataset = xdr_data | filter xdm.source.host.hostname = \"FIN-WS-07\""
+   }
+  ],
+  "optionsES": {
+   "A": "cold_dataset = xdr_data | filter agent_hostname = \"FIN-WS-07\"",
+   "B": "dataset = xdr_data | filter agent_hostname = \"FIN-WS-07\" (con un rango de tiempo personalizado de 14 meses)",
+   "C": "config timeframe = 14MO | dataset = xdr_data | filter agent_hostname = \"FIN-WS-07\"",
+   "D": "datamodel dataset = xdr_data | filter xdm.source.host.hostname = \"FIN-WS-07\""
+  },
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Correcta: las queries a cold storage usan el formato cold_dataset = <dataset>; ese dato ya no está en hot storage.",
+   "B": "Incorrecta: dataset = consulta hot storage (default); ampliar el rango no recupera datos ya purgados de hot.",
+   "C": "Incorrecta: config timeframe solo ajusta la ventana de tiempo; la query sigue apuntando a hot storage.",
+   "D": "Incorrecta: datamodel consulta los datasets mapeados a XDM en hot storage; no accede a cold storage."
+  },
+  "expES": "Hot storage es el almacenamiento totalmente consultable (dataset = <nombre>, opción por defecto). Cold storage es más barato, para cumplimiento de largo plazo, con búsqueda limitada; se consulta con cold_dataset = <nombre> (o cold_dataset = archive_<nombre> para históricos importados) y consume compute units. La data en cold solo es accesible cuando expira la retención hot. Se pueden combinar hot y cold en una misma query.",
+  "hint": "La sintaxis para leer datos de largo plazo cambia la palabra con que se declara la fuente.",
+  "note": "dataset = hot (default). cold_dataset = cold (consume compute units, se accede tras expirar hot).",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.3.1 (Hot Storage: dataset = ..., Cold Storage: cold_dataset = ...) y License Retention (hot vs cold)"
+ },
+ {
+  "id": "N4-012",
+  "domain": 4,
+  "sub": "4.5",
+  "difficulty": 2,
+  "qES": "Un analista construyó una query que muestra la distribución de alertas por técnica MITRE como gráfico de torta, y el SOC manager quiere verla en el dashboard personalizado del equipo. ¿Qué debe hacer el analista?",
+  "qEN": "An analyst built a query that shows the distribution of alerts by MITRE technique as a pie chart, and the SOC manager wants to see it on the team's custom dashboard. What should the analyst do?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Save the query to the personal Query Library and enable Share with others."
+   },
+   {
+    "letter": "B",
+    "text": "From the query results, select Save to Widget Library, and then add the custom widget to the custom dashboard."
+   },
+   {
+    "letter": "C",
+    "text": "Save the query as a Correlation Rule so that its results are displayed on dashboards."
+   },
+   {
+    "letter": "D",
+    "text": "Schedule the query to run every hour so that its results are published automatically to all dashboards."
+   }
+  ],
+  "optionsES": {
+   "A": "Guardar la query en la Query Library personal y activar Share with others.",
+   "B": "Desde los resultados, seleccionar Save to Widget Library y luego agregar el widget personalizado al dashboard.",
+   "C": "Guardar la query como Correlation Rule para que sus resultados se muestren en los dashboards.",
+   "D": "Programar la query cada hora para que sus resultados se publiquen automáticamente en todos los dashboards."
+  },
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: compartir en la Query Library permite reutilizar la query, pero no crea un widget de dashboard.",
+   "B": "Correcta: Save to Widget Library genera un widget personalizado desde los resultados, usable en dashboards y reportes.",
+   "C": "Incorrecta: una Correlation Rule genera alertas a partir de la query; no es un widget de visualización.",
+   "D": "Incorrecta: una scheduled query corre periódicamente y queda en Query Center; no publica widgets en dashboards."
+  },
+  "expES": "Desde XQL Search puedes visualizar los resultados con el Chart Editor (Area, Column, Line, Pie, Single Value, Map, etc.) o con view graph type = pie ... en la query. Luego, Save to Widget Library (o Save As → Widget to Library) crea un widget personalizado que se agrega a dashboards y reportes personalizados.",
+  "hint": "Los dashboards se construyen con widgets, no con queries guardadas ni reglas.",
+  "note": "Query → Chart Editor / view graph → Save to Widget Library → dashboard/reporte. Query Library = reutilizar queries, no dashboards.",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.3.1.7 Visualize Query Results y §14.1.4.1 Manage Your Widget Library"
+ },
+ {
+  "id": "N4-013",
+  "domain": 4,
+  "sub": "4.5",
+  "difficulty": 1,
+  "qES": "Un analista nuevo en XQL quiere, sin salir de la página XQL Search, ver una descripción de los stages más comunes junto con ejemplos que pueda usar para armar su query. ¿Qué componente debe abrir?",
+  "qEN": "An analyst who is new to XQL wants to see, without leaving the XQL Search page, a description of common stage commands with examples that can be used to build a query. Which component should the analyst open?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Query Library"
+   },
+   {
+    "letter": "B",
+    "text": "Schema"
+   },
+   {
+    "letter": "C",
+    "text": "Query Center"
+   },
+   {
+    "letter": "D",
+    "text": "XQL Helper"
+   }
+  ],
+  "optionsES": {
+   "A": "Query Library",
+   "B": "Schema",
+   "C": "Query Center",
+   "D": "XQL Helper"
+  },
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: la Query Library contiene queries predefinidas y personales para reutilizar, no la descripción de los stages.",
+   "B": "Incorrecta: Schema muestra nombre, tipo de dato, descripción y dataset de cada campo del result set.",
+   "C": "Incorrecta: Query Center guarda y gestiona las queries ejecutadas (resultados, re-ejecutar, programar).",
+   "D": "Correcta: XQL Helper describe los stages comunes y entrega ejemplos para construir la query."
+  },
+  "expES": "En XQL Search: XQL Helper = descripción de stages con ejemplos; Query Library = queries predefinidas más la biblioteca personal (compartible); Schema = campos del result set con tipo de dato y dataset de origen; Translate to XQL = convierte SPL de Splunk a XQL. Query Center (en Investigation) guarda todas las queries ejecutadas.",
+  "hint": "Busca la herramienta orientada a aprender la sintaxis de los stages.",
+  "note": "Helper = sintaxis + ejemplos; Library = queries listas; Schema = tipos de campos; Query Center = historial y reprogramación.",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.3.1.1 Useful XQL User Interface Features"
+ },
+ {
+  "id": "N4-014",
+  "domain": 4,
+  "sub": "4.5",
+  "difficulty": 2,
+  "qES": "Un analista escribió una buena query para cazar Kerberoasting y quiere que sus colegas del mismo tenant la reutilicen y la encuentren fácilmente buscando 'kerberoast'. ¿Cuáles DOS acciones debe realizar? (Elige dos.)",
+  "qEN": "An analyst wrote an effective query to hunt for Kerberoasting and wants colleagues on the same tenant to reuse it and find it easily by searching for 'kerberoast'. Which two actions should the analyst take? (Choose two.)",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Save the query to the personal Query Library with the Share with others toggle enabled."
+   },
+   {
+    "letter": "B",
+    "text": "Schedule the query so that it appears on every colleague's Scheduled Queries page."
+   },
+   {
+    "letter": "C",
+    "text": "Save the query as a BIOC rule so that it is listed for all analysts."
+   },
+   {
+    "letter": "D",
+    "text": "Save the query to the Widget Library so that colleagues can open the query text."
+   },
+   {
+    "letter": "E",
+    "text": "Add a label such as kerberoast to the query in the Query Library."
+   }
+  ],
+  "optionsES": {
+   "A": "Guardar la query en la Query Library personal con el toggle Share with others activado.",
+   "B": "Programar la query para que aparezca en la página Scheduled Queries de cada colega.",
+   "C": "Guardarla como regla BIOC para que quede listada para todos los analistas.",
+   "D": "Guardarla en la Widget Library para que los colegas puedan abrir el texto de la query.",
+   "E": "Agregar a la query un label como kerberoast en la Query Library."
+  },
+  "answer": [
+   "A",
+   "E"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Correcta: Share with others publica la query en la Query Library de los demás usuarios del mismo tenant.",
+   "B": "Incorrecta: programar la ejecuta en forma periódica; no es el mecanismo para compartirla como consulta reutilizable.",
+   "C": "Incorrecta: una BIOC convierte la query en regla de detección que genera alertas; no es para compartir queries.",
+   "D": "Incorrecta: la Widget Library guarda widgets para dashboards y reportes, no queries reutilizables.",
+   "E": "Correcta: los labels permiten buscar la query en la Query Library, que busca por nombre, descripción, creador, texto y label."
+  },
+  "expES": "La Query Library tiene queries predefinidas y una biblioteca personal. Al guardar una query (desde XQL Search o Query Center) defines nombre, descripción, labels y si es privada (default) o Share with others, visible para usuarios del mismo tenant. La búsqueda de la Library cubre nombre, descripción, creador, texto y labels. Solo el creador puede hacer Unshare.",
+  "hint": "Piensa en cómo se comparte dentro del tenant y en qué metadato ayuda a encontrarla después.",
+  "note": "Query Library: privada por defecto; Share with others = mismo tenant; labels = búsqueda; solo el creador puede Unshare.",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.3.5 Manage Your Personal Query Library"
+ },
+ {
+  "id": "N4-015",
+  "domain": 4,
+  "sub": "4.5",
+  "difficulty": 3,
+  "qES": "Un analista corre de forma ad hoc: datamodel dataset = microsoft_windows_raw | fields *host* y obtiene exactamente 1.000 filas. Luego programa la misma query como scheduled query y la ejecución devuelve muchas más filas. ¿Cuál es la explicación?",
+  "qEN": "An analyst runs an ad hoc query: datamodel dataset = microsoft_windows_raw | fields *host* and gets exactly 1,000 rows. The analyst then schedules the same query as a scheduled query, and the execution returns many more rows. What explains this?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Scheduled queries also search cold storage, while ad hoc queries search only hot storage."
+   },
+   {
+    "letter": "B",
+    "text": "Scheduled queries ignore the fields stage and return every field of the dataset."
+   },
+   {
+    "letter": "C",
+    "text": "The default 1,000-result limit applies to basic ad hoc queries without an explicit limit, but not to scheduled queries, which can return up to 1,000,000 results."
+   },
+   {
+    "letter": "D",
+    "text": "Scheduled queries run with config case_sensitive = true, which changes the matching logic."
+   }
+  ],
+  "optionsES": {
+   "A": "Las scheduled queries también buscan en cold storage, mientras que las ad hoc solo en hot storage.",
+   "B": "Las scheduled queries ignoran el stage fields y devuelven todos los campos del dataset.",
+   "C": "El límite por defecto de 1.000 resultados aplica a queries básicas ad hoc sin limit explícito, pero no a las scheduled queries, que pueden devolver hasta 1.000.000.",
+   "D": "Las scheduled queries corren con config case_sensitive = true, lo que cambia la lógica de coincidencia."
+  },
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: cold storage se consulta explícitamente con cold_dataset =; programar una query no cambia el storage.",
+   "B": "Incorrecta: el stage fields se respeta igual; solo define columnas, no la cantidad de filas.",
+   "C": "Correcta: el límite default de 1.000 aplica a queries básicas (solo fields) sin limit; no a scheduled queries, widgets, etc.",
+   "D": "Incorrecta: programar una query no cambia la sensibilidad a mayúsculas, y además aquí no hay filtros de texto."
+  },
+  "expES": "Para reducir tiempos, las queries XDM o XQL básicas (sin stages salvo fields) sin limit explícito se limitan por defecto a 1.000 resultados. Ese límite NO aplica a widgets, Correlation Rules, APIs públicas, saved queries ni scheduled queries, cuyo máximo es 1.000.000. Buena práctica: agregar un limit menor, acotar el rango de tiempo y seleccionar solo los campos necesarios.",
+  "hint": "Hay un límite por defecto que solo afecta a cierto tipo de ejecución interactiva.",
+  "note": "Ad hoc básica sin limit = 1.000 filas. Scheduled, widgets, correlation, API = hasta 1.000.000. Usa limit para acelerar.",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.3.1.2 XQL Query Best Practices; §4.3.4 Manage scheduled queries"
+ }
+]

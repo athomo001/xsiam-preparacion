@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!-- Autor: Athan Espinoza — XSIAM Analyst Lab (https://github.com/athomo001/xsiam-preparacion) -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Athan Espinoza">
+  <title>XSIAM Analyst Lab</title>
+  <!-- Tipografía amigable para lectura y dislexia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="data/questions.js"></script>
+  <script src="data/study.js"></script>
+  <script src="js/xql-engine.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/xql-challenges.js"></script>
+  <script src="js/glossary.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">PCXA</div>
+        <div>
+          <div class="brand-title">XSIAM Analyst Lab</div>
+          <div class="brand-sub">Preparación para Palo Alto Networks Certified XSIAM Analyst</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <button data-view="home" class="active">Inicio</button>
+        <button data-view="practice">Práctica</button>
+        <button data-view="exam">Examen</button>
+        <button data-view="review">Repaso <span id="dueBadge" class="badge" style="margin-left:4px">0</span></button>
+        <button data-view="lab">Lab XQL</button>
+        <button data-view="console">Consola</button>
+        <button data-view="study">Estudio</button>
+        <button data-view="guide">Guía</button>
+      </nav>
+      <div class="topbar-actions" style="display:flex;align-items:center;gap:8px">
+        <!-- Botón para alternar tipografía adaptada para dislexia -->
+        <button id="btnProgress" class="btn btn-sm" title="Ver, respaldar o borrar tu progreso guardado en este navegador">👤 Mi progreso</button>
+        <button id="btnDyslexia" class="btn btn-sm" title="Alternar tipografía y espaciado adaptado para dislexia" aria-pressed="false">🔤 Dislexia: OFF</button>
+        <span id="timer" class="timer">90:00</span>
+      </div>
+      <!-- Ruta de certificación: barra de progreso con hitos (pasa el mouse sobre un ícono) -->
+      <div class="milestones" id="milestones"></div>
+    </div>
+  </header>
+
+  <div class="resume-bar" id="resumeBar" hidden></div>
+  <main>
+    <!-- ================= INICIO ================= -->
+    <section class="view active" id="view-home">
+      <h1>Panel de preparación</h1>
+      <p class="lead">Tu avance medido contra el blueprint oficial (6 dominios). La barra gris es cuánto del banco has visto; la de color, tu porcentaje de aciertos. La línea vertical marca el 75 % que conviene superar antes de rendir.</p>
+      <div class="grid grid-4" id="kpis"></div>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="stack">
+          <div class="card">
+            <h2>Programa de estudios oficial</h2>
+            <p class="faint" style="margin-bottom:10px">Las 9 secciones de la plataforma de Palo Alto. Una lección cuenta como estudiada cuando marcas todos sus apartados como entendidos.</p>
+            <div class="domain-bars" id="programBars"></div>
+          </div>
+          <div class="card">
+            <h2>Dominios del examen (blueprint)</h2>
+            <div class="domain-bars" id="domainBars"></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card" id="nextStep"></div>
+          <div class="card">
+            <h2>Historial de exámenes</h2>
+            <ul class="list-plain" id="examHistory"></ul>
+          </div>
+          <div class="card">
+            <h2>Calidad del banco</h2>
+            <div id="bankQuality"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRÁCTICA ================= -->
+    <section class="view" id="view-practice">
+      <div class="modes" id="modes"></div>
+      <div class="toolbar">
+        <select id="pLesson" aria-label="Sección o lección del programa"></select>
+        <select id="pDomain" aria-label="Dominio"></select>
+        <select id="pSub" aria-label="Subtema"></select>
+        <select id="pDiff" aria-label="Dificultad">
+          <option value="all">Toda dificultad</option>
+          <option value="1">● Fácil</option>
+          <option value="2">●● Media</option>
+          <option value="3">●●● Difícil</option>
+        </select>
+        <select id="pOrigin" aria-label="Origen">
+          <option value="all">Todo el banco</option>
+          <option value="bank">Bancos originales</option>
+          <option value="new">Nuevas (creadas desde la doc)</option>
+        </select>
+        <select id="pOrder" aria-label="Orden">
+          <option value="smart">Primero lo no visto y lo fallado</option>
+          <option value="random">Aleatorio</option>
+          <option value="easy">De fácil a difícil</option>
+          <option value="seq">Secuencial</option>
+        </select>
+        <label class="check"><input type="checkbox" id="pAmbig"> Ambiguas</label>
+        <label class="check"><input type="checkbox" id="pFab"> Inventadas</label>
+        <label class="check"><input type="checkbox" id="pOos"> Fuera de alcance</label>
+        <span class="spacer"></span>
+        <span class="faint" id="pCount"></span>
+      </div>
+      <div id="practiceCard"></div>
+    </section>
+
+    <!-- ================= EXAMEN ================= -->
+    <section class="view" id="view-exam">
+      <div id="examSetup"></div>
+      <div id="examRun" style="display:none"></div>
+      <div id="examResult" style="display:none"></div>
+    </section>
+
+    <!-- ================= REPASO ================= -->
+    <section class="view" id="view-review">
+      <div id="reviewCard"></div>
+    </section>
+
+    <!-- ================= LAB XQL ================= -->
+    <section class="view" id="view-lab">
+      <div class="lab-layout">
+        <aside class="card tight">
+          <h3>Caso: Operación Factura</h3>
+          <p class="faint" style="margin-bottom:10px">Phishing → PowerShell → C2 → LSASS → WMI lateral → exfiltración. Resuelve los desafíos en orden.</p>
+          <div class="chlist" id="chList"></div>
+        </aside>
+        <div class="stack">
+          <div class="card" id="chInfo"></div>
+          <div class="card stack">
+            <div class="snips" id="snips"></div>
+            <div class="editor-wrap">
+              <textarea id="xqlEditor" class="editor" spellcheck="false" autocomplete="off" aria-label="Editor XQL"></textarea>
+            </div>
+            <div class="row">
+              <button class="btn btn-blue" id="xqlRun">▶ Ejecutar <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+              <button class="btn" id="xqlHint">Pista</button>
+              <button class="btn" id="xqlSolution">Ver solución</button>
+              <button class="btn btn-ghost" id="xqlFormat" title="Una etapa por línea">Formatear</button>
+              <span class="spacer"></span>
+              <span class="faint" id="xqlStats"></span>
+            </div>
+            <div id="xqlBanner" class="result-banner info">Escribe tu consulta y ejecútala.</div>
+          </div>
+          <div class="card">
+            <div class="tabs-inline" id="labTabs">
+              <button data-tab="results" class="active">Resultados</button>
+              <button data-tab="schema">Esquema</button>
+              <button data-tab="cheat">Referencia XQL</button>
+            </div>
+            <div data-pane="results"><div class="table-wrap" id="xqlTable"><p class="faint" style="padding:16px">Sin resultados todavía.</p></div></div>
+            <div data-pane="schema" style="display:none"><div class="schema" id="schema"></div></div>
+            <div data-pane="cheat" style="display:none" id="xqlCheat"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONSOLA ================= -->
+    <section class="view" id="view-console">
+      <h1>Consola de práctica</h1>
+      <p class="lead">Una versión simplificada de Cortex XSIAM para hacer clic sin miedo: nada es real y puedes reiniciarla cuando quieras. <b>Pasa el mouse</b> sobre cualquier cosa para saber qué es. Los menús están en inglés, como en la consola y en el examen.</p>
+      <div class="card" id="cxMission"></div>
+      <div class="cx-info" id="cxInfo"></div>
+      <div class="cx" id="cx">
+        <nav class="cx-nav" aria-label="Menú de la consola"><div class="cx-logo">Cortex XSIAM <small>simulación</small></div><div id="cxNav"></div><button type="button" data-cx="reset">↺ Reiniciar consola</button></nav>
+        <div class="cx-main" id="cxMain"></div>
+        <div class="cx-menu" id="cxMenu" role="menu" hidden></div>
+      </div>
+      <div class="cx-tip" id="cxTip" role="tooltip" popover="manual"></div>
+      <dialog class="cx-dlg" id="cxDlg" aria-label="Acción de la consola"></dialog>
+    </section>
+
+    <!-- ================= ESTUDIO ================= -->
+    <section class="view" id="view-study">
+      <div class="study-layout">
+        <aside class="card tight study-side">
+          <div class="study-tools-nav">
+            <button class="btn btn-sm btn-primary" id="sCardsBtn" title="Repasar con tarjetas de pregunta y respuesta (repetición espaciada)">🃏 Tarjetas <span class="badge" id="sCardsBadge">0</span></button>
+            <button class="btn btn-sm" id="sNotesBtn" title="Ver todas tus notas y resaltados">📝 Mis notas <span class="badge" id="sNotesBadge">0</span></button>
+          </div>
+          <details class="read-settings" id="readSettings">
+            <summary>⚙️ Ajustes de lectura</summary>
+            <div class="rs-grid">
+              <label>Tamaño de letra <span class="rs-row"><button class="btn btn-sm" data-rs="size" data-step="-1" aria-label="Letra más chica">A−</button><b id="rsSizeVal">17</b><button class="btn btn-sm" data-rs="size" data-step="1" aria-label="Letra más grande">A+</button></span></label>
+              <label>Espacio entre líneas <select id="rsLh"><option value="1.5">Normal (1.5)</option><option value="1.75">Amplio (1.75)</option><option value="2">Muy amplio (2.0)</option><option value="2.3">Máximo (2.3)</option></select></label>
+              <label>Espacio entre letras <select id="rsLs"><option value="0">Normal</option><option value="0.03">Un poco más</option><option value="0.06">Amplio</option><option value="0.1">Muy amplio</option></select></label>
+              <label>Ancho de la línea <select id="rsWidth"><option value="60">Angosto (más fácil)</option><option value="72">Medio</option><option value="90">Ancho</option></select></label>
+              <label>Fondo del texto <select id="rsTheme"><option value="dark">Oscuro</option><option value="cream">Crema (recomendado)</option><option value="gray">Gris claro</option><option value="blue">Azul suave</option></select></label>
+              <label>Tipo de letra <select id="rsFont"><option value="sans">Sistema (Segoe UI)</option><option value="lexend">Lexend</option><option value="dyslexic">OpenDyslexic</option><option value="verdana">Verdana</option></select></label>
+              <label class="check"><input type="checkbox" id="rsRuler"> Regla de lectura (sigue al mouse)</label>
+              <label class="check"><input type="checkbox" id="rsFocus"> Modo enfoque (atenúa lo demás)</label>
+              <label class="check"><input type="checkbox" id="rsGloss" checked> Explicar términos técnicos</label>
+              <label class="check"><input type="checkbox" id="rsEn" checked> Mostrar textos en inglés</label>
+            </div>
+          </details>
+          <input type="text" id="sQuery" placeholder="Título de la lección o tema" aria-label="Buscar en el material">
+          <div class="chips" id="sDomains"></div>
+          <div id="sNav"></div>
+        </aside>
+        <div class="study-main-col">
+          <div class="card study-main" id="sMain"></div>
+        </div>
+        <aside class="study-player">
+          <!-- Reproductor de voz (TTS): columna derecha fija, acompaña la lectura al bajar por el texto -->
+          <div class="card tight study-tts-bar" id="studyTtsBar">
+            <div class="tts-header">
+              <div class="tts-status-block">
+                <span class="tts-icon">🎧</span>
+                <div>
+                  <div class="tts-title-row">
+                    <strong class="tts-title" id="ttsTitle">Lector de voz para estudio</strong>
+                    <span class="badge" id="ttsBadge">Inactivo</span>
+                  </div>
+                  <div class="faint tts-detail" id="ttsDetail">Selecciona una sección o presiona escuchar para comenzar la lectura guiada.</div>
+                </div>
+              </div>
+              <div class="tts-actions">
+                <button class="btn btn-sm btn-primary" id="ttsPlayBtn" title="Reproducir o pausar lectura">▶ Escuchar</button>
+                <button class="btn btn-sm" id="ttsPrevBtn" title="Sección anterior" disabled>⏮</button>
+                <button class="btn btn-sm" id="ttsNextBtn" title="Sección siguiente" disabled>⏭</button>
+                <button class="btn btn-sm" id="ttsStopBtn" title="Detener lectura" disabled>⏹ Detener</button>
+                <button class="btn btn-sm tts-go" id="ttsGoBtn" title="Mover la pantalla a la frase que se está leyendo" disabled>📍 Ir a donde voy leyendo</button>
+              </div>
+            </div>
+            <div class="tts-settings-row">
+              <label class="tts-setting-item" title="Velocidad de reproducción de la voz">
+                <span>⚡ Velocidad:</span>
+                <select id="ttsRateSelect" class="tts-select">
+                  <option value="0.75">0.75x (Pausada)</option>
+                  <option value="0.85">0.85x</option>
+                  <option value="0.9">0.90x</option>
+                  <option value="0.95">0.95x</option>
+                  <option value="1.0" selected>1.0x (Normal)</option>
+                  <option value="1.05">1.05x</option>
+                  <option value="1.1">1.10x</option>
+                  <option value="1.15">1.15x</option>
+                  <option value="1.25">1.25x (Dinámica)</option>
+                  <option value="1.5">1.5x (Rápida)</option>
+                  <option value="1.75">1.75x</option>
+                  <option value="2.0">2.0x</option>
+                  <option value="2.25">2.25x</option>
+                  <option value="2.5">2.5x (Máxima)</option>
+                </select>
+              </label>
+              <label class="tts-setting-item" title="Voz del sistema para la síntesis de texto">
+                <span>🗣️ Voz:</span>
+                <select id="ttsVoiceSelect" class="tts-select">
+                  <option value="">Predeterminada del navegador</option>
+                </select>
+              </label>
+              <label class="tts-setting-item" title="Adapta la fonética de términos y siglas técnicas en inglés (XSIAM, XQL, playbooks, stitching, etc.) para que la voz en español suene fluida y natural">
+                <input type="checkbox" id="ttsPhoneticCheck" checked style="cursor:pointer">
+                <span>🌐 Pronunciación natural de inglés</span>
+              </label>
+              <label class="tts-setting-item" title="Suena solo mientras escuchas. Si te distrae más de lo que ayuda, apágalo.">
+                <span>🎧 Fondo:</span>
+                <select id="focusSound" class="tts-select">
+                  <option value="pink">Ruido rosa (lluvia)</option>
+                  <option value="brown">Ruido marrón (grave)</option>
+                  <option value="white">Ruido blanco</option>
+                  <option value="off">Sin sonido</option>
+                </select>
+              </label>
+              <label class="tts-setting-item" title="Déjalo bajo: la voz debe oírse claramente por encima">
+                <span>🔉 Volumen fondo:</span>
+                <input type="range" id="focusVol" class="focus-vol" min="5" max="100" step="5">
+              </label>
+              <label class="tts-setting-item" title="Cada cierto tiempo la lectura se detiene y te pregunta si sigues atento">
+                <span>🔔 ¿Sigues ahí?:</span>
+                <select id="focusEvery" class="tts-select">
+                  <option value="2">Cada 2 min</option>
+                  <option value="3">Cada 3 min</option>
+                  <option value="5">Cada 5 min</option>
+                  <option value="10">Cada 10 min</option>
+                  <option value="0">Nunca</option>
+                </select>
+              </label>
+            </div>
+            <div class="tts-hint"><b>Selecciona texto</b> para escucharlo, resaltarlo o anotarlo. <b>Doble clic</b> en una palabra para leer desde ahí. <b>Clic en una imagen</b> para ampliarla.</div>
+          </div>
+          <div class="tts-sel-pop" id="ttsSelPop" role="toolbar" aria-label="Leer texto seleccionado">
+            <button class="btn btn-sm btn-primary" data-sel-mode="only" title="Lee solo el texto seleccionado y se detiene">🔊 Leer selección</button>
+            <button class="btn btn-sm" data-sel-mode="from" title="Empieza en la selección y sigue leyendo el resto">▶ Leer desde aquí</button>
+            <button class="btn btn-sm" data-sel-mode="hl" title="Resaltar el texto seleccionado (se guarda)">🖍 Resaltar</button>
+            <button class="btn btn-sm" data-sel-mode="note" title="Copiar la selección a tu nota de esta sección">📝 Anotar</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= GUÍA ================= -->
+    <section class="view" id="view-guide">
+      <div id="guide"></div>
+    </section>
+  </main>
+
+  <!-- Lectura en voz alta: pausa de atención -->
+  <dialog class="focus-check" id="focusCheck" aria-labelledby="focusTitle">
+    <h2 id="focusTitle">¿Sigues ahí?</h2>
+    <p>Di con tus palabras de qué trataba lo último que escuchaste.</p>
+    <details><summary>Ver lo último que leyó</summary><p id="focusRecent"></p></details>
+    <div class="row"><button class="btn btn-primary" id="focusYes">Sí, seguir</button><button class="btn" id="focusAgain">Me perdí, repetir este tramo</button></div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="progressModal" hidden></div>
+  <div class="ms-tip" id="msTip" role="tooltip" hidden></div>
+  <button class="tts-back-pill" id="ttsBackPill" hidden>📍 Volver a donde voy leyendo</button>
+  <!-- Estudio: imagen ampliada, explicación de términos y regla de lectura -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Imagen ampliada" hidden><img alt=""><div class="lightbox-cap"></div><span class="lightbox-hint">Clic o Esc para cerrar</span></div>
+  <div class="gl-tip" id="glTip" role="tooltip" hidden></div>
+  <div class="read-ruler" id="readRuler" hidden></div>
+  <script src="js/console-shots.js"></script>
+  <script src="js/console-tips.js"></script>
+  <script src="js/console-hotspots.js"></script>
+  <script src="js/console-guides-xql.js"></script>
+  <script src="js/console-guides.js"></script>
+  <script src="js/console-screens.js"></script>
+  <script src="js/console.js"></script>
+  <script src="js/focus-sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

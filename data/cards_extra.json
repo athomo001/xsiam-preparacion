@@ -1,0 +1,178 @@
+{
+ "m11-l3": [
+  [
+   "¿Qué opción de los playbooks permite crear y gestionar listas?",
+   "Scripts",
+   "What playbook option gives you the ability to create and manage lists in playbooks?",
+   "Scripts"
+  ],
+  [
+   "¿Qué opción de menú de la página Lists se usa para modificar una lista?",
+   "Edit (Editar)",
+   "Which menu option on the Lists page do you use to make changes to a list?",
+   "Edit"
+  ],
+  [
+   "¿Qué comando agrega un elemento nuevo a una lista?",
+   "addToList",
+   "Which command do you use to append a new item to a list?",
+   "addToList"
+  ],
+  [
+   "¿Qué comando sobrescribe el contenido de una lista?",
+   "setList",
+   "To overwrite the content of a list, which command do you use?",
+   "setList"
+  ],
+  [
+   "Desde la War Room, ¿qué comando muestra el contenido de una lista?",
+   "getList",
+   "With a war room page displayed, which command do you use to display the content of a specified list?",
+   "getList"
+  ]
+ ],
+ "m11-l4": [
+  [
+   "¿Qué tipo de job usarías para vigilar un feed de vulnerabilidades en busca de novedades?",
+   "Activado por feed (feed triggered)",
+   "What type of job would you use to monitor a vulnerability feed for new vulnerabilities?",
+   "Feed triggered"
+  ],
+  [
+   "¿Qué tipo de job creas para revisar periódicamente el estado de salud del sistema?",
+   "Activado por tiempo (time triggered)",
+   "Which type of job do you create to perform regular checks on the health status of the system?",
+   "Time triggered"
+  ],
+  [
+   "¿Qué opción detiene un job en ejecución?",
+   "Pause (Pausar)",
+   "Which option can you use to halt a running job?",
+   "Pause"
+  ],
+  [
+   "¿Qué vista de la página Jobs muestra los casos creados por el job?",
+   "Vista detallada (Detailed View)",
+   "Which view of the Jobs page shows information about any cases created by the job?",
+   "Detailed View"
+  ],
+  [
+   "Al crear un job, ¿en qué sección del panel de configuración se indica el playbook?",
+   "Información básica (Basic Information)",
+   "When you create a new job, in which section of the configuration panel can you specify a playbook?",
+   "Basic Information"
+  ]
+ ],
+ "m5-l1": [
+  [
+   "¿Cuál es la principal diferencia entre Cortex XDR Prevent y Cortex XDR Pro?",
+   "XDR Pro incluye todo lo de Prevent, además de herramientas avanzadas de recopilación de datos, análisis y búsqueda de amenazas.",
+   "",
+   ""
+  ],
+  [
+   "¿En qué área clave de la seguridad en la nube se centra el módulo Cloud Posture de Cortex Cloud?",
+   "Garantizar que los entornos en la nube estén configurados de forma segura y cumplan con las normativas.",
+   "",
+   ""
+  ],
+  [
+   "¿Qué función se incluye en la licencia XSIAM Premium pero no en la licencia XSIAM Enterprise?",
+   "Visibilidad de la superficie de ataque externa",
+   "",
+   ""
+  ],
+  [
+   "¿Qué producto de Cortex conviene a una organización que necesita estandarizar procesos, automatizar tareas repetitivas y gestionar incidentes entre varias herramientas?",
+   "Cortex XSOAR",
+   "",
+   ""
+  ],
+  [
+   "¿Qué está disponible como complemento opcional para Cortex XDR Pro?",
+   "Gestión de vulnerabilidades",
+   "",
+   ""
+  ],
+  [
+   "¿Qué módulo de Cortex Cloud protege cargas de trabajo en la nube (hosts y contenedores) de amenazas en tiempo de ejecución?",
+   "Cloud Runtime",
+   "",
+   ""
+  ],
+  [
+   "¿Qué función se incluye en la licencia XSIAM NG-SIEM?",
+   "Herramientas de búsqueda proactiva de amenazas",
+   "",
+   ""
+  ],
+  [
+   "¿Cuál es el objetivo principal del módulo Cortex Xpanse?",
+   "Dar una visión completa de los activos de la organización conectados a internet e identificar riesgos.",
+   "",
+   ""
+  ]
+ ],
+ "m5-l5": [
+  [
+   "¿Qué problema tiene depender solo de productos de protección de endpoints?",
+   "La búsqueda de amenazas queda limitada a los datos del endpoint",
+   "What is the challenge of solely relying on endpoint protection products?",
+   "Hunting is limited to endpoint data"
+  ],
+  [
+   "¿Cuál es una ventaja importante de XSIAM frente a un SIEM tradicional?",
+   "Produce menos ruido",
+   "What is a significant advantage of XSIAM over a traditional SIEM?",
+   "It produces less noise"
+  ],
+  [
+   "¿Qué problema se asocia a menudo con un SIEM?",
+   "Muestra una gran cantidad de falsos positivos",
+   "Which challenge is often associated with a SIEM?",
+   "It displays a large number of false positives"
+  ],
+  [
+   "¿Cuál es un objetivo de adoptar Cortex XSIAM en un SOC?",
+   "Consolidar muchos productos de seguridad en uno solo",
+   "What is one goal of adopting Cortex XSIAM into a security operation center?",
+   "Consolidation of many security products into one"
+  ],
+  [
+   "¿Cuál es uno de los beneficios de adoptar Cortex XDR?",
+   "Bloquea ataques conocidos y desconocidos",
+   "What is one of the benefits of adopting Cortex XDR?",
+   "It blocks known and unknown attacks"
+  ],
+  [
+   "¿Cuál es una limitación conocida de Cortex XDR?",
+   "No permite crear modelos de datos para incorporar logs de terceros",
+   "What is a known limitation of Cortex XDR?",
+   "It lacks the ability to create data models to accommodate 3rd party logs"
+  ],
+  [
+   "¿Qué describe mejor el valor que aporta un SIEM a un SOC?",
+   "Ofrece la visión general de los eventos de seguridad",
+   "Which describes best the value a SIEM brings to a Security Operation Center?",
+   "It provides the “big picture” view of security events"
+  ],
+  [
+   "¿Qué problema enfrentan hoy los analistas de un SOC tradicional?",
+   "Ven miles de issues con poco o ningún contexto",
+   "Which of the following is a current challenge faced by legacy SOC analysts?",
+   "They see thousands of issues with little, or no, context to go with them"
+  ],
+  [
+   "¿Qué problema enfrentan comúnmente los SOC en la actualidad?",
+   "Herramientas de seguridad obsoletas y que no se comunican entre sí",
+   "Which challenge is commonly faced by Security Operations Centers currently?",
+   "Outdated security tools and tools that don’t talk to each other"
+  ],
+  [
+   "¿Qué componente de un SIEM recopila y reenvía datos de seguridad desde las distintas fuentes de la organización?",
+   "Agentes de recopilación de datos",
+   "Which component of a SIEM is responsible for collecting and forwarding various types of security-related data from different sources across an organization's IT infrastructure?",
+   "Data collecting agents"
+  ]
+ ]
+}

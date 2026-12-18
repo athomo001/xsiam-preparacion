@@ -1,0 +1,984 @@
+[
+ {
+  "id": "N6B-001",
+  "domain": 6,
+  "sub": "6.6",
+  "difficulty": 1,
+  "qES": "En el inventario de servicios externos, un servicio aparece corriendo en la misma IP que otro servicio de la organización, dentro de un proveedor de hosting multi-tenant. Podría pertenecer a otra empresa. ¿Qué valor de Discovery Type mostrará Cortex XSIAM para este servicio?",
+  "qEN": "In the external services inventory, a service is running on the same IP address as another of the organization's services, at a multi-tenant hosting provider. It may belong to another company. Which Discovery Type value does Cortex XSIAM show for this service?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Directly Discovered"
+   },
+   {
+    "letter": "B",
+    "text": "Colocated with your Services"
+   },
+   {
+    "letter": "C",
+    "text": "Unassociated Responsive IPs"
+   },
+   {
+    "letter": "D",
+    "text": "Provided"
+   }
+  ],
+  "optionsES": {
+   "A": "Directly Discovered",
+   "B": "Colocated with your Services",
+   "C": "Unassociated Responsive IPs",
+   "D": "Provided"
+  },
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: Directly Discovered es para servicios definitivamente asociados a la organización (rango propio, certificado propio, cloud gestionada).",
+   "B": "Correcta: el servicio comparte IP con un servicio Directly Discovered; puede ser de otro tenant y representa un riesgo de adyacencia.",
+   "C": "Incorrecta: es un tipo de asset (IP que expuso un servicio sin calzar con un asset conocido), no un valor de Discovery Type.",
+   "D": "Incorrecta: Provided es un valor de Inventory Origin (asset entregado por el cliente), no de Discovery Type."
+  },
+  "expES": "Discovery Type tiene dos valores según la confianza de atribución: Directly Discovered (alojado en tus rangos, anuncia tu certificado o está en tu cloud gestionada) y Colocated with your Services (misma IP que un servicio Directly Discovered). En hosting multi-tenant esos servicios pueden ser de terceros, pero generan riesgo de adyacencia y sirven para detectar violaciones de políticas \"single-tenant only\".",
+  "hint": "Piensa en el valor que refleja menor certeza de propiedad porque solo comparte IP.",
+  "note": "Discovery Type = Directly Discovered / Colocated. Inventory Origin = Discovered / Provided. No los mezcles.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/asset-management/asset-classes/external-surface-assets/service-assets (Services field descriptions → Discovery type)"
+ },
+ {
+  "id": "N6B-002",
+  "domain": 6,
+  "sub": "6.6",
+  "difficulty": 2,
+  "qES": "Revisa el exhibit del inventario de assets. El SOC quiere priorizar el asset expuesto a internet que NO está administrado por un agente Cortex XDR. ¿Qué asset cumple ambos criterios?",
+  "qEN": "Review the exhibit from the asset inventory. The SOC wants to prioritize the internet-facing asset that is NOT managed by a Cortex XDR agent. Which asset meets both criteria?",
+  "exhibit": "Inventory > All Assets (filtered: TYPE = On-Prem, Cloud Compute Instance)\nNAME        TYPE                    HAS XDR AGENT  HAS ACTIVE EXTERNAL SERVICES  ACTIVE EXTERNAL SERVICES TYPES\nweb-prd-01  On-Prem                 Yes            Yes                           HttpServer\nfs-int-07   On-Prem                 No             No                            -\napp-cl-04   Cloud Compute Instance  Yes            No                            -\ndb-leg-03   On-Prem                 No             Yes                           MySQLServer, RdpServer",
+  "options": [
+   {
+    "letter": "A",
+    "text": "web-prd-01"
+   },
+   {
+    "letter": "B",
+    "text": "fs-int-07"
+   },
+   {
+    "letter": "C",
+    "text": "app-cl-04"
+   },
+   {
+    "letter": "D",
+    "text": "db-leg-03"
+   }
+  ],
+  "optionsES": {
+   "A": "web-prd-01",
+   "B": "fs-int-07",
+   "C": "app-cl-04",
+   "D": "db-leg-03"
+  },
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: tiene servicios externos activos, pero HAS XDR AGENT = Yes: está administrado.",
+   "B": "Incorrecta: no tiene agente, pero tampoco servicios externos activos: no está expuesto a internet según ASM.",
+   "C": "Incorrecta: tiene agente y no expone servicios externos activos.",
+   "D": "Correcta: HAS XDR AGENT = No y HAS ACTIVE EXTERNAL SERVICES = Yes, exponiendo MySQL y RDP: no administrado y expuesto."
+  },
+  "expES": "En All Assets, HAS XDR AGENT indica si el asset tiene agente instalado (administrado vs no administrado) y HAS ACTIVE EXTERNAL SERVICES permite filtrar los assets expuestos a internet. Combinar ambos filtros identifica rápidamente assets expuestos sin visibilidad de endpoint, como db-leg-03 con MySQL y RDP publicados, servicios que las attack surface rules suelen clasificar como High.",
+  "hint": "Cruza dos columnas booleanas: una indica administración y la otra exposición externa.",
+  "note": "HAS ACTIVE EXTERNAL SERVICES = filtro para ver la superficie de ataque; HAS XDR AGENT = administrado o no.",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §12.6.1 All Assets (HAS XDR AGENT, HAS ACTIVE EXTERNAL SERVICES)"
+ },
+ {
+  "id": "N6B-003",
+  "domain": 6,
+  "sub": "6.6",
+  "difficulty": 2,
+  "qES": "El área legal cuestiona que el dominio promo-cl-example.com, listado en el inventario de External Surface, pertenezca a la empresa. El analista abre el detalle del asset en la sección Asset Attribution Evidence. ¿Qué dos datos entrega esa evidencia para explicar POR QUÉ se atribuyó el asset? (Elige dos.)",
+  "qEN": "The legal team questions whether the domain promo-cl-example.com, listed in the External Surface inventory, belongs to the company. The analyst opens the asset details and reviews the Asset Attribution Evidence section. Which two pieces of information does this evidence provide to explain WHY the asset was attributed? (Choose two.)",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "The seed term used to attribute the asset to the organization"
+   },
+   {
+    "letter": "B",
+    "text": "The ID of the Cortex XDR agent installed on the asset"
+   },
+   {
+    "letter": "C",
+    "text": "The BIOC rule that matched the domain during the scan"
+   },
+   {
+    "letter": "D",
+    "text": "The Unit 42 verdict of the domain in Threat Intel Management"
+   },
+   {
+    "letter": "E",
+    "text": "The specific piece of scan data that was matched to the seed term"
+   }
+  ],
+  "optionsES": {
+   "A": "El seed term usado para atribuir el asset a la organización",
+   "B": "El ID del agente Cortex XDR instalado en el asset",
+   "C": "La regla BIOC que coincidió con el dominio durante el escaneo",
+   "D": "El veredicto Unit 42 del dominio en Threat Intel Management",
+   "E": "El dato específico del escaneo que coincidió con el seed term"
+  },
+  "answer": [
+   "A",
+   "E"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Correcta: la evidencia muestra el seed term (texto asociado a la organización por el equipo de research) usado en la atribución.",
+   "B": "Incorrecta: el agente indica si el asset está administrado; no explica la atribución externa del dominio.",
+   "C": "Incorrecta: las BIOC detectan comportamiento en endpoints; no participan en la atribución ASM.",
+   "D": "Incorrecta: el veredicto indica reputación (malicioso/benigno), no propiedad del asset.",
+   "E": "Correcta: junto al seed term se muestra el dato concreto del escaneo (p. ej. Whois o certificado) que hizo match."
+  },
+  "expES": "Asset Attribution Evidence aparece en el panel de detalle del asset y en la pestaña Assets de un incidente. Explica por qué el asset se atribuyó: el seed term (string generado por el equipo de research, p. ej. nombre de la empresa o marca) y el dato de escaneo que coincidió con ese seed term. Se usa ML más investigación manual. La sección Origin indica además si fue Discovered o Provided.",
+  "hint": "La atribución compara un texto asociado a tu organización contra datos de escaneo de internet.",
+  "note": "Seed term + dato de escaneo coincidente = evidencia de atribución. Si dudas de un asset, revisa esta sección primero.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/asset-management/asset-classes/external-surface-assets/external-surface-attribution-evidence ; 02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §13.2 Asset Attribution Evidence"
+ },
+ {
+  "id": "N6B-004",
+  "domain": 6,
+  "sub": "6.6",
+  "difficulty": 3,
+  "qES": "Un dominio aparece en el inventario de External Surface, pero su sección Asset Attribution Evidence está vacía (no hay match de seed term). Según la documentación, ¿cuál es una razón válida para ello?",
+  "qEN": "A domain appears in the External Surface inventory, but its Asset Attribution Evidence section is empty (no seed term match). According to the documentation, which is a valid reason for this?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "The domain registration information is redacted or private, so the domain was attributed through manual routing."
+   },
+   {
+    "letter": "B",
+    "text": "The attack surface rule that monitors the domain is disabled."
+   },
+   {
+    "letter": "C",
+    "text": "The domain has more than 1,000 subdomains and was collapsed into its parent domain."
+   },
+   {
+    "letter": "D",
+    "text": "The domain resolves to an endpoint that has a Cortex XDR agent installed."
+   }
+  ],
+  "optionsES": {
+   "A": "La información de registro del dominio está redactada o es privada, por lo que se atribuyó mediante enrutamiento manual.",
+   "B": "La attack surface rule que monitorea el dominio está deshabilitada.",
+   "C": "El dominio tiene más de 1.000 subdominios y se colapsó en su dominio padre.",
+   "D": "El dominio resuelve a un endpoint con agente Cortex XDR instalado."
+  },
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Correcta: con Whois redactado, en blanco o privado no hay seed term que calce; esos dominios se atribuyen por manual routing.",
+   "B": "Incorrecta: las attack surface rules generan alertas sobre riesgos; no intervienen en la atribución del asset.",
+   "C": "Incorrecta: el colapso de >1.000 subdominios es una regla de agrupación del inventario, no una causa de falta de evidencia.",
+   "D": "Incorrecta: tener agente no reemplaza ni elimina la evidencia de atribución externa."
+  },
+  "expES": "Los assets sin evidencia no tienen match de seed term. Razones documentadas: el dominio o rango fue entregado por el cliente y no se puede validar con datos públicos; el registro del dominio está redactado, vacío o privado (se atribuye por manual routing); el dominio se atribuyó por el sitio web asociado; o se atribuyó por un registro DNS. Ante dudas sobre un asset, se contacta a Customer Success.",
+  "hint": "Si no hay seed term que comparar, piensa en qué pasa cuando el Whois no muestra al dueño.",
+  "note": "Sin evidencia ≠ asset falso: puede ser Provided, Whois privado, atribución por website o por DNS.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/asset-management/asset-classes/external-surface-assets/external-surface-attribution-evidence (Asset Attribution Evidence)"
+ },
+ {
+  "id": "N6B-005",
+  "domain": 6,
+  "sub": "6.6",
+  "difficulty": 1,
+  "qES": "Con el add-on de ASM, el inventario incluye el tipo de asset Unassociated Responsive IPs. ¿Qué representa?",
+  "qEN": "With the ASM add-on, the asset inventory includes the Unassociated Responsive IPs asset type. What does it represent?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "An internal IP address without an agent that was found by the Broker VM Network Mapper"
+   },
+   {
+    "letter": "B",
+    "text": "An IP address in an External IP Address Range that has never exposed a service"
+   },
+   {
+    "letter": "C",
+    "text": "An IP address that currently or previously exposed a service and was not matched to an IP of a known asset"
+   },
+   {
+    "letter": "D",
+    "text": "An IP indicator with a Malicious verdict that is not related to any incident"
+   }
+  ],
+  "optionsES": {
+   "A": "Una IP interna sin agente encontrada por el Network Mapper del Broker VM",
+   "B": "Una IP de un External IP Address Range que nunca expuso un servicio",
+   "C": "Una IP que expone o expuso un servicio y no se asoció a la IP de un asset conocido",
+   "D": "Un indicador IP con veredicto Malicious no relacionado con ningún incidente"
+  },
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: el Network Mapper detecta hosts internos no administrados; no crea Unassociated Responsive IPs de ASM.",
+   "B": "Incorrecta: es lo contrario: la IP es \"responsive\" porque expone o expuso un servicio.",
+   "C": "Correcta: esa es la definición: IP que expone o expuso un servicio sin calzar con un asset conocido.",
+   "D": "Incorrecta: eso es un indicador de TIM; Unassociated Responsive IPs es un tipo de asset del inventario."
+  },
+  "expES": "ASM agrega al inventario Domains, Certificates y Unassociated Responsive IPs. Una Unassociated Responsive IP es una IP que expone o expuso un servicio y que no se asoció a la IP de un asset conocido (On-Prem o Cloud Compute Instance). Son buenas candidatas para encontrar infraestructura expuesta que nadie inventarió.",
+  "hint": "\"Responsive\" = respondió a un escaneo; \"Unassociated\" = no calza con un asset conocido.",
+  "note": "Assets ASM: Domains, Certificates, Unassociated Responsive IPs (+ servicios en All External Services).",
+  "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §13 Attack Surface Management / §13.1 External Assets"
+ },
+ {
+  "id": "N6B-006",
+  "domain": 6,
+  "sub": "6.6",
+  "difficulty": 3,
+  "qES": "Revisa el exhibit. El escaneo ASM observó Apache 2.4.49c, y el CVE en NVD afecta a la versión 2.4.49. ¿Cómo trata Cortex XSIAM este CVE inferido externamente?",
+  "qEN": "Review the exhibit. The ASM scan observed Apache 2.4.49c, and the CVE in NVD affects version 2.4.49. How does Cortex XSIAM treat this externally inferred CVE?",
+  "exhibit": "Service: portal.example.cl:443   Discovery Type: Directly Discovered\nActive classification: Apache Web Server   Version observed: 2.4.49c\nNVD: CVE-2021-41773  affects cpe:2.3:a:apache:http_server:2.4.49\nAttack surface test results for this service: none",
+  "options": [
+   {
+    "letter": "A",
+    "text": "As a High Confidence Match that generates an alert, because the base version matches exactly"
+   },
+   {
+    "letter": "B",
+    "text": "As a Medium Confidence Match that is recorded as a finding but does not generate an alert on its own"
+   },
+   {
+    "letter": "C",
+    "text": "As No Match, because the observed version is different from the NVD version"
+   },
+   {
+    "letter": "D",
+    "text": "As a confirmed vulnerability, because the service is Directly Discovered"
+   }
+  ],
+  "optionsES": {
+   "A": "Como High Confidence Match que genera alerta, porque la versión base coincide exactamente",
+   "B": "Como Medium Confidence Match que se registra como finding pero no genera alerta por sí solo",
+   "C": "Como No Match, porque la versión observada es distinta de la versión en NVD",
+   "D": "Como vulnerabilidad confirmada, porque el servicio es Directly Discovered"
+  },
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: High Confidence requiere versión precisa en servicio y NVD; el carácter extra \"c\" lo impide.",
+   "B": "Correcta: versión coincide salvo un carácter extra → Medium Confidence: crea finding, no alerta (issue).",
+   "C": "Incorrecta: No Match aplica cuando la versión es otra (p. ej. 2.4.50); aquí solo difiere un carácter adicional.",
+   "D": "Incorrecta: un CVE inferido nunca está confirmado; confirmar requiere investigación, p. ej. Attack Surface Testing."
+  },
+  "expES": "XSIAM compara producto y versión del servicio contra NVD. High Confidence: versión precisa en ambos → genera alerta (issue). Medium Confidence: coincide parte de la versión pero hay caracteres adicionales (2.4.49c vs 2.4.49) → crea finding, sin alerta. En ambos casos el CVE es inferido: hay que investigar para confirmar que existe. Attack Surface Testing puede confirmarlo.",
+  "hint": "Fíjate en el carácter extra de la versión: ¿la coincidencia es precisa o parcial?",
+  "note": "Inferred CVE = sospecha, no confirmación. High → alerta; Medium → solo finding.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/externally-inferred-cves (High/Medium Confidence Match examples)"
+ },
+ {
+  "id": "N6B-007",
+  "domain": 6,
+  "sub": "6.6",
+  "difficulty": 2,
+  "qES": "Tras la compra de una filial, el SOC quiere entender cómo Cortex XSIAM ASM descubre y atribuye a la organización los assets expuestos a internet de esa filial, sin instalar nada en su red. ¿Qué dos métodos de atribución usa ASM? (Elige dos.)",
+  "qEN": "After acquiring a subsidiary, the SOC wants to understand how Cortex XSIAM ASM discovers internet-facing assets of that subsidiary and attributes them to the organization without installing anything in its network. Which two attribution methods does ASM use? (Choose two.)",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "ARP cache data collected by Cortex XDR agents"
+   },
+   {
+    "letter": "B",
+    "text": "IP range registration records in regional internet registries such as ARIN, RIPE or LACNIC"
+   },
+   {
+    "letter": "C",
+    "text": "Ping sweeps performed by the Broker VM Network Mapper"
+   },
+   {
+    "letter": "D",
+    "text": "Pathfinder data collectors deployed to unmanaged hosts"
+   },
+   {
+    "letter": "E",
+    "text": "An IP range that advertises one of the organization's certificates"
+   }
+  ],
+  "optionsES": {
+   "A": "Datos de caché ARP recolectados por agentes Cortex XDR",
+   "B": "Registros de rangos IP en registros regionales de internet como ARIN, RIPE o LACNIC",
+   "C": "Barridos de ping del Network Mapper del Broker VM",
+   "D": "Recolectores Pathfinder desplegados en hosts no administrados",
+   "E": "Un rango IP que anuncia uno de los certificados de la organización"
+  },
+  "answer": [
+   "B",
+   "E"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Incorrecta: el ARP cache alimenta la visibilidad de red interna; requiere agentes y no atribuye assets externos.",
+   "B": "Correcta: IP Registration: el registro del rango en un RIR menciona a la organización.",
+   "C": "Incorrecta: el Network Mapper escanea rangos internos para hosts no administrados; no es atribución ASM externa.",
+   "D": "Incorrecta: Pathfinder opera dentro de la red sobre hosts sin agente; no atribuye assets de internet.",
+   "E": "Correcta: Certificate: un rango IP que presenta un certificado de la organización se atribuye a ella."
+  },
+  "expES": "ASM atribuye assets desde afuera: IP Registration (RIRs ARIN, RIPE, APNIC, LACNIC, AFRINIC), ASN Advertisement (BGP), Domain Registration (Whois), Certificate, DNS y Self-Provided. Un analista experto supervisa el proceso (human-in-the-loop). ARP cache, Network Mapper y Pathfinder son fuentes de visibilidad de red interna, útiles para hallar hosts no administrados dentro de la red.",
+  "hint": "ASM mira desde afuera (outside-in); descarta todo lo que requiera presencia dentro de la red.",
+  "note": "Métodos de atribución ASM: IP Registration, ASN, Domain Registration, Certificate, DNS, Self-Provided.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/get-started-with-attack-surface-management/network-mapping (Asset discovery and attribution)"
+ },
+ {
+  "id": "N6B-008",
+  "domain": 6,
+  "sub": "6.7",
+  "difficulty": 1,
+  "qES": "¿Quién crea y actualiza los threat events que aparecen en el Attack Surface Threat Response Center?",
+  "qEN": "Who creates and updates the threat events that appear in the Attack Surface Threat Response Center?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Cortex XSIAM, automatically, whenever a threat intel feed ingests a new CVE indicator"
+   },
+   {
+    "letter": "B",
+    "text": "The SOC analyst, by promoting an incident to a threat event from the incident page"
+   },
+   {
+    "letter": "C",
+    "text": "A correlation rule that runs on the asset inventory dataset"
+   },
+   {
+    "letter": "D",
+    "text": "The Palo Alto Networks security research team, when a critical event occurs or new information about it is discovered"
+   }
+  ],
+  "optionsES": {
+   "A": "Cortex XSIAM, automáticamente, cada vez que un feed de threat intel ingiere un nuevo indicador CVE",
+   "B": "El analista del SOC, promoviendo un incidente a threat event desde la página del incidente",
+   "C": "Una correlation rule que corre sobre el dataset del inventario de assets",
+   "D": "El equipo de security research de Palo Alto Networks, cuando ocurre un evento crítico o se descubre nueva información sobre él"
+  },
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: los feeds de TIM crean indicadores, no threat events del Threat Response Center.",
+   "B": "Incorrecta: los analistas consumen los threat events; no los crean desde incidentes.",
+   "C": "Incorrecta: las correlation rules generan alertas, no threat events curados.",
+   "D": "Correcta: el equipo de research curó la lista: crea eventos críticos y los actualiza a medida que surge nueva información."
+  },
+  "expES": "El Threat Response Center es una lista curada de eventos de amenaza globales y zero-days. El equipo de security research crea un evento cuando lo considera suficientemente crítico y lo actualiza con frecuencia a medida que la amenaza evoluciona y se publican detalles del exploit. Cada evento incluye resumen, consecuencias del exploit, actividad previa y enlaces a fuentes.",
+  "hint": "La lista es \"curada\": piensa en quién hace la curaduría.",
+  "note": "En versiones nuevas de XSIAM esta página se llama Emerging Vulnerabilities; el examen usa Threat Response Center.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/threat-response-center (How often is the Threat Response Center updated?) ; https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/emerging-vulnerabilities"
+ },
+ {
+  "id": "N6B-009",
+  "domain": 6,
+  "sub": "6.7",
+  "difficulty": 2,
+  "qES": "Un analista abre la página de detalle de un threat event en el Threat Response Center para evaluar el impacto en su organización. ¿Qué dos elementos encontrará en esa página? (Elige dos.)",
+  "qEN": "An analyst opens the details page of a threat event in the Threat Response Center to assess its impact on the organization. Which two items will the analyst find on that page? (Choose two.)",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "A Live Terminal button to connect to the affected servers"
+   },
+   {
+    "letter": "B",
+    "text": "An option to isolate all affected external services from the network"
+   },
+   {
+    "letter": "C",
+    "text": "The affected software, including the affected versions"
+   },
+   {
+    "letter": "D",
+    "text": "An automatically created IOC rule for every CVE of the event"
+   },
+   {
+    "letter": "E",
+    "text": "The related attack surface rules and whether each one is enabled"
+   }
+  ],
+  "optionsES": {
+   "A": "Un botón de Live Terminal para conectarse a los servidores afectados",
+   "B": "Una opción para aislar de la red todos los servicios externos afectados",
+   "C": "El software afectado, incluidas las versiones afectadas",
+   "D": "Una regla IOC creada automáticamente para cada CVE del evento",
+   "E": "Las attack surface rules relacionadas y si cada una está habilitada"
+  },
+  "answer": [
+   "C",
+   "E"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Incorrecta: Live Terminal es una acción de respuesta en endpoints con agente; no está en el threat event.",
+   "B": "Incorrecta: el aislamiento es una acción de endpoint con agente, no del Threat Response Center.",
+   "C": "Correcta: el detalle lista el software afectado con sus versiones, más los CVEs relacionados con enlaces a NVD.",
+   "D": "Incorrecta: las reglas IOC se basan en indicadores como hash, IP o dominio; el evento no las crea.",
+   "E": "Correcta: muestra las attack surface rules relacionadas y su estado, para habilitar las relevantes."
+  },
+  "expES": "La página del threat event reúne: resumen de alertas relacionadas y su estado, attack surface rules relacionadas y si están habilitadas, incidentes activos por business unit y assignee (con enlaces), resumen de la amenaza y consecuencias, enlaces a fuentes, sugerencias de remediación y mitigación, software y versiones afectadas, y CVEs relacionados con enlaces a NVD.",
+  "hint": "La página sirve para investigar, evaluar exposición y planificar remediación, no para ejecutar respuestas en endpoints.",
+  "note": "Threat Response Center = review → research → assess impact → build remediation plan.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/threat-response-center/research-a-threat-event ; https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/emerging-vulnerabilities"
+ },
+ {
+  "id": "N6B-010",
+  "domain": 6,
+  "sub": "6.7",
+  "difficulty": 3,
+  "qES": "Revisa el exhibit. El gerente de TI concluye: \"No hay alertas ni incidentes, así que no estamos expuestos\". ¿Cuál es la evaluación correcta del analista?",
+  "qEN": "Review the exhibit. The IT manager concludes: \"There are no alerts or incidents, so we are not exposed.\" What is the correct assessment by the analyst?",
+  "exhibit": "Threat Response Center > Threat Event\nName: Unauthenticated RCE in ExampleVPN Gateway\nCVSS: 9.8   Active exploitation reported: Yes   Patch: Not available\nAffected software: ExampleVPN Gateway 7.0 - 7.4\nRelated attack surface rules:\n  Insecure ExampleVPN Gateway      Status: Disabled\n  ExampleVPN Gateway Server        Status: Disabled\nRelated alerts: 0     Active incidents: 0",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The conclusion is not supported, because the related rules are disabled; enable them and review new findings, which may appear within 24 hours"
+   },
+   {
+    "letter": "B",
+    "text": "The conclusion is correct, because the Threat Response Center only lists events that already affect the organization"
+   },
+   {
+    "letter": "C",
+    "text": "The analyst should create an alert exclusion for the event so it stops appearing in the list"
+   },
+   {
+    "letter": "D",
+    "text": "The analyst should wait for the next Vulnerability Assessment recalculation on the endpoints"
+   }
+  ],
+  "optionsES": {
+   "A": "La conclusión no se sostiene porque las reglas relacionadas están deshabilitadas; hay que habilitarlas y revisar findings nuevos, que pueden aparecer en 24 horas",
+   "B": "La conclusión es correcta, porque el Threat Response Center solo lista eventos que ya afectan a la organización",
+   "C": "El analista debe crear una alert exclusion para el evento, para que deje de aparecer en la lista",
+   "D": "El analista debe esperar el próximo recálculo de Vulnerability Assessment en los endpoints"
+  },
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Correcta: solo las reglas habilitadas generan alertas; con ambas deshabilitadas, 0 alertas no prueba ausencia de exposición.",
+   "B": "Incorrecta: la lista es global y curada; incluye eventos que podrían no afectarte, por eso hay que evaluar el impacto.",
+   "C": "Incorrecta: una alert exclusion suprime alertas futuras; no evalúa exposición y aquí empeoraría la visibilidad.",
+   "D": "Incorrecta: Vulnerability Assessment evalúa endpoints con agente; un gateway VPN expuesto a internet se evalúa con ASM."
+  },
+  "expES": "Un threat event lista sus attack surface rules relacionadas y su estado. Solo las reglas habilitadas crean alertas, y la mayoría viene deshabilitada por defecto. Con 0 alertas y reglas deshabilitadas no se puede concluir que no hay exposición. Lo correcto es habilitar las reglas relevantes desde el evento o desde Attack Surface Rules y monitorear: los findings aparecen dentro de 24 h si hay instancias.",
+  "hint": "¿Puede una regla deshabilitada generar alertas?",
+  "note": "Ante un nuevo threat event: revisa que sus reglas relacionadas estén habilitadas y luego monitorea las alertas.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/threat-response-center/research-a-threat-event ; https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/attack-surface-rules (Manage attack surface rules)"
+ },
+ {
+  "id": "N6B-011",
+  "domain": 6,
+  "sub": "6.7",
+  "difficulty": 2,
+  "qES": "El equipo revisa cuatro vulnerabilidades publicadas esta semana. Según los criterios documentados, ¿cuál es la candidata más probable para ser incluida como threat event en el Threat Response Center?",
+  "qEN": "The team reviews four vulnerabilities published this week. Based on the documented criteria, which one is the most likely to be included as a threat event in the Threat Response Center?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "A local privilege escalation in a desktop application that requires an authenticated user session"
+   },
+   {
+    "letter": "B",
+    "text": "A medium-severity XSS in an internal intranet portal that is not reachable from the internet"
+   },
+   {
+    "letter": "C",
+    "text": "An unauthenticated remote code execution flaw in an internet-facing VPN appliance, with no patch and a public proof of concept"
+   },
+   {
+    "letter": "D",
+    "text": "A denial-of-service bug in an office suite triggered only when a user opens a crafted file"
+   }
+  ],
+  "optionsES": {
+   "A": "Una escalada local de privilegios en una aplicación de escritorio que requiere sesión de usuario autenticada",
+   "B": "Un XSS de severidad media en un portal de intranet interno no accesible desde internet",
+   "C": "Una falla de ejecución remota de código sin autenticación en un appliance VPN expuesto a internet, sin parche y con prueba de concepto pública",
+   "D": "Un bug de denegación de servicio en una suite ofimática que solo se activa al abrir un archivo manipulado"
+  },
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: requiere acceso local autenticado; no es explotable remotamente desde internet.",
+   "B": "Incorrecta: severidad media y sin exposición a internet: no cumple los criterios de un threat event.",
+   "C": "Correcta: cumple los criterios: explotable remotamente sin autenticación por internet, sin parche y con PoC pública.",
+   "D": "Incorrecta: requiere interacción del usuario en el endpoint y no afecta la superficie de ataque externa."
+  },
+  "expES": "Los threat events suelen ser vulnerabilidades críticas o de alto riesgo explotables remotamente por internet. Criterios: ¿sin parche?, ¿weaponizada (KEV)?, ¿explotable remotamente sin autenticación?, ¿PoC o explotación activa?, ¿impacto amplio?, ¿producto atacado habitualmente?, ¿severidad Critical/High o CVSS ≥ 9?, ¿factores geopolíticos? Por eso el RCE sin autenticación en un VPN expuesto es el candidato típico.",
+  "hint": "El foco del Threat Response Center es la superficie de ataque EXTERNA y la explotación remota.",
+  "note": "Criterios clave: remoto + sin autenticación + sin parche + PoC o explotación activa + CVSS ≥ 9.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/threat-response-center (Which threat events are included?) ; https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/emerging-vulnerabilities"
+ },
+ {
+  "id": "N6B-012",
+  "domain": 6,
+  "sub": "6.7",
+  "difficulty": 2,
+  "qES": "Un servicio expuesto tiene un CVE inferido externamente. Antes de pedir un parche urgente, el analista quiere confirmar desde afuera que el servicio es realmente explotable, sin verificar a mano cada CVE inferido. ¿Qué capacidad de Cortex XSIAM debe usar?",
+  "qEN": "An exposed service has an externally inferred CVE. Before requesting an urgent patch, the analyst wants to confirm from the outside that the service is actually exploitable, without manually verifying every inferred CVE. Which Cortex XSIAM capability should the analyst use?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Vulnerability Assessment (Host Insights)"
+   },
+   {
+    "letter": "B",
+    "text": "Attack Surface Testing"
+   },
+   {
+    "letter": "C",
+    "text": "Live Terminal"
+   },
+   {
+    "letter": "D",
+    "text": "Malware scan"
+   }
+  ],
+  "optionsES": {
+   "A": "Vulnerability Assessment (Host Insights)",
+   "B": "Attack Surface Testing",
+   "C": "Live Terminal",
+   "D": "Malware scan"
+  },
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: evalúa CVEs de endpoints con agente, desde adentro; no confirma explotabilidad externa.",
+   "B": "Correcta: ejecuta exploits controlados diarios contra servicios externos aprobados y crea alertas por resultados positivos.",
+   "C": "Incorrecta: requiere agente en el endpoint y no valida explotabilidad desde la perspectiva de un atacante externo.",
+   "D": "Incorrecta: busca malware en un endpoint con agente; no valida vulnerabilidades de servicios expuestos."
+  },
+  "expES": "Attack Surface Testing (add-on ASM) confirma vulnerabilidades y misconfiguraciones de la superficie externa con exploits controlados que corren a diario sobre los targets aprobados (servicios Directly Discovered). Evita verificar a mano cada CVE inferido y crea alertas (issues) por resultados positivos. Para verlas, filtra Finding Sources = Cortex Attack Surface Testing.",
+  "hint": "Necesitas pasar de \"inferido\" a \"confirmado\" desde la perspectiva de un atacante externo.",
+  "note": "Inferred CVE → confirmar con Attack Surface Testing. Filtro útil: Finding Sources = Cortex Attack Surface Testing.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/attack-surface-testing"
+ },
+ {
+  "id": "N6B-013",
+  "domain": 6,
+  "sub": "6.7",
+  "difficulty": 3,
+  "qES": "El SOC habilitó Attack Surface Testing por primera vez y quiere explicar a infraestructura qué esperar. ¿Qué dos afirmaciones son correctas? (Elige dos.)",
+  "qEN": "The SOC has just enabled Attack Surface Testing for the first time and wants to explain to the infrastructure team what to expect. Which two statements are correct? (Choose two.)",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Tests run authenticated checks using service credentials stored in Cortex XSIAM"
+   },
+   {
+    "letter": "B",
+    "text": "All new tests released in the future are enabled automatically at every intrusiveness level"
+   },
+   {
+    "letter": "C",
+    "text": "Tests are launched from a Broker VM inside the corporate network"
+   },
+   {
+    "letter": "D",
+    "text": "Only directly-discovered services that were selected as targets are tested"
+   },
+   {
+    "letter": "E",
+    "text": "Existing tests with intrusiveness level 0 or 1 are enabled by default"
+   }
+  ],
+  "optionsES": {
+   "A": "Las pruebas hacen chequeos autenticados con credenciales de servicio guardadas en Cortex XSIAM",
+   "B": "Todas las pruebas nuevas que se publiquen se habilitan automáticamente en cualquier nivel de intrusividad",
+   "C": "Las pruebas se lanzan desde un Broker VM dentro de la red corporativa",
+   "D": "Solo se prueban los servicios directly-discovered seleccionados como targets",
+   "E": "Las pruebas existentes de nivel de intrusividad 0 o 1 quedan habilitadas por defecto"
+  },
+  "answer": [
+   "D",
+   "E"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Incorrecta: AST no hace pruebas autenticadas; solo prueba credenciales por defecto del fabricante sin ejecutar cambios.",
+   "B": "Incorrecta: las pruebas nuevas vienen deshabilitadas por defecto, salvo que configures un nivel de habilitación por defecto.",
+   "C": "Incorrecta: AST es solo externo, sobre la infraestructura de escaneo global de ASM; no necesita acceso interno.",
+   "D": "Correcta: los targets son servicios Directly Discovered (todos o un subconjunto) definidos en la configuración de AST.",
+   "E": "Correcta: al habilitar AST, las pruebas existentes de nivel 0 y 1 se habilitan por defecto."
+  },
+  "expES": "AST requiere aceptar un EULA y elegir targets: servicios Directly Discovered (todos o un subconjunto). Las pruebas son externas, corren a diario y se mapean por clasificación de servicio (p. ej. pruebas Apache solo sobre Apache). Al activarlo se habilitan las pruebas existentes de nivel 0 y 1. Las nuevas vienen deshabilitadas, salvo que definas un nivel por defecto. Hay 6 niveles de intrusividad, de 0 (no intrusivo) a 5 (compromiso total).",
+  "hint": "AST mira desde internet, no usa credenciales propias y empieza conservador en intrusividad.",
+  "note": "AST: externo, diario, sin pruebas autenticadas, targets = Directly Discovered, por defecto niveles 0-1.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/attack-surface-testing (Set up Attack Surface Testing, Task 3 y Task 4)"
+ },
+ {
+  "id": "N6B-014",
+  "domain": 6,
+  "sub": "6.7",
+  "difficulty": 2,
+  "qES": "Una alerta ASM reportó un servidor RDP expuesto. El dueño del servicio dice que cerró el puerto. Antes de resolver la alerta, el analista quiere una confirmación independiente de que la exposición ya no existe. ¿Qué debe usar?",
+  "qEN": "An ASM alert reported an exposed RDP server. The service owner says the port has been closed. Before resolving the alert, the analyst wants independent confirmation that the exposure no longer exists. What should the analyst use?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Disable the attack surface rule that generated the alert"
+   },
+   {
+    "letter": "B",
+    "text": "An XQL query on the xdr_data dataset filtered by port 3389"
+   },
+   {
+    "letter": "C",
+    "text": "Isolate the server from the Cortex XDR agent"
+   },
+   {
+    "letter": "D",
+    "text": "A remediation confirmation scan of the service"
+   }
+  ],
+  "optionsES": {
+   "A": "Deshabilitar la attack surface rule que generó la alerta",
+   "B": "Una query XQL sobre el dataset xdr_data filtrando por puerto 3389",
+   "C": "Aislar el servidor desde el agente Cortex XDR",
+   "D": "Un remediation confirmation scan del servicio"
+  },
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: deshabilitarla solo evita alertas nuevas; no confirma la remediación y la alerta abierta sigue abierta.",
+   "B": "Incorrecta: xdr_data contiene telemetría de endpoints con agente; no prueba exposición desde internet.",
+   "C": "Incorrecta: el aislamiento contiene un endpoint; no valida que el servicio dejó de estar expuesto.",
+   "D": "Correcta: reescanea el servicio con los mismos payloads e infraestructura del descubrimiento para validar la remediación."
+  },
+  "expES": "El remediation confirmation scan valida la resolución de una alerta ASM con los mismos payloads e infraestructura de escaneo global usados para descubrir el servicio. Así confirma que el riesgo se corrigió y que no se generará una alerta nueva en el próximo escaneo. En XSIAM lo ejecuta el sub-playbook \"Cortex ASM - Remediation Confirmation Scan\" dentro del flujo del playbook \"Cortex ASM - ASM Alert\".",
+  "hint": "La confirmación debe venir desde la misma perspectiva externa que detectó el problema.",
+  "note": "Flujo ASM: enriquecer → identificar dueño → remediar → notificar → validar con remediation confirmation scan.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/active-response/how-active-response-works (Remediation Confirmation Scanning) ; https://xsoar.pan.dev/docs/reference/playbooks/cortex-asm---remediation-confirmation-scan"
+ },
+ {
+  "id": "N6B-015",
+  "domain": 6,
+  "sub": "6.8",
+  "difficulty": 1,
+  "qES": "Las attack surface rules tienen una severidad predefinida asignada por el equipo de research de Cortex. ¿Qué severidad NUNCA es un valor por defecto, aunque el cliente puede asignarla?",
+  "qEN": "Attack surface rules have a predefined severity assigned by the Cortex research team. Which severity is NEVER a predefined default, although the customer can assign it?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Low"
+   },
+   {
+    "letter": "B",
+    "text": "Medium"
+   },
+   {
+    "letter": "C",
+    "text": "Critical"
+   },
+   {
+    "letter": "D",
+    "text": "High"
+   }
+  ],
+  "optionsES": {
+   "A": "Low",
+   "B": "Medium",
+   "C": "Critical",
+   "D": "High"
+  },
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: Low es una severidad por defecto (visibilidad, señal de baja confianza o riesgo mínimo).",
+   "B": "Incorrecta: Medium es una severidad por defecto (p. ej. certificado que vence en 30 días).",
+   "C": "Correcta: ninguna regla es Critical por defecto; queda reservada para que el cliente eleve reglas o alertas.",
+   "D": "Incorrecta: High es una severidad por defecto (software inseguro con CVE alto, RDP o bases de datos expuestas)."
+  },
+  "expES": "Toda attack surface rule trae por defecto Low, Medium o High. Critical nunca es valor predefinido: está reservado para que el cliente eleve las reglas o alertas que considere críticas. High cubre software con CVEs high/critical publicados y servicios riesgosos de exponer (RDP, BMS, bases de datos). Las alertas heredan la severidad de la regla.",
+  "hint": "Una severidad queda reservada para la decisión del cliente.",
+  "note": "Defaults: Low/Medium/High. Critical = solo si el cliente la sube.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/attack-surface-rules (Default attack surface rule severity)"
+ },
+ {
+  "id": "N6B-016",
+  "domain": 6,
+  "sub": "6.8",
+  "difficulty": 2,
+  "qES": "Una attack surface rule genera muchas alertas que el negocio aceptó como riesgo. El líder del SOC deshabilita la regla. ¿Qué ocurre con las alertas abiertas que esa regla ya había generado?",
+  "qEN": "An attack surface rule generates many alerts that the business has accepted as risk. The SOC lead disables the rule. What happens to the open alerts that the rule had already generated?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "They remain open until someone changes their status; the rule only stops creating new alerts"
+   },
+   {
+    "letter": "B",
+    "text": "They are automatically resolved by the system"
+   },
+   {
+    "letter": "C",
+    "text": "They are deleted from the alerts table"
+   },
+   {
+    "letter": "D",
+    "text": "They are converted into findings without alerts"
+   }
+  ],
+  "optionsES": {
+   "A": "Siguen abiertas hasta que alguien cambie su estado; la regla solo deja de crear alertas nuevas",
+   "B": "El sistema las resuelve automáticamente",
+   "C": "Se eliminan de la tabla de alertas",
+   "D": "Se convierten en findings sin alertas"
+  },
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Correcta: al deshabilitar, XSIAM deja de crear alertas nuevas, pero las abiertas siguen así hasta cambiar su estado.",
+   "B": "Incorrecta: deshabilitar no cierra alertas existentes; hay que gestionarlas manualmente.",
+   "C": "Incorrecta: las alertas no se borran al deshabilitar la regla; se mantienen abiertas.",
+   "D": "Incorrecta: no existe esa conversión; las alertas abiertas siguen abiertas hasta cambiar su estado."
+  },
+  "expES": "Al deshabilitar una attack surface rule, Cortex XSIAM deja de crear alertas (issues) nuevas para esa regla, pero las alertas abiertas siguen abiertas hasta que se cambie su estado. Por eso, después de deshabilitar la regla, el analista debe resolver o reclasificar las alertas existentes según el criterio aceptado.",
+  "hint": "Deshabilitar actúa hacia adelante, no hacia atrás.",
+  "note": "Deshabilitar regla ≠ cerrar alertas. Revisa y cierra manualmente las abiertas.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/attack-surface-rules (Manage attack surface rules)"
+ },
+ {
+  "id": "N6B-017",
+  "domain": 6,
+  "sub": "6.8",
+  "difficulty": 3,
+  "qES": "Revisa el exhibit. Después de la actualización del equipo de research, se detecta un nuevo servidor SMB expuesto. ¿Con qué severidad se creará la nueva alerta?",
+  "qEN": "Review the exhibit. After the research team update, a new exposed SMB server is detected. With which severity will the new alert be created?",
+  "exhibit": "Attack Surface Rules (excerpt)\nRule Name              Severity   Status    Last change\nInsecure OpenSSH       High       Enabled   default\nSMB Server             Critical   Enabled   changed by SOC lead (was Medium)\nExpiring Certificate   Medium     Disabled  default\n\nNotice: Cortex research team updated the default severity of \"SMB Server\" to High.",
+  "options": [
+   {
+    "letter": "A",
+    "text": "High, because the new default severity overrides previous customizations"
+   },
+   {
+    "letter": "B",
+    "text": "Medium, because alerts always keep the original default severity of the rule"
+   },
+   {
+    "letter": "C",
+    "text": "It depends only on the incident scoring rules configured in the tenant"
+   },
+   {
+    "letter": "D",
+    "text": "Critical, because alerts inherit the rule severity and the customer change is not overridden"
+   }
+  ],
+  "optionsES": {
+   "A": "High, porque la nueva severidad por defecto reemplaza las personalizaciones previas",
+   "B": "Medium, porque las alertas siempre mantienen la severidad original por defecto de la regla",
+   "C": "Depende solo de las incident scoring rules configuradas en el tenant",
+   "D": "Critical, porque las alertas heredan la severidad de la regla y el cambio del cliente no se sobrescribe"
+  },
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: los cambios a la severidad por defecto nunca sobrescriben los cambios que hizo el cliente.",
+   "B": "Incorrecta: la alerta toma la severidad actual de la regla, no la original.",
+   "C": "Incorrecta: las scoring rules calculan un score de incidente; la severidad de la alerta ASM viene de la regla.",
+   "D": "Correcta: la alerta hereda la severidad de la regla (Critical), y la actualización por defecto no pisa el cambio del cliente."
+  },
+  "expES": "Las alertas (issues) ASM se crean con la misma severidad de la attack surface rule que las generó. El equipo de research puede ajustar la severidad por defecto con nueva información, pero esos cambios nunca sobrescriben la severidad modificada por el cliente. Como el SOC lead subió SMB Server a Critical, las nuevas alertas serán Critical. La regla Expiring Certificate, deshabilitada, no genera alertas.",
+  "hint": "Dos reglas en juego: de dónde hereda la severidad la alerta y si el default puede pisar tu cambio.",
+  "note": "Severidad de alerta ASM = severidad actual de la regla. Tus cambios ganan sobre las actualizaciones de default.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/attack-surface-rules (Severity field; Default attack surface rule severity)"
+ },
+ {
+  "id": "N6B-018",
+  "domain": 6,
+  "sub": "6.8",
+  "difficulty": 2,
+  "qES": "Un analista nuevo revisa la página Attack Surface Rules después de activar el add-on de ASM y ve pocas alertas ASM. ¿Qué dos afirmaciones explican correctamente el comportamiento de las reglas? (Elige dos.)",
+  "qEN": "A new analyst reviews the Attack Surface Rules page after the ASM add-on is activated and sees few ASM alerts. Which two statements correctly explain how the rules behave? (Choose two.)",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Most attack surface rules are disabled by default, so the customer stays in control of its risk assessment"
+   },
+   {
+    "letter": "B",
+    "text": "All attack surface rules are enabled by default and must be disabled to reduce noise"
+   },
+   {
+    "letter": "C",
+    "text": "Attack surface rules only evaluate assets that have a Cortex XDR agent installed"
+   },
+   {
+    "letter": "D",
+    "text": "Analysts write new attack surface rules in XQL from the Attack Surface Rules page"
+   },
+   {
+    "letter": "E",
+    "text": "After a rule is enabled, new findings can appear within 24 hours if matching instances exist"
+   }
+  ],
+  "optionsES": {
+   "A": "La mayoría de las attack surface rules vienen deshabilitadas por defecto, para que el cliente controle su evaluación de riesgo",
+   "B": "Todas las attack surface rules vienen habilitadas por defecto y hay que deshabilitarlas para reducir ruido",
+   "C": "Las attack surface rules solo evalúan assets con agente Cortex XDR instalado",
+   "D": "Los analistas escriben nuevas attack surface rules en XQL desde la página Attack Surface Rules",
+   "E": "Tras habilitar una regla, pueden aparecer findings nuevos dentro de 24 horas si existen instancias"
+  },
+  "answer": [
+   "A",
+   "E"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Correcta: la mayoría viene deshabilitada por defecto; se recomienda revisarlas y habilitar las relevantes.",
+   "B": "Incorrecta: es al revés: la mayoría viene deshabilitada; solo algunas vienen habilitadas.",
+   "C": "Incorrecta: las reglas calzan sobre resultados de escaneo global de internet; no dependen del agente.",
+   "D": "Incorrecta: las attack surface rules son definiciones administradas por Cortex; en la página se habilitan y se ajusta la severidad.",
+   "E": "Correcta: al habilitar una regla, los findings aparecen dentro de 24 h si hay instancias en la superficie de ataque."
+  },
+  "expES": "Las attack surface rules son definiciones administradas por Cortex XSIAM que calzan sobre resultados del escaneo global ASM. La mayoría viene deshabilitada por defecto, para que el cliente controle su evaluación de riesgo. Las reglas liberadas a pedido de clientes específicos vienen habilitadas sin importar su severidad. Al habilitar una regla, los findings aparecen dentro de 24 h. Desde la página se habilita, deshabilita y cambia la severidad.",
+  "hint": "Pocas alertas tras activar ASM suele ser un tema de habilitación de reglas, no de agentes.",
+  "note": "Revisa periódicamente Attack Surface Rules y habilita las relevantes; espera hasta 24 h por findings.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/attack-surface-rules (Default attack surface rule enablement status; Manage attack surface rules)"
+ },
+ {
+  "id": "N6B-019",
+  "domain": 6,
+  "sub": "6.8",
+  "difficulty": 1,
+  "qES": "¿Qué es una attack surface rule en Cortex XSIAM?",
+  "qEN": "What is an attack surface rule in Cortex XSIAM?",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "A user-defined XQL query that runs on a schedule and creates alerts from ingested logs"
+   },
+   {
+    "letter": "B",
+    "text": "A definition managed by Cortex XSIAM that identifies risks on the external attack surface by matching ASM scan results"
+   },
+   {
+    "letter": "C",
+    "text": "A rule that matches endpoint behavior, such as process or file activity, collected by the agent"
+   },
+   {
+    "letter": "D",
+    "text": "A rule that blocks or detects indicators such as hashes, IPs or domains from Threat Intel Management"
+   }
+  ],
+  "optionsES": {
+   "A": "Una query XQL definida por el usuario que corre programada y crea alertas desde logs ingeridos",
+   "B": "Una definición administrada por Cortex XSIAM que identifica riesgos de la superficie de ataque externa calzando resultados de escaneo ASM",
+   "C": "Una regla que calza comportamiento de endpoint, como actividad de procesos o archivos, recolectada por el agente",
+   "D": "Una regla que bloquea o detecta indicadores como hashes, IPs o dominios desde Threat Intel Management"
+  },
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "whyES": {
+   "A": "Incorrecta: eso describe una correlation rule.",
+   "B": "Correcta: es una definición administrada por Cortex que calza resultados del escaneo ASM; habilitada, genera alertas.",
+   "C": "Incorrecta: eso describe una regla BIOC.",
+   "D": "Incorrecta: eso describe las indicator rules (prevention/detection) de TIM o las reglas IOC."
+  },
+  "expES": "Una attack surface rule es una definición administrada por Cortex XSIAM (no escrita por el cliente) que identifica riesgos en la superficie de ataque al calzar los resultados del escaneo global ASM, como activos expuestos o mal configurados. Define qué se busca y el riesgo asociado. Cuando está habilitada y detecta una instancia, crea una alerta (en versiones nuevas: finding + issue).",
+  "hint": "Piensa en quién mantiene la regla y sobre qué datos opera: escaneos de internet.",
+  "note": "Correlation = XQL propia; BIOC = comportamiento de endpoint; IOC = indicadores; ASR = escaneo externo administrado por Cortex.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/attack-surface-rules ; 02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.1.4 Attack Surface Rules"
+ },
+ {
+  "id": "N6B-020",
+  "domain": 6,
+  "sub": "6.8",
+  "difficulty": 3,
+  "qES": "El CISO pide habilitar las attack surface rules alineadas con la directiva BOD-23-02 de CISA, pero antes quiere estimar cuánta carga de trabajo nueva generará en el SOC. ¿Qué dos campos de la tabla Attack Surface Rules debe usar el analista? (Elige dos.)",
+  "qEN": "The CISO asks to enable the attack surface rules aligned with CISA directive BOD-23-02 but first wants to estimate how much new workload this will create for the SOC. Which two fields of the Attack Surface Rules table should the analyst use? (Choose two.)",
+  "exhibit": null,
+  "options": [
+   {
+    "letter": "A",
+    "text": "Has Remediation Rule"
+   },
+   {
+    "letter": "B",
+    "text": "Modified"
+   },
+   {
+    "letter": "C",
+    "text": "ASM Alert Categories"
+   },
+   {
+    "letter": "D",
+    "text": "Rule ID"
+   },
+   {
+    "letter": "E",
+    "text": "Estimated Alert Count"
+   }
+  ],
+  "optionsES": {
+   "A": "Has Remediation Rule",
+   "B": "Modified",
+   "C": "ASM Alert Categories",
+   "D": "Rule ID",
+   "E": "Estimated Alert Count"
+  },
+  "answer": [
+   "C",
+   "E"
+  ],
+  "choose": 2,
+  "whyES": {
+   "A": "Incorrecta: indica si existe una remediation path rule (add-on Active Response); no sirve para filtrar por BOD ni estimar volumen.",
+   "B": "Incorrecta: muestra la fecha del último cambio de la regla; no indica alineación con CISA ni volumen de alertas.",
+   "C": "Correcta: la categorización del research team referencia publicaciones como BOD-22-01 o BOD-23-02 de CISA.",
+   "D": "Incorrecta: solo identifica la regla; no agrupa por directiva ni estima alertas.",
+   "E": "Correcta: estima cuántas alertas creará la regla si se habilita: sirve para dimensionar la carga."
+  },
+  "expES": "La tabla Attack Surface Rules incluye ASM Alert Categories (categorización del equipo de research, a menudo basada en publicaciones como BOD-22-01 o BOD-23-02 de CISA), Estimated Alert Count (alertas estimadas si se habilita la regla), Has Remediation Rule (add-on Active Response), Remediation Guidance, Severity, Status, Modified, Rule ID y Rule Name. Filtrar por categoría y revisar el conteo estimado permite planificar la habilitación.",
+  "hint": "Un campo agrupa reglas por referencia normativa y otro anticipa el volumen.",
+  "note": "Antes de habilitar en masa, revisa Estimated Alert Count para no saturar la cola del SOC.",
+  "ref": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/attack-surface-management/attack-surface-management-detections/attack-surface-rules (Attack Surface Rules table fields)"
+ }
+]

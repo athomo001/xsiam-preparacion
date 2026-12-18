@@ -1,0 +1,977 @@
+[
+  {
+    "id": "N5-001",
+    "domain": 5,
+    "sub": "5.1",
+    "difficulty": 2,
+    "qES": "Según el exhibit, ¿qué política de prevención se aplica a FIN-SRV-01 y cómo puede el analista confirmarlo desde la consola?",
+    "qEN": "Based on the exhibit, which prevention policy is applied to FIN-SRV-01, and how can the analyst confirm it from the console?",
+    "exhibit": "Prevention > Policy Rules (Windows)\n#  Policy name     Target                  Malware profile\n1  Servers-Strict  Group: Windows-Servers  Strict-Malware\n2  Finance-WS      Group: Finance          Finance-Malware\n3  Default         All Windows endpoints   Default\n\nEndpoint FIN-SRV-01 groups: Windows-Servers, Finance",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Servers-Strict; confirm it with right-click > Endpoint Data > View Endpoint Policy."
+      },
+      {
+        "letter": "B",
+        "text": "Finance-WS, because the more specific group target always wins."
+      },
+      {
+        "letter": "C",
+        "text": "Both policies are merged and the most restrictive setting of each profile wins."
+      },
+      {
+        "letter": "D",
+        "text": "Default, because the endpoint matches more than one group."
+      }
+    ],
+    "optionsES": {
+      "A": "Servers-Strict; confirmarlo con clic derecho > Endpoint Data > View Endpoint Policy.",
+      "B": "Finance-WS, porque el grupo más específico siempre gana.",
+      "C": "Ambas políticas se combinan y gana la configuración más restrictiva de cada perfil.",
+      "D": "Default, porque el endpoint calza con más de un grupo."
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: el agente evalúa las reglas de arriba hacia abajo y aplica la primera que calza.",
+      "B": "Incorrecta: no existe regla de \"más específico\"; manda la posición en la tabla (first match).",
+      "C": "Incorrecta: las políticas no se combinan; solo una es la política activa del endpoint.",
+      "D": "Incorrecta: calzar con varios grupos no provoca fallback a Default; se aplica la primera coincidencia."
+    },
+    "expES": "Cada política se asigna a endpoints o grupos y contiene perfiles Exploit, Malware, Restrictions y Agent Settings (si no se especifica, se usa el default). El agente evalúa las Policy Rules de arriba hacia abajo y aplica la primera coincidencia como política activa. Para validar qué aplica a un endpoint, en All Endpoints se usa Endpoint Data > View Endpoint Policy.",
+    "hint": "Las reglas de política se evalúan en orden; piensa en \"first match\".",
+    "note": "Si un endpoint recibe la política equivocada, revisa el orden de las reglas antes de tocar los perfiles.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §3.8 Apply Security Profiles to Endpoints; §4.6.2 Endpoints Table (Endpoint Data > View Endpoint Policy)"
+  },
+  {
+    "id": "N5-002",
+    "domain": 5,
+    "sub": "5.1",
+    "difficulty": 1,
+    "qES": "El SOC detecta usuarios que ejecutan binarios desconocidos directamente desde pendrives USB en estaciones Windows. ¿Qué tipo de perfil permite bloquear la ejecución de archivos desde medios removibles?",
+    "qEN": "The SOC finds users launching unknown executables directly from USB drives on Windows workstations. Which endpoint profile type lets you block the execution of files from removable media?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Exploit profile"
+      },
+      {
+        "letter": "B",
+        "text": "Restrictions profile"
+      },
+      {
+        "letter": "C",
+        "text": "Agent Settings profile"
+      },
+      {
+        "letter": "D",
+        "text": "Exceptions profile"
+      }
+    ],
+    "optionsES": {
+      "A": "Perfil Exploit",
+      "B": "Perfil Restrictions",
+      "C": "Perfil Agent Settings",
+      "D": "Perfil Exceptions"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: Exploit protege contra explotación de vulnerabilidades en navegadores, procesos y SO, no por ubicación.",
+      "B": "Correcta: Restrictions limita dónde pueden ejecutarse archivos (removable media, network locations, optical drives); solo Windows.",
+      "C": "Incorrecta: Agent Settings configura el agente (disco, UI, tamper, proxy), no restricciones de ejecución.",
+      "D": "Incorrecta: Exceptions permite (no bloquea) procesos/archivos que la política detendría."
+    },
+    "expES": "Los Restrictions profiles limitan la superficie de ataque definiendo dónde y cómo los usuarios pueden ejecutar archivos: por ejemplo, desde carpetas locales específicas, ubicaciones de red, unidades ópticas o medios removibles. Son el único tipo de perfil soportado solo en Windows. Admiten allow list/block list según la capacidad.",
+    "hint": "Busca el perfil que controla \"desde dónde\" se ejecuta un archivo.",
+    "note": "Restrictions = solo Windows. Exploit y Malware = Windows, Mac y Linux (Malware también móviles).",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §3.6 Endpoint Security Profiles; §3.6.3 Add a New Restrictions Security Profile"
+  },
+  {
+    "id": "N5-003",
+    "domain": 5,
+    "sub": "5.1",
+    "difficulty": 3,
+    "qES": "El perfil Agent Settings de un grupo de servidores tiene habilitado XDR Agent Tampering Protection, pero durante un incidente un atacante con privilegios de administrador logró detener los servicios del agente. ¿Qué brecha de configuración lo explica con mayor probabilidad?",
+    "qEN": "The Agent Settings profile for a server group has XDR Agent Tampering Protection enabled, yet during an incident an attacker with administrator rights stopped the agent services. Which configuration gap most likely explains this?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The Restrictions profile does not include the agent installation folder in its block list."
+      },
+      {
+        "letter": "B",
+        "text": "Known Vulnerable Processes Protection in the Exploit profile is set to Report."
+      },
+      {
+        "letter": "C",
+        "text": "Anti Tampering Protection in the Malware profile is not set to Block, or that profile is not applied to the same endpoints."
+      },
+      {
+        "letter": "D",
+        "text": "An Uninstall Password was not configured in the Agent Settings profile."
+      }
+    ],
+    "optionsES": {
+      "A": "El perfil Restrictions no incluye la carpeta de instalación del agente en su block list.",
+      "B": "Known Vulnerable Processes Protection del perfil Exploit está en Report.",
+      "C": "Anti Tampering Protection del perfil Malware no está en Block, o ese perfil no se aplica a los mismos endpoints.",
+      "D": "No se configuró Uninstall Password en el perfil Agent Settings."
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: Restrictions controla desde dónde se ejecutan archivos, no la protección de servicios del agente.",
+      "B": "Incorrecta: esa capacidad protege procesos vulnerables conocidos, no los componentes del agente.",
+      "C": "Correcta: habilitar tampering en Agent Settings exige Anti Tampering = Block en Malware y ambos perfiles en los mismos endpoints.",
+      "D": "Incorrecta: el Uninstall Password protege la desinstalación, no la detención de servicios."
+    },
+    "expES": "La documentación indica que si se habilita XDR Agent Tampering Protection en Agent Settings, también hay que configurar Anti Tampering Protection en el perfil Malware en Block y asegurar que ambos perfiles se asignen a los mismos endpoints. Si falta cualquiera de las dos condiciones, la protección contra manipulación de servicios, procesos y archivos del agente no queda completa.",
+    "hint": "La protección anti-tampering depende de dos perfiles distintos.",
+    "note": "Al validar políticas, revisa la combinación de perfiles de la misma política, no cada perfil por separado.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §3.7.1 Add a New Agent Settings Profile (Agent Security / XDR Agent Tampering Protection)"
+  },
+  {
+    "id": "N5-004",
+    "domain": 5,
+    "sub": "5.1",
+    "difficulty": 3,
+    "qES": "El proceso de una aplicación de remuneraciones es terminado repetidamente por la acción de prevención de un módulo de seguridad específico (agentes 8.x). El negocio exige que no se bloquee, pero el SOC quiere seguir viendo alertas de esa actividad. ¿Qué DOS afirmaciones son correctas? (Elige dos.)",
+    "qEN": "A payroll application process is repeatedly terminated by the prevention action of one specific security module (agents 8.x). The business requires that it not be blocked, but the SOC still wants alert visibility for that activity. Which two statements are correct? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "An Alert Exclusion rule for the process stops the agent from terminating it."
+      },
+      {
+        "letter": "B",
+        "text": "A Disable Prevention Rule automatically applies to every security module on the endpoint."
+      },
+      {
+        "letter": "C",
+        "text": "An IOC/BIOC Suppression Rule combining hash, path, and signer is the right tool."
+      },
+      {
+        "letter": "D",
+        "text": "Create a Disable Prevention Rule targeting the process (hash, path, command line, or signer) and selecting only the relevant module."
+      },
+      {
+        "letter": "E",
+        "text": "Cortex XSIAM still generates alerts for activity that matches the Disable Prevention Rule."
+      }
+    ],
+    "optionsES": {
+      "A": "Una regla Alert Exclusion para el proceso evita que el agente lo termine.",
+      "B": "Una Disable Prevention Rule se aplica automáticamente a todos los módulos de seguridad del endpoint.",
+      "C": "Una IOC/BIOC Suppression Rule que combine hash, path y signer es la herramienta correcta.",
+      "D": "Crear una Disable Prevention Rule con el proceso como target (hash, path, command line o signer) y solo el módulo relevante.",
+      "E": "Cortex XSIAM sigue generando alertas para la actividad que calza con la Disable Prevention Rule."
+    },
+    "answer": [
+      "D",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: una alert exclusion solo suprime alertas en la consola; la prevención en el endpoint continúa.",
+      "B": "Incorrecta: se seleccionan uno o más módulos; las acciones de los demás módulos no se ven afectadas.",
+      "C": "Incorrecta: esas reglas aplican a reglas IOC/BIOC y solo soportan un atributo.",
+      "D": "Correcta: genera una excepción granular a las acciones de prevención de los módulos elegidos.",
+      "E": "Correcta: la documentación indica que se siguen generando alertas desde las reglas deshabilitadas."
+    },
+    "expES": "Las Disable Prevention Rules (Settings > Exception Configuration) permiten excluir signers, command line, hash o path de las acciones de prevención de módulos específicos, útil para procesos críticos que no deben terminarse. Requieren agente 7.9+, se seleccionan los módulos y XSIAM sigue generando alertas. En cambio, una Alert Exclusion solo deja de guardar alertas: el agente sigue actuando en el endpoint.",
+    "hint": "Distingue entre suprimir la alerta y saltarse la acción de prevención.",
+    "note": "Disable Prevention Rule: agente 7.9+, varios valores = deben cumplirse todos, requiere confirmar \"I understand the risk\".",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §3.9 Exception Configuration; §3.9.2 IOC/BIOC exception; §3.9.3 Add a Disable Prevention Rule"
+  },
+  {
+    "id": "N5-005",
+    "domain": 5,
+    "sub": "5.1",
+    "difficulty": 1,
+    "qES": "En un piloto, el equipo quiere que una capacidad del perfil Exploit permita los intentos de explotación contra una aplicación legacy, pero que igual se reporten a Cortex XSIAM para revisión. ¿Qué action mode debe usar?",
+    "qEN": "During a pilot, the team wants an Exploit profile capability to allow exploit attempts against a legacy application but still report them to Cortex XSIAM for review. Which action mode should be used?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Block"
+      },
+      {
+        "letter": "B",
+        "text": "Disabled"
+      },
+      {
+        "letter": "C",
+        "text": "Default"
+      },
+      {
+        "letter": "D",
+        "text": "Report"
+      }
+    ],
+    "optionsES": {
+      "A": "Block",
+      "B": "Disabled",
+      "C": "Default",
+      "D": "Report"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: Block detiene el ataque de explotación; el requisito es permitirlo.",
+      "B": "Incorrecta: Disabled desactiva el módulo: no analiza ni reporta intentos.",
+      "C": "Incorrecta: Default usa la configuración por defecto mostrada entre paréntesis, que puede ser Block.",
+      "D": "Correcta: Report permite la actividad de explotación pero la reporta a Cortex XSIAM."
+    },
+    "expES": "En perfiles Exploit (y Malware), cada capacidad puede configurarse en Block (bloquea), Report (permite pero reporta), Disabled (no analiza ni reporta) o Default (usa el valor por defecto, que la consola muestra entre paréntesis, p. ej. Default (Block)).",
+    "hint": "Necesitas visibilidad sin prevención.",
+    "note": "Al validar perfiles, un módulo en Report explica alertas \"Reported\" en vez de \"Prevented\".",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §3.6.1 Add a New Exploit Security Profile (Block / Report / Disabled / Default)"
+  },
+  {
+    "id": "N5-006",
+    "domain": 5,
+    "sub": "5.1",
+    "difficulty": 2,
+    "qES": "El SOC necesita poder aislar endpoints Windows VDI sin cortar la comunicación con el sistema de gestión del host VDI. ¿Qué se debe configurar antes de usar la acción de aislamiento?",
+    "qEN": "The SOC must be able to isolate Windows VDI endpoints without cutting communication with the VDI host management system. What must be configured before using the isolation action?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Add the VDI processes and corresponding IP addresses to the Network Isolation Allow List in the Agent Settings profile."
+      },
+      {
+        "letter": "B",
+        "text": "Add the VDI host share to the Network Location Files allow list in the Restrictions profile."
+      },
+      {
+        "letter": "C",
+        "text": "Add the VDI processes to Process Exceptions in an Exceptions profile."
+      },
+      {
+        "letter": "D",
+        "text": "Create an Alert Exclusion rule for the VDI hosts."
+      }
+    ],
+    "optionsES": {
+      "A": "Agregar los procesos VDI y sus IPs a la Network Isolation Allow List del perfil Agent Settings.",
+      "B": "Agregar el recurso del host VDI a la allow list Network Location Files del perfil Restrictions.",
+      "C": "Agregar los procesos VDI a Process Exceptions de un perfil Exceptions.",
+      "D": "Crear una regla Alert Exclusion para los hosts VDI."
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: la allow list de aislamiento (Response Actions en Agent Settings) mantiene esa comunicación durante el aislamiento.",
+      "B": "Incorrecta: Restrictions controla ejecución desde ubicaciones de red, no el tráfico permitido en aislamiento.",
+      "C": "Incorrecta: las excepciones de proceso evitan evaluación de módulos, no habilitan tráfico durante aislamiento.",
+      "D": "Incorrecta: una alert exclusion suprime alertas; no afecta el aislamiento de red."
+    },
+    "expES": "El aislamiento bloquea todo el tráfico salvo hacia Cortex XSIAM y lo incluido en la allow list. Para VDI, la guía exige configurar antes la Network Isolation Allow List (sección Response Actions del perfil Agent Settings) con los procesos VDI y sus IPs; si no, se puede interrumpir el acceso a la sesión. Se pueden usar comodines * en proceso o IP.",
+    "hint": "La excepción de tráfico para aislamiento vive en un perfil de configuración del agente.",
+    "note": "El campo Endpoint Isolated = Isolated indica que solo se permite Cortex XSIAM más IPs/procesos de la allow list.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §3.7.1 Agent Settings Profile (Response Actions / Network Isolation Allow List); §4.9.2 Isolate an Endpoint"
+  },
+  {
+    "id": "N5-007",
+    "domain": 5,
+    "sub": "5.2",
+    "difficulty": 2,
+    "qES": "Según el exhibit, ¿qué indica el Operational Status y cómo debe el analista determinar la causa?",
+    "qEN": "Based on the exhibit, what does the Operational Status indicate, and how should the analyst determine the cause?",
+    "exhibit": "Endpoints > All Endpoints\nEndpoint Name: HR-LT-044 | OS: Windows 11 | Agent: 8.x\nEndpoint Status: Connected | Last Seen: 3 minutes ago\nOperational Status: Partially protected\nEndpoint Isolated: Not Isolated\nScan Status: None",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The agent lost connectivity to the tenant; review the Endpoint Status history."
+      },
+      {
+        "letter": "B",
+        "text": "The agent reported one or more exceptions (e.g., a protection module not running); click the endpoint row to see the reasons in the detailed view."
+      },
+      {
+        "letter": "C",
+        "text": "An isolation action is pending; check Action Center > Isolation."
+      },
+      {
+        "letter": "D",
+        "text": "A malware scan is in progress and temporarily disables protection modules."
+      }
+    ],
+    "optionsES": {
+      "A": "El agente perdió conectividad con el tenant; revisar el historial de Endpoint Status.",
+      "B": "El agente reportó una o más excepciones (p. ej., un módulo de protección sin correr); clic en la fila para ver las razones en el detalle.",
+      "C": "Hay un aislamiento pendiente; revisar Action Center > Isolation.",
+      "D": "Hay un malware scan en curso que desactiva temporalmente los módulos de protección."
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el endpoint está Connected y visto hace 3 minutos; la conectividad no es el problema.",
+      "B": "Correcta: Partially protected = el agente reportó excepciones; el detalle del endpoint muestra por qué.",
+      "C": "Incorrecta: un aislamiento pendiente se ve en Endpoint Isolated (Pending Isolation), que aquí es Not Isolated.",
+      "D": "Incorrecta: Scan Status es None y un escaneo no desactiva módulos de protección."
+    },
+    "expES": "Operational Status refleja si el agente protege según sus políticas: Protected (corre como está configurado, sin excepciones), Partially protected (reportó una o más excepciones, p. ej. BTP, malware o exploit protection o XDR data collection sin correr) y Unprotected. Al hacer clic en la fila del endpoint, la vista detallada muestra por qué está parcialmente protegido.",
+    "hint": "Connected habla de conectividad; Operational Status habla de protección.",
+    "note": "Si falta la columna Operational Status en All Endpoints, agrégala a la tabla.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.6.2 Endpoints Table (Operational Status); 02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §3.2.2.13 Monitor agent operational status"
+  },
+  {
+    "id": "N5-008",
+    "domain": 5,
+    "sub": "5.2",
+    "difficulty": 1,
+    "qES": "¿Qué significa un Operational Status \"Unprotected\" en un endpoint?",
+    "qEN": "What does an Operational Status of \"Unprotected\" mean on an endpoint?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The agent is running as configured and reported no exceptions."
+      },
+      {
+        "letter": "B",
+        "text": "The agent reported one or more exceptions, but some modules still run."
+      },
+      {
+        "letter": "C",
+        "text": "The agent is not enforcing protection, for example it was shut down or both malware and behavioral threat protection are not running."
+      },
+      {
+        "letter": "D",
+        "text": "The endpoint has low available memory affecting the agent."
+      }
+    ],
+    "optionsES": {
+      "A": "El agente corre según lo configurado y no reportó excepciones.",
+      "B": "El agente reportó una o más excepciones, pero algunos módulos siguen corriendo.",
+      "C": "El agente no está aplicando protección; por ejemplo, fue detenido o no corren ni malware ni behavioral threat protection.",
+      "D": "El endpoint tiene poca memoria disponible y afecta al agente."
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: eso describe Protected.",
+      "B": "Incorrecta: eso describe Partially protected.",
+      "C": "Correcta: Unprotected indica que el agente no está protegiendo el endpoint.",
+      "D": "Incorrecta: eso corresponde al estado Local Resource Impact."
+    },
+    "expES": "Estados operacionales: Protected (todos los módulos corren como están configurados), Partially protected (una o más excepciones reportadas), Unprotected (el agente no aplica protección: p. ej., agente detenido, BTP y malware protection sin correr, o contenido no disponible). En Cortex XDR también existe Local Resource Impact (CPU/memoria insuficiente).",
+    "hint": "Es el peor de los estados operacionales.",
+    "note": "No confundas Unprotected (Operational Status) con Uninstalled (Endpoint Status).",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.6.2 Endpoints Table (Operational Status); 02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §3.2.2.13 Monitor agent operational status"
+  },
+  {
+    "id": "N5-009",
+    "domain": 5,
+    "sub": "5.2",
+    "difficulty": 3,
+    "qES": "Una notebook estándar estuvo apagada 3 días durante vacaciones del usuario. ¿Qué DOS afirmaciones sobre los campos de estado del endpoint son correctas? (Elige dos.)",
+    "qEN": "A standard laptop was powered off for 3 days during the user's vacation. Which two statements about the endpoint status fields are correct? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Endpoint Status changes to Connection Lost after the agent misses check-ins for 10 minutes."
+      },
+      {
+        "letter": "B",
+        "text": "After 3 days without check-in, the laptop shows Endpoint Status = Disconnected."
+      },
+      {
+        "letter": "C",
+        "text": "VDI Pending Log-on indicates a macOS endpoint waiting for user logon."
+      },
+      {
+        "letter": "D",
+        "text": "An Unprotected Operational Status means the agent was uninstalled."
+      },
+      {
+        "letter": "E",
+        "text": "Operational Status reports whether protection runs as configured; it is separate from the connectivity shown in Endpoint Status."
+      }
+    ],
+    "optionsES": {
+      "A": "Endpoint Status cambia a Connection Lost cuando el agente no hace check-in por 10 minutos.",
+      "B": "Tras 3 días sin check-in, la notebook muestra Endpoint Status = Disconnected.",
+      "C": "VDI Pending Log-on indica un endpoint macOS esperando el logon del usuario.",
+      "D": "Un Operational Status Unprotected significa que el agente fue desinstalado.",
+      "E": "Operational Status informa si la protección corre según lo configurado; es distinto de la conectividad de Endpoint Status."
+    },
+    "answer": [
+      "B",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: a los 10 minutos pasa a Disconnected; Connection Lost aplica desde 30 días (hasta 180) en endpoints estándar.",
+      "B": "Correcta: Disconnected cubre entre 10 minutos y 30 días sin check-in en endpoints estándar.",
+      "C": "Incorrecta: VDI Pending Log-on aplica solo a endpoints VDI no persistentes Windows.",
+      "D": "Incorrecta: la desinstalación se refleja en Endpoint Status = Uninstalled.",
+      "E": "Correcta: son campos distintos: uno es registro/conectividad y el otro estado de protección."
+    },
+    "expES": "Endpoint Status (registro/conectividad): Connected (check-in en 10 min), Disconnected (entre 10 min y 30 días), Connection Lost (30 a 180 días en estándar; 90 min a 6 h en VDI/sesiones temporales), VDI Pending Log-on (solo Windows) y Uninstalled. Operational Status (Protected, Partially protected, Unprotected) mide la protección. Una notebook apagada 3 días está Disconnected.",
+    "hint": "Separa conectividad de protección y recuerda las ventanas de tiempo.",
+    "note": "Connection Lost tiene 30 días por defecto como umbral para endpoints estándar.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.6.2 Endpoints Table (Endpoint Status, Operational Status)"
+  },
+  {
+    "id": "N5-010",
+    "domain": 5,
+    "sub": "5.2",
+    "difficulty": 2,
+    "qES": "TI está diagnosticando un problema de compatibilidad de una aplicación y pide desactivar temporalmente la protección del agente en 5 endpoints, manteniendo el envío de datos y la posibilidad de ejecutar acciones desde la consola. ¿Qué acción corresponde?",
+    "qEN": "IT is troubleshooting an application compatibility issue and asks to temporarily turn off agent protection on 5 endpoints while they keep sending data and still accept actions from the console. Which action should be used?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Uninstall the agent and reinstall it after testing."
+      },
+      {
+        "letter": "B",
+        "text": "Endpoint Control > Disable Capabilities (Live Terminal, Script Execution, File Retrieval)."
+      },
+      {
+        "letter": "C",
+        "text": "Isolate the endpoints until testing is complete."
+      },
+      {
+        "letter": "D",
+        "text": "Endpoint Control > Pause Endpoint Protection, then Resume Endpoint Protection when done."
+      }
+    ],
+    "optionsES": {
+      "A": "Desinstalar el agente y reinstalarlo después de la prueba.",
+      "B": "Endpoint Control > Disable Capabilities (Live Terminal, Script Execution, File Retrieval).",
+      "C": "Aislar los endpoints hasta terminar la prueba.",
+      "D": "Endpoint Control > Pause Endpoint Protection y luego Resume Endpoint Protection al terminar."
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: desinstalar corta la telemetría y la capacidad de ejecutar acciones.",
+      "B": "Incorrecta: no desactiva la protección y es irreversible: para revertir hay que reinstalar el agente.",
+      "C": "Incorrecta: el aislamiento corta la red; no desactiva los módulos de protección.",
+      "D": "Correcta: desde agente 7.7, pausa los perfiles manteniendo conectividad, envío de datos y acciones."
+    },
+    "expES": "Pause Endpoint Protection (agente 7.7+) ejecuta el agente con todos los perfiles deshabilitados pero manteniendo conectividad con Cortex XSIAM: sigue enviando datos y recibiendo acciones. El estado se ve en Manual Protection Pause (Protection Active, Pending Pause, Protection Paused, Pending Activation) y la acción se rastrea en el Action Center.",
+    "hint": "Hay una acción reversible específica para esto desde agente 7.7.",
+    "note": "Pausar la protección deja el equipo expuesto: deja un comentario (va al Management Audit log) y reanuda pronto.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.9.3 Pause Endpoint Protection"
+  },
+  {
+    "id": "N5-011",
+    "domain": 5,
+    "sub": "5.3",
+    "difficulty": 2,
+    "qES": "Un analista quiere revisar, en todos los endpoints, los eventos donde los agentes reportaron cambios no exitosos que pueden requerir intervención (por ejemplo, un servicio del agente que no inició). ¿Dónde y con qué filtro?",
+    "qEN": "An analyst wants to review, across all endpoints, events in which agents reported unsuccessful changes that may require intervention (for example, an agent service that failed to start). Where and with which filter?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Agent Audit Logs, filtered by Category = Monitoring"
+      },
+      {
+        "letter": "B",
+        "text": "Agent Audit Logs, filtered by Category = Audit"
+      },
+      {
+        "letter": "C",
+        "text": "Management Audit Logs, filtered by the agent service name"
+      },
+      {
+        "letter": "D",
+        "text": "Action Center > All Actions, filtered by Status = Failed"
+      }
+    ],
+    "optionsES": {
+      "A": "Agent Audit Logs, filtrando Category = Monitoring",
+      "B": "Agent Audit Logs, filtrando Category = Audit",
+      "C": "Management Audit Logs, filtrando por nombre del servicio del agente",
+      "D": "Action Center > All Actions, filtrando Status = Failed"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: Monitoring agrupa cambios no exitosos en el agente que pueden requerir intervención.",
+      "B": "Incorrecta: Audit registra cambios exitosos que indican comportamiento correcto.",
+      "C": "Incorrecta: Management Audit registra acciones de usuarios en la consola, no eventos reportados por el agente.",
+      "D": "Incorrecta: el Action Center sigue acciones iniciadas por usuarios, no eventos propios del agente."
+    },
+    "expES": "El agente registra eventos que monitorea y los reporta cada hora; se ven en la tabla Agent Audit Logs. Cada entrada tiene Category: Audit (cambios exitosos), Monitoring (cambios no exitosos que pueden requerir intervención) o Status (indicación de estado), además de Severity y Result. Estos logs también se pueden reenviar por email, syslog o Slack.",
+    "hint": "Hay tres categorías: cambios exitosos, no exitosos y estado.",
+    "note": "Agent Audit = lo que hace/reporta el agente. Management Audit = lo que hacen los usuarios en la consola.",
+    "ref": "02_Documentacion_Oficial/05_PaloAlto_Cortex_XDR_Admin_Guide.md §3.2.2.14 Monitor agent activity (Agent Audit categories); 02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §14.6 Monitor Agent Activity"
+  },
+  {
+    "id": "N5-012",
+    "domain": 5,
+    "sub": "5.3",
+    "difficulty": 1,
+    "qES": "¿Qué hace que se actualice el campo Last Seen de un endpoint en la tabla All Endpoints?",
+    "qEN": "What causes the Last Seen field of an endpoint in the All Endpoints table to update?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only an alert raised by the agent."
+      },
+      {
+        "letter": "B",
+        "text": "A periodic status report from the agent (once an hour), a manual check-in, or a security event."
+      },
+      {
+        "letter": "C",
+        "text": "The daily content update download."
+      },
+      {
+        "letter": "D",
+        "text": "Only when an analyst opens a Live Terminal session."
+      }
+    ],
+    "optionsES": {
+      "A": "Solo una alerta levantada por el agente.",
+      "B": "Un reporte periódico de estado del agente (una vez por hora), un check-in manual o un evento de seguridad.",
+      "C": "La descarga diaria de actualización de contenido.",
+      "D": "Solo cuando un analista abre una sesión de Live Terminal."
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: un evento de seguridad es una de las causas, pero no la única.",
+      "B": "Correcta: son las tres causas documentadas de cambio de estado que actualizan Last Seen.",
+      "C": "Incorrecta: el contenido tiene campos propios (Content Status, Last Content Update Time).",
+      "D": "Incorrecta: Live Terminal no es lo que alimenta Last Seen; además requiere actividad reciente."
+    },
+    "expES": "Last Seen es la fecha y hora del último cambio en el estado del agente: ocurre cuando Cortex XSIAM recibe el reporte periódico (una vez por hora), cuando un usuario hace un check-in manual o cuando ocurre un evento de seguridad. Los cambios de estado pueden demorar hasta 10 minutos en mostrarse.",
+    "hint": "Piensa en el reporte periódico del agente y otras dos causas.",
+    "note": "Last Seen es clave: Live Terminal exige actividad reportada en los últimos 90 minutos.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.6.2 Endpoints Table (Last Seen)"
+  },
+  {
+    "id": "N5-013",
+    "domain": 5,
+    "sub": "5.3",
+    "difficulty": 2,
+    "qES": "En una sesión de Live Terminal, el Task Manager muestra en tiempo real un árbol de procesos sospechoso que genera tráfico tipo beacon. El líder de IR quiere detener la actividad de inmediato sin matar los procesos, mientras se investiga la causa. ¿Qué acción usar?",
+    "qEN": "In a Live Terminal session, Task Manager shows in real time a suspicious process tree generating beacon-like traffic. The IR lead wants to stop the activity immediately without killing the processes while the cause is investigated. Which action should be used?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Terminate process on the whole process tree."
+      },
+      {
+        "letter": "B",
+        "text": "Mark as Interesting on the parent process."
+      },
+      {
+        "letter": "C",
+        "text": "Suspend process on the process (or process tree)."
+      },
+      {
+        "letter": "D",
+        "text": "Get WildFire verdict for the process."
+      }
+    ],
+    "optionsES": {
+      "A": "Terminate process sobre todo el árbol de procesos.",
+      "B": "Mark as Interesting sobre el proceso padre.",
+      "C": "Suspend process sobre el proceso (o árbol de procesos).",
+      "D": "Get WildFire verdict del proceso."
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: termina (mata) los procesos; el requisito es no matarlos.",
+      "B": "Incorrecta: solo etiqueta el proceso para el reporte de la sesión; no detiene la actividad.",
+      "C": "Correcta: suspende el proceso o árbol sin terminarlo; luego puede reanudarse (Resume process).",
+      "D": "Incorrecta: consulta el veredicto del hash; no detiene la ejecución."
+    },
+    "expES": "El Task Manager de Live Terminal permite monitorear procesos con atributos, dueño y recursos, en vista de lista o árbol. Acciones: Terminate process (proceso o árbol), Suspend process (detiene el ataque sin matarlo), Resume process, Open in VirusTotal, Get WildFire verdict, Get file hash, Download Binary (hasta 200 MB) y Mark as Interesting.",
+    "hint": "Hay una acción que detiene sin destruir y que se puede revertir.",
+    "note": "Los procesos conocidos como malware aparecen con un indicador rojo en el Task Manager.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.9.1 Initiate a Live Terminal Session (Manage Processes)"
+  },
+  {
+    "id": "N5-014",
+    "domain": 5,
+    "sub": "5.4",
+    "difficulty": 2,
+    "qES": "Un analista crea una única solicitud Files Retrieval para 6 rutas de archivo en 14 endpoints (unos 120 MB en total). ¿Qué DOS afirmaciones son correctas? (Elige dos.)",
+    "qEN": "An analyst creates a single Files Retrieval request for 6 file paths on 14 endpoints (about 120 MB total). Which two statements are correct? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The request exceeds the 20-file limit per request."
+      },
+      {
+        "letter": "B",
+        "text": "The 500 MB limit applies to each individual file, so the size is not a concern."
+      },
+      {
+        "letter": "C",
+        "text": "The request exceeds the 10-endpoint limit, so the targets must be split across requests."
+      },
+      {
+        "letter": "D",
+        "text": "Retrieved files remain available for download for 90 days."
+      },
+      {
+        "letter": "E",
+        "text": "After upload, the files are downloaded from the Action Center and retained for up to 30 days."
+      }
+    ],
+    "optionsES": {
+      "A": "La solicitud supera el límite de 20 archivos por solicitud.",
+      "B": "El límite de 500 MB aplica a cada archivo individual, así que el tamaño no preocupa.",
+      "C": "La solicitud supera el límite de 10 endpoints; hay que dividir los targets en varias solicitudes.",
+      "D": "Los archivos recuperados quedan disponibles para descarga por 90 días.",
+      "E": "Tras subirse, los archivos se descargan desde el Action Center y se retienen hasta 30 días."
+    },
+    "answer": [
+      "C",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: son 6 archivos, bajo el límite de 20.",
+      "B": "Incorrecta: los 500 MB son el tamaño total por solicitud, no por archivo.",
+      "C": "Correcta: cada solicitud admite hasta 20 archivos, 500 MB en total y 10 endpoints.",
+      "D": "Incorrecta: se retienen hasta 30 días; 90 días es lo que dura una acción visible en el Action Center.",
+      "E": "Correcta: el agente sube un archivo comprimido con los archivos y un log JSON, descargable desde el Action Center."
+    },
+    "expES": "Cada solicitud de file retrieval admite hasta 20 archivos, 500 MB en total y 10 endpoints distintos. El agente reúne los archivos en un archivo comprimido con un log JSON y los sube; se descargan desde el Action Center (Additional data / Download), y XSIAM los retiene hasta 30 días. Se puede cancelar solo para endpoints aún en Pending.",
+    "hint": "Revisa los tres límites por solicitud y la retención de archivos.",
+    "note": "20 archivos / 500 MB / 10 endpoints por solicitud; retención de archivos 30 días.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.6.3 Retrieve Files from an Endpoint; §4.6.1 Action Center (90 days)"
+  },
+  {
+    "id": "N5-015",
+    "domain": 5,
+    "sub": "5.4",
+    "difficulty": 1,
+    "qES": "Al descargar un archivo recuperado de un endpoint, el ZIP pide contraseña porque el tenant tiene habilitado Password Protection (for downloaded files). ¿Qué contraseña se usa?",
+    "qEN": "When downloading a file retrieved from an endpoint, the ZIP asks for a password because the tenant has Password Protection (for downloaded files) enabled. Which password should be used?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The password of the administrator who created the action"
+      },
+      {
+        "letter": "B",
+        "text": "infected"
+      },
+      {
+        "letter": "C",
+        "text": "The SHA256 hash of the file"
+      },
+      {
+        "letter": "D",
+        "text": "suspicious"
+      }
+    ],
+    "optionsES": {
+      "A": "La contraseña del administrador que creó la acción",
+      "B": "infected",
+      "C": "El hash SHA256 del archivo",
+      "D": "suspicious"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: no se usa la credencial del usuario; la contraseña es fija.",
+      "B": "Incorrecta: es una convención común en otras herramientas, no la documentada para Cortex XSIAM.",
+      "C": "Incorrecta: el hash no se usa como contraseña de descarga.",
+      "D": "Correcta: con Password Protection habilitado, la contraseña documentada es 'suspicious'."
+    },
+    "expES": "Si en Server Settings está habilitado Password Protection (for downloaded files), al descargar archivos recuperados desde el Action Center hay que ingresar la contraseña 'suspicious'. Esto evita ejecuciones accidentales de archivos potencialmente maliciosos al descargarlos.",
+    "hint": "La palabra describe el tipo de archivo que normalmente se recupera.",
+    "note": "Retrieved files: descarga desde Action Center, retención hasta 30 días, contraseña 'suspicious' si aplica.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.6.3 Retrieve Files from an Endpoint (NOTE: Password Protection)"
+  },
+  {
+    "id": "N5-016",
+    "domain": 5,
+    "sub": "5.4",
+    "difficulty": 3,
+    "qES": "Según el exhibit, ¿qué explica el estado de la acción y qué debe hacer el analista?",
+    "qEN": "Based on the exhibit, what explains the action status, and what should the analyst do?",
+    "exhibit": "Action Center > All Actions\nAction Type: Isolate | Created: Oct 01 09:12 | Created By: analyst1\nStatus: Expired | Expiration Date: Oct 08 09:12\nAdditional data > FIN-LT-07 | Status: Expired\n\nEndpoints > FIN-LT-07\nEndpoint Status: Disconnected (Last Seen: Sep 30 18:40)\nEndpoint Isolated: Not Isolated",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The endpoint never checked in within the 7-day expiration for Isolate, so the pending action expired unperformed; initiate isolation again (e.g., Rerun) and track it until the agent connects."
+      },
+      {
+        "letter": "B",
+        "text": "Isolation succeeded and was automatically reverted after 7 days; isolate it again."
+      },
+      {
+        "letter": "C",
+        "text": "Isolation is not supported on disconnected endpoints; use Live Terminal to block traffic instead."
+      },
+      {
+        "letter": "D",
+        "text": "The action was archived after 4 days; restore it from the archive."
+      }
+    ],
+    "optionsES": {
+      "A": "El endpoint no hizo check-in dentro de los 7 días de expiración de Isolate, la acción pendiente expiró sin ejecutarse; iniciar el aislamiento de nuevo (p. ej. Rerun) y seguirlo.",
+      "B": "El aislamiento funcionó y se revirtió automáticamente a los 7 días; volver a aislar.",
+      "C": "El aislamiento no se soporta en endpoints desconectados; usar Live Terminal para bloquear tráfico.",
+      "D": "La acción se archivó a los 4 días; restaurarla desde el archivo."
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: las acciones Pending que superan su expiración pasan a Expired y no se ejecutan.",
+      "B": "Incorrecta: Expired significa que ningún endpoint empezó la acción; no hubo aislamiento previo.",
+      "C": "Incorrecta: la acción queda pendiente hasta el próximo check-in; además Live Terminal exige actividad reciente.",
+      "D": "Incorrecta: 4 días es la expiración de acciones como malware scan; Isolate usa 7 días y Expired no es archivado."
+    },
+    "expES": "Las acciones se envían al agente en su próximo heartbeat. Por defecto, Agent Uninstall, Agent Upgrade, Files Retrieval, Isolate y Cancel Endpoint Isolation expiran a los 7 días; malware scans, quarantine y retrieval de datos a los 4 días. Al expirar, los endpoints aún en Pending pasan a Expired y no ejecutan la acción. Desde el menú se puede Rerun o Run on additional agents.",
+    "hint": "Compara la fecha de creación, la de expiración y el último check-in.",
+    "note": "Isolate = 7 días de expiración; malware scan = 4 días. Las acciones desaparecen del Action Center a los 90 días.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.6.1 Action Center (Expiration Date, Status); §4.6.1.1 Manage Endpoint Actions"
+  },
+  {
+    "id": "N5-017",
+    "domain": 5,
+    "sub": "5.4",
+    "difficulty": 2,
+    "qES": "El SOC quiere escaneos completos semanales de malware dormido en todos los endpoints Windows, incluso si un equipo está apagado a la hora programada. ¿Qué DOS afirmaciones son correctas? (Elige dos.)",
+    "qEN": "The SOC wants weekly full scans for dormant malware on all Windows endpoints, even if a device is powered off at the scheduled time. Which two statements are correct? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Periodic scans are configured in the Agent Settings profile."
+      },
+      {
+        "letter": "B",
+        "text": "If the endpoint is powered off at the scheduled time, that scan is skipped until the next schedule."
+      },
+      {
+        "letter": "C",
+        "text": "Recurring scans can only be scheduled from Action Center > New Action > Malware Scan."
+      },
+      {
+        "letter": "D",
+        "text": "Configure periodic scanning in the Malware Security profile applied to those endpoints."
+      },
+      {
+        "letter": "E",
+        "text": "If the endpoint is off at the scheduled time, the scan starts when it is powered on again."
+      }
+    ],
+    "optionsES": {
+      "A": "Los escaneos periódicos se configuran en el perfil Agent Settings.",
+      "B": "Si el endpoint está apagado a la hora programada, ese escaneo se omite hasta la próxima programación.",
+      "C": "Los escaneos recurrentes solo se programan desde Action Center > New Action > Malware Scan.",
+      "D": "Configurar periodic scanning en el perfil Malware Security aplicado a esos endpoints.",
+      "E": "Si el endpoint está apagado a la hora programada, el escaneo se inicia cuando vuelve a encenderse."
+    },
+    "answer": [
+      "D",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: el periodic scanning se configura en el perfil Malware.",
+      "B": "Incorrecta: el periodic scanning es persistente: se inicia al encender el equipo.",
+      "C": "Incorrecta: Malware Scan del Action Center es un escaneo on-demand (hasta 100 endpoints), no recurrente.",
+      "D": "Correcta: el periodic scan se define como parte del perfil Malware.",
+      "E": "Correcta: la guía indica que el escaneo periódico es persistente y se ejecuta al encender."
+    },
+    "expES": "Hay tres formas de escanear: System scan (on-demand desde Action Center/All Endpoints, hasta 100 endpoints, no disponible para endpoints inactivos), Periodic scan (configurado en el perfil Malware Security) y Custom scan (Windows, iniciado por el usuario). El escaneo periódico es persistente: si el equipo está apagado, se inicia al encenderse, sin afectar la programación futura.",
+    "hint": "Los escaneos recurrentes son parte de un perfil de prevención.",
+    "note": "Al instalar el agente con periodic scanning habilitado, se ejecuta un escaneo inicial sin importar el horario.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.6.5 Scan an Endpoint for Malware; §3.6.2 Add a New Malware Security Profile (periodic scanning)"
+  },
+  {
+    "id": "N5-018",
+    "domain": 5,
+    "sub": "5.4",
+    "difficulty": 2,
+    "qES": "Hoy el mismo analista abrió sesiones de Live Terminal en otros endpoints sin problema, pero para el endpoint del exhibit la opción aparece deshabilitada. Según el exhibit, ¿cuál es la causa?",
+    "qEN": "Today the same analyst opened Live Terminal sessions on other endpoints without issue, but for the endpoint in the exhibit the option is disabled. Based on the exhibit, what is the cause?",
+    "exhibit": "Endpoints > All Endpoints > ENG-WS-112\nOS: Windows 10 | Agent: 8.x\nEndpoint Status: Disconnected\nLast Seen: 5 hours ago\nDisabled Capabilities: (none)\nEndpoint Isolated: Not Isolated",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Live Terminal is not supported on Windows 10 endpoints."
+      },
+      {
+        "letter": "B",
+        "text": "Live Terminal requires endpoint activity reported within the last 90 minutes; the agent must reconnect first."
+      },
+      {
+        "letter": "C",
+        "text": "The Live Terminal capability was disabled on the endpoint and the agent must be reinstalled."
+      },
+      {
+        "letter": "D",
+        "text": "Live Terminal is only available after the endpoint is isolated."
+      }
+    ],
+    "optionsES": {
+      "A": "Live Terminal no se soporta en endpoints Windows 10.",
+      "B": "Live Terminal exige actividad del endpoint reportada en los últimos 90 minutos; el agente debe reconectarse.",
+      "C": "La capacidad Live Terminal fue deshabilitada en el endpoint y hay que reinstalar el agente.",
+      "D": "Live Terminal solo está disponible después de aislar el endpoint."
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: se soporta desde Windows 7 SP1 (con el parche WinCRT).",
+      "B": "Correcta: Last Seen hace 5 horas incumple el requisito de 90 minutos; para endpoints inactivos la opción se deshabilita.",
+      "C": "Incorrecta: Disabled Capabilities está vacío.",
+      "D": "Incorrecta: Live Terminal no requiere aislamiento; se usa en endpoints aislados o no."
+    },
+    "expES": "Requisitos de Live Terminal: Windows 7 SP1+ con KB 2999226, macOS 10.12+ o Linux soportado (agente 7.0+), y actividad del endpoint reportada en los últimos 90 minutos según Last Seen. Si el endpoint está inactivo o no cumple, la opción se deshabilita. El rol también importa (p. ej., Responder excluye Live Terminal), pero el escenario lo descarta.",
+    "hint": "Mira el timestamp de actividad del endpoint.",
+    "note": "Deshabilitar Live Terminal/Script Execution/File Retrieval en un endpoint es irreversible: requiere reinstalar el agente.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.9.1 Initiate a Live Terminal Session (requirements); §4.6.2 Endpoints Table (Disabled Capabilities)"
+  },
+  {
+    "id": "N5-019",
+    "domain": 5,
+    "sub": "5.4",
+    "difficulty": 3,
+    "qES": "Un analista usa Live Terminal en un endpoint Windows para recolectar evidencia. ¿Qué DOS afirmaciones son correctas? (Elige dos.)",
+    "qEN": "An analyst uses Live Terminal on a Windows endpoint to collect evidence. Which two statements are correct? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Each command runs independently; to run commands in one action, chain them with && (e.g., cd c:\\windows\\temp\\ && dir)."
+      },
+      {
+        "letter": "B",
+        "text": "A cd command persists for all following commands in the session."
+      },
+      {
+        "letter": "C",
+        "text": "File Explorer can browse and download from mapped network drives."
+      },
+      {
+        "letter": "D",
+        "text": "GUI-based commands such as winver open on the analyst's console."
+      },
+      {
+        "letter": "E",
+        "text": "Download Binary from Task Manager or File Explorer supports files up to 200 MB."
+      }
+    ],
+    "optionsES": {
+      "A": "Cada comando corre de forma independiente; para ejecutarlos en una acción se encadenan con && (p. ej. cd c:\\windows\\temp\\ && dir).",
+      "B": "Un comando cd persiste para todos los comandos siguientes de la sesión.",
+      "C": "File Explorer puede navegar y descargar desde unidades de red mapeadas.",
+      "D": "Comandos con GUI como winver se abren en la consola del analista.",
+      "E": "Download Binary desde Task Manager o File Explorer soporta archivos de hasta 200 MB."
+    },
+    "answer": [
+      "A",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Correcta: los comandos no son persistentes; un cd no se mantiene para el siguiente comando.",
+      "B": "Incorrecta: cada comando corre de forma independiente y no persistente.",
+      "C": "Incorrecta: las unidades de red no están soportadas en el File Explorer de Live Terminal.",
+      "D": "Incorrecta: en Windows no se pueden ejecutar comandos cmd basados en GUI como winver o appwiz.cpl.",
+      "E": "Correcta: Live Terminal permite descargar archivos de hasta 200 MB y subir de hasta 40 MB."
+    },
+    "expES": "Live Terminal permite navegar y gestionar archivos, procesos, comandos del SO y Python. Cada comando del SO es independiente y no persistente: se encadenan con &&. No corre comandos GUI como winver. File Explorer no soporta unidades de red. Se pueden descargar archivos de hasta 200 MB y subir de hasta 40 MB. Al desconectar se puede guardar el reporte de la sesión (las acciones no se guardan en el endpoint).",
+    "hint": "Piensa en cómo se comporta la línea de comandos remota y en los límites de descarga.",
+    "note": "Live Terminal: descarga 200 MB, carga 40 MB; file retrieval vía Action Center: 20 archivos/500 MB/10 endpoints.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.9.1 Initiate a Live Terminal Session (Manage Files, Run Operating System Commands)"
+  },
+  {
+    "id": "N5-020",
+    "domain": 5,
+    "sub": "5.4",
+    "difficulty": 3,
+    "qES": "Tras aislar un endpoint Windows comprometido, la sesión de Live Terminal funciona, pero el listado de algunas carpetas en File Explorer queda colgado. El equipo tenía recursos de red montados basados en IP. ¿Qué explica el comportamiento y qué se recomienda?",
+    "qEN": "After isolating a compromised Windows endpoint, the Live Terminal session works, but listing some folders in File Explorer hangs. The endpoint had IP-based network file shares mounted. What explains this, and what is recommended?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Isolation also blocks Live Terminal traffic; cancel isolation to finish the collection."
+      },
+      {
+        "letter": "B",
+        "text": "The agent must be upgraded; upgrades on isolated endpoints are queued and fix the issue."
+      },
+      {
+        "letter": "C",
+        "text": "Isolation also blocks IP-based file storage protocol traffic; unmount the mounted network shares."
+      },
+      {
+        "letter": "D",
+        "text": "Add the shares to the Network Location Files allow list in the Restrictions profile."
+      }
+    ],
+    "optionsES": {
+      "A": "El aislamiento también bloquea Live Terminal; cancelar el aislamiento para terminar la recolección.",
+      "B": "Hay que actualizar el agente; los upgrades en endpoints aislados quedan en cola y lo corrigen.",
+      "C": "El aislamiento también bloquea el tráfico de protocolos de almacenamiento basados en IP; desmontar los recursos de red montados.",
+      "D": "Agregar los recursos a la allow list Network Location Files del perfil Restrictions."
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: la sesión funciona: el tráfico hacia Cortex XSIAM se mantiene durante el aislamiento.",
+      "B": "Incorrecta: los upgrades de agente no están disponibles en endpoints aislados.",
+      "C": "Correcta: la guía indica desmontar los network shares si las operaciones de archivos dejan de responder.",
+      "D": "Incorrecta: Restrictions controla ejecución desde rutas de red, no el tráfico permitido en aislamiento."
+    },
+    "expES": "El aislamiento detiene todo el tráfico salvo hacia Cortex XSIAM (y la allow list), incluido el tráfico de protocolos de almacenamiento de archivos basados en IP, lo que puede afectar endpoints con esos montajes. Si las operaciones del sistema de archivos dejan de responder (p. ej., no se puede listar una carpeta), se recomienda desmontar los network shares. Los upgrades del agente no están disponibles mientras está aislado.",
+    "hint": "Piensa en qué otro tráfico corta el aislamiento además de la navegación.",
+    "note": "Isolation: comentario obligatorio visible en Action Center > Isolation; cancelar con Cancel Endpoint Isolation.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.9.2 Isolate an Endpoint (NOTEs)"
+  }
+]

@@ -1,0 +1,735 @@
+[
+  {
+    "id": "N3-001",
+    "domain": 3,
+    "sub": "3.1",
+    "difficulty": 3,
+    "qES": "Según el exhibit, el SOC quiere que el \"Ransomware Response Playbook\" se ejecute automáticamente en alertas como la nueva alerta mostrada. ¿Qué se debe hacer?",
+    "qEN": "Based on the exhibit, the SOC wants the \"Ransomware Response Playbook\" to run automatically on alerts like the new alert shown. What should be done?",
+    "exhibit": "Playbook Triggers (priority order)\n#  Trigger name         Criteria                                        Playbook\n1  XDR Malware Triage   Source = XDR Agent AND Category = Malware       Malware - Generic Triage\n2  Ransomware Response  Alert name contains \"Ransomware\"                Ransomware Response Playbook\n\nNew alert: \"Ransomware Encryption Activity\"\nSource: XDR Agent | Category: Malware | Severity: High\nWork Plan: Malware - Generic Triage (running)",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Move the Ransomware Response trigger above the XDR Malware Triage trigger in the Playbook Triggers table."
+      },
+      {
+        "letter": "B",
+        "text": "Enable Quiet Mode on the Malware - Generic Triage playbook so it is skipped for ransomware alerts."
+      },
+      {
+        "letter": "C",
+        "text": "Create an alert exclusion rule for alerts with Category = Malware."
+      },
+      {
+        "letter": "D",
+        "text": "Raise the alert severity to Critical with a custom prioritization rule."
+      }
+    ],
+    "optionsES": {
+      "A": "Mover el trigger Ransomware Response sobre el trigger XDR Malware Triage en la tabla Playbook Triggers.",
+      "B": "Habilitar Quiet Mode en el playbook Malware - Generic Triage para que se omita en alertas de ransomware.",
+      "C": "Crear una regla de alert exclusion para alertas con Category = Malware.",
+      "D": "Subir la severidad de la alerta a Critical con una regla de priorización personalizada."
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: la alerta calza con ambos triggers y el primero de la tabla tiene prioridad; subir el trigger de ransomware hace que ese playbook gane.",
+      "B": "Incorrecta: Quiet Mode solo oculta inputs/outputs y no extrae indicadores; no cambia qué trigger se aplica.",
+      "C": "Incorrecta: una alert exclusion deja de guardar esas alertas; no habría alerta sobre la cual correr ningún playbook.",
+      "D": "Incorrecta: la severidad/score no reordena los triggers; la alerta seguiría calzando primero con el trigger #1."
+    },
+    "expES": "Un playbook trigger es un filtro sobre alertas. Cuando una alerta calza con varios triggers, se respeta la prioridad de la tabla: el primero tiene precedencia, luego el segundo, etc. Aquí la alerta cumple los criterios del trigger #1 (XDR Agent + Malware) y del #2 (nombre contiene Ransomware), por eso corre Malware - Generic Triage. Para que corra el playbook de ransomware hay que reordenar la tabla.",
+    "hint": "Piensa en cómo se evalúan varios triggers que calzan con la misma alerta.",
+    "note": "Triggers recomendados se agregan arriba de la tabla; los creados manualmente, abajo. El orden define la prioridad.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.5.2.5.1 Playbook triggers (priority of playbook triggers)"
+  },
+  {
+    "id": "N3-002",
+    "domain": 3,
+    "sub": "3.1",
+    "difficulty": 1,
+    "qES": "Un ingeniero agrega varios playbook triggers desde la tabla Playbook Trigger Recommendations (content pack Core - Investigation and Response). ¿Dónde quedan ubicados en la tabla Playbook Triggers?",
+    "qEN": "An engineer adds several triggers from the Playbook Trigger Recommendations table (Core - Investigation and Response content pack). Where are these triggers placed in the Playbook Triggers table?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "At the bottom of the table, below all existing triggers."
+      },
+      {
+        "letter": "B",
+        "text": "At the top of the table."
+      },
+      {
+        "letter": "C",
+        "text": "Sorted alphabetically by trigger name."
+      },
+      {
+        "letter": "D",
+        "text": "Next to the trigger of the playbook with the same name, replacing it."
+      }
+    ],
+    "optionsES": {
+      "A": "Al final de la tabla, bajo todos los triggers existentes.",
+      "B": "Al inicio (arriba) de la tabla.",
+      "C": "Ordenados alfabéticamente por nombre del trigger.",
+      "D": "Junto al trigger del playbook con el mismo nombre, reemplazándolo."
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: esa es la ubicación de los triggers creados manualmente (New Trigger), no de los recomendados.",
+      "B": "Correcta: los triggers recomendados agregados (desde la tabla o desde el incidente) se insertan arriba de la tabla.",
+      "C": "Incorrecta: la tabla no se ordena por nombre; el orden es la prioridad de evaluación y se ajusta manualmente.",
+      "D": "Incorrecta: agregar un recomendado no reemplaza triggers existentes; se suma a la tabla."
+    },
+    "expES": "La documentación indica que todos los playbook triggers recomendados que se agregan (desde el incidente o desde la tabla de recomendaciones) quedan al inicio de la tabla Playbook Triggers, mientras que los triggers nuevos creados manualmente quedan al final. Como la posición define la prioridad, conviene revisar el orden y guardar los cambios.",
+    "hint": "Recomendados y manuales no quedan en el mismo extremo de la tabla.",
+    "note": "Recomendados = arriba; manuales = abajo. Después de agregar, verifica el orden y guarda la tabla.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.5.2.5.1 Playbook triggers; §4.5.2.5.3 Add a Recommended Playbook Trigger"
+  },
+  {
+    "id": "N3-003",
+    "domain": 3,
+    "sub": "3.1",
+    "difficulty": 2,
+    "qES": "Una alerta BIOC (MITRE T1036 Masquerading) no tenía playbook asociado; en el Work Plan, XSIAM recomendó el playbook de Masquerading y el analista lo ejecutó. Al resolver el incidente, quiere que futuras alertas similares ejecuten ese playbook automáticamente. ¿Qué debe hacer?",
+    "qEN": "A BIOC alert (MITRE T1036 Masquerading) had no playbook attached; in the Work Plan, Cortex XSIAM recommended the Masquerading playbook and the analyst ran it. When resolving the incident, the analyst wants similar future alerts to run that playbook automatically. What should the analyst do?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Star the incident so that future matching alerts inherit the playbook."
+      },
+      {
+        "letter": "B",
+        "text": "Create a scheduled XQL query that runs the playbook every hour."
+      },
+      {
+        "letter": "C",
+        "text": "Accept the recommended trigger in the Recommended Triggers for Alerts in this Incident table shown when resolving the incident."
+      },
+      {
+        "letter": "D",
+        "text": "Add the playbook as an ad-hoc task in the alert Work Plan."
+      }
+    ],
+    "optionsES": {
+      "A": "Marcar con estrella (star) el incidente para que futuras alertas hereden el playbook.",
+      "B": "Crear una scheduled query XQL que ejecute el playbook cada hora.",
+      "C": "Aceptar el trigger recomendado en la tabla Recommended Triggers for Alerts in this Incident que aparece al resolver.",
+      "D": "Agregar el playbook como tarea ad-hoc en el Work Plan de la alerta."
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el starring destaca incidentes/alertas para priorización; no asigna playbooks.",
+      "B": "Incorrecta: las scheduled queries XQL no ejecutan playbooks sobre alertas nuevas.",
+      "C": "Correcta: al marcar el incidente como resuelto se ofrece crear el playbook trigger para que alertas similares lo ejecuten automáticamente.",
+      "D": "Incorrecta: una tarea ad-hoc aplica solo a esa ejecución del Work Plan, no a alertas futuras."
+    },
+    "expES": "Cuando XSIAM recomienda un playbook para una alerta sin playbook conectado, al resolver el incidente se solicita crear un playbook trigger: en la tabla Recommended Triggers for Alerts in this Incident se eligen los triggers a agregar, y la próxima alerta similar ejecutará el playbook automáticamente. No es obligatorio haber corrido el playbook recomendado para que aparezca; un playbook no recomendado no aparece.",
+    "hint": "XSIAM ofrece algo justo en el momento de cerrar/resolver el incidente.",
+    "note": "Tres caminos para triggers: crearlo manualmente, agregar uno recomendado desde la tabla, o aceptarlo al resolver un incidente.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.5.2.5.1 Playbook triggers (Add the Playbook Trigger after resolving an incident)"
+  },
+  {
+    "id": "N3-004",
+    "domain": 3,
+    "sub": "3.1",
+    "difficulty": 2,
+    "qES": "Un playbook de phishing parseó el correo y extrajo varias direcciones de email. Durante la investigación manual, el analista quiere enriquecer esas direcciones con el playbook Email Address Enrichment solo para esta alerta, sin modificar el playbook original. ¿Qué debe hacer?",
+    "qEN": "A phishing playbook parsed an email and extracted several email addresses. During the manual investigation, the analyst wants to enrich those addresses with the Email Address Enrichment playbook for this alert only, without modifying the original playbook. What should the analyst do?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Detach the phishing playbook and add a sub-playbook task to it."
+      },
+      {
+        "letter": "B",
+        "text": "Create a playbook trigger for the Email Address Enrichment playbook."
+      },
+      {
+        "letter": "C",
+        "text": "Run the Email Address Enrichment playbook in the Playground."
+      },
+      {
+        "letter": "D",
+        "text": "Add an ad-hoc Playbook task in the alert Work Plan after the relevant task."
+      }
+    ],
+    "optionsES": {
+      "A": "Hacer detach del playbook de phishing y agregarle una tarea sub-playbook.",
+      "B": "Crear un playbook trigger para el playbook Email Address Enrichment.",
+      "C": "Ejecutar el playbook Email Address Enrichment en el Playground.",
+      "D": "Agregar una tarea ad-hoc de tipo Playbook en el Work Plan de la alerta, después de la tarea relevante."
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: modifica el playbook para todas las alertas futuras; el requisito es no cambiar el original.",
+      "B": "Incorrecta: un trigger afecta alertas futuras que calcen, no agrega enriquecimiento a esta ejecución.",
+      "C": "Incorrecta: el Playground no está conectado a la investigación activa; los resultados no quedan en la alerta.",
+      "D": "Correcta: las tareas ad-hoc aplican a esta iteración del playbook y pueden ser Standard o Playbook."
+    },
+    "expES": "En el Work Plan se pueden crear tareas ad-hoc para una ejecución específica del playbook: se pasa el cursor sobre una tarea, se hace clic en + y se elige Standard (una automatización) o Playbook. La guía usa justamente este ejemplo: usar Email Address Enrichment como tarea ad-hoc tras un playbook de phishing. El playbook original no cambia.",
+    "hint": "Busca una acción que afecte solo a esta ejecución del Work Plan.",
+    "note": "Ad-hoc task = solo esta investigación. Playbook trigger = alertas futuras. Detach/duplicate = cambia el playbook.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.10.5.5 Add ad-hoc tasks to a Work Plan"
+  },
+  {
+    "id": "N3-005",
+    "domain": 3,
+    "sub": "3.2",
+    "difficulty": 3,
+    "qES": "Una tarea de enriquecimiento de IP falla intermitentemente con errores HTTP 429 (rate limit). Requisito: reintentar 3 veces con 60 segundos entre intentos y, si sigue fallando, seguir una rama alternativa que notifique al líder del SOC en vez de detener el playbook. ¿Qué DOS configuraciones de la tarea cumplen esto? (Elige dos.)",
+    "qEN": "An IP enrichment task intermittently fails with HTTP 429 (rate limit) errors. Requirement: retry 3 times, 60 seconds apart, and if it still fails, follow an alternate branch that notifies the SOC lead instead of stopping the playbook. Which two task settings meet this requirement? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Set Error handling to \"Continue\"."
+      },
+      {
+        "letter": "B",
+        "text": "In the On Error settings, set Number of retries to 3 and Retry interval (seconds) to 60."
+      },
+      {
+        "letter": "C",
+        "text": "Select \"Skip this branch if this script/playbook is unavailable\" in the Advanced tab."
+      },
+      {
+        "letter": "D",
+        "text": "Increase Execution timeout (seconds) in the Advanced tab to 180."
+      },
+      {
+        "letter": "E",
+        "text": "Set Error handling to \"Continue on error path(s)\" and connect the error path to a notification task."
+      }
+    ],
+    "optionsES": {
+      "A": "Configurar Error handling en \"Continue\".",
+      "B": "En On Error, configurar Number of retries = 3 y Retry interval (seconds) = 60.",
+      "C": "Marcar \"Skip this branch if this script/playbook is unavailable\" en la pestaña Advanced.",
+      "D": "Aumentar Execution timeout (seconds) a 180 en la pestaña Advanced.",
+      "E": "Configurar Error handling en \"Continue on error path(s)\" y conectar la ruta de error a una tarea de notificación."
+    },
+    "answer": [
+      "B",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: \"Continue\" sigue por el camino normal; no lleva a una rama alternativa de notificación.",
+      "B": "Correcta: On Error define cuántas veces reintentar (default 0) y el intervalo entre reintentos (default 30 s).",
+      "C": "Incorrecta: aplica cuando no hay instancia disponible del script/playbook, no a errores en tiempo de ejecución.",
+      "D": "Incorrecta: solo cambia cuánto espera el comando; no reintenta ni define una rama alternativa.",
+      "E": "Correcta: tras agotar los reintentos, el playbook sigue por la ruta de error definida en vez de detenerse."
+    },
+    "expES": "La pestaña On Error de una tarea tiene tres campos: Number of retries (default 0), Retry interval en segundos (default 30) y Error handling con opciones Stop, Continue y Continue on error path(s). Para reintentar y luego desviarse a una rama alternativa se combinan los reintentos con \"Continue on error path(s)\", conectando la ruta de error (la marca roja) a la tarea de notificación.",
+    "hint": "Una configuración controla los reintentos; la otra, qué pasa cuando se agotan.",
+    "note": "Stop = el playbook se detiene en error; Continue = sigue camino normal; Continue on error path(s) = sigue por la ruta de error.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.10.5.2 Playbook task fields (On Error)"
+  },
+  {
+    "id": "N3-006",
+    "domain": 3,
+    "sub": "3.2",
+    "difficulty": 1,
+    "qES": "Se crea una tarea de playbook y su configuración On Error se deja con los valores por defecto. ¿Cuáles son Number of retries y Retry interval por defecto?",
+    "qEN": "A playbook task is created and its On Error settings are left at their defaults. What are the default Number of retries and Retry interval?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "0 retries; 30 seconds"
+      },
+      {
+        "letter": "B",
+        "text": "3 retries; 30 seconds"
+      },
+      {
+        "letter": "C",
+        "text": "1 retry; 60 seconds"
+      },
+      {
+        "letter": "D",
+        "text": "5 retries; 10 seconds"
+      }
+    ],
+    "optionsES": {
+      "A": "0 reintentos; 30 segundos",
+      "B": "3 reintentos; 30 segundos",
+      "C": "1 reintento; 60 segundos",
+      "D": "5 reintentos; 10 segundos"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: por defecto la tarea no se reintenta (0) y el intervalo entre reintentos es de 30 segundos.",
+      "B": "Incorrecta: el default de reintentos es 0; hay que configurarlos explícitamente.",
+      "C": "Incorrecta: ni la cantidad ni el intervalo corresponden a los valores por defecto (0 y 30 s).",
+      "D": "Incorrecta: no son los valores por defecto documentados (0 reintentos, 30 s)."
+    },
+    "expES": "En los campos On Error de una tarea, Number of retries tiene valor por defecto 0 y Retry interval (seconds) tiene valor por defecto 30. Es decir, si no se configura nada, una tarea que falla no se reintenta: hay que definir reintentos y el manejo de error (Stop, Continue o Continue on error path(s)).",
+    "hint": "Sin configuración explícita, ¿la tarea se reintenta?",
+    "note": "Memoriza: retries 0, interval 30 s. Para tareas de comunicación (Ask/Data Collection) la pestaña Timing usa minutos.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.10.5.2 Playbook task fields (On Error)"
+  },
+  {
+    "id": "N3-007",
+    "domain": 3,
+    "sub": "3.2",
+    "difficulty": 2,
+    "qES": "Un playbook debe enviar un formulario con varias preguntas a usuarios internos y externos para recopilar detalles de un incidente. ¿Qué DOS afirmaciones sobre la tarea Data Collection son correctas? (Elige dos.)",
+    "qEN": "A playbook must send a multi-question form to internal and external users to gather incident details. Which two statements about the Data Collection task are correct? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Recipients open the survey from a link and do not need to log in to Cortex XSIAM."
+      },
+      {
+        "letter": "B",
+        "text": "Only the first response received is used; later responses are discarded."
+      },
+      {
+        "letter": "C",
+        "text": "It is a conditional task, so each possible answer needs its own branch."
+      },
+      {
+        "letter": "D",
+        "text": "Recipients must answer inside the Incident War Room."
+      },
+      {
+        "letter": "E",
+        "text": "All responses, from one or many recipients, are recorded in the context data and can feed later tasks."
+      }
+    ],
+    "optionsES": {
+      "A": "Los destinatarios abren la encuesta desde un link y no necesitan autenticarse en Cortex XSIAM.",
+      "B": "Solo se usa la primera respuesta recibida; las siguientes se descartan.",
+      "C": "Es una tarea condicional, así que cada respuesta posible necesita su propia rama.",
+      "D": "Los destinatarios deben responder dentro del Incident War Room.",
+      "E": "Todas las respuestas, de uno o varios destinatarios, quedan en la context data y sirven de input a tareas posteriores."
+    },
+    "answer": [
+      "A",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Correcta: la encuesta reside en un sitio externo que no requiere autenticación.",
+      "B": "Incorrecta: ese es el comportamiento de la tarea Ask (pregunta única), no de Data Collection.",
+      "C": "Incorrecta: eso describe la tarea condicional Ask, donde cada respuesta define un camino.",
+      "D": "Incorrecta: se responde desde el link del mensaje (email, Slack, Teams), no en el War Room.",
+      "E": "Correcta: Data Collection registra todas las respuestas en el contexto, a diferencia de Ask."
+    },
+    "expES": "Data Collection es una encuesta multi-pregunta (formulario) a la que se accede por un link; no requiere login porque está en un sitio separado. Todas las respuestas se guardan en la context data. Ask, en cambio, es una tarea condicional de una sola pregunta: se usa solo la primera respuesta y cada respuesta posible debe tener su condición/rama.",
+    "hint": "Compara la encuesta multi-pregunta con la pregunta única condicional.",
+    "note": "Ask = 1 pregunta, primera respuesta, ramas. Data Collection = formulario, link por destinatario, todas las respuestas a contexto.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.10.5.4 Communication tasks (Ask tasks, Data collection tasks)"
+  },
+  {
+    "id": "N3-008",
+    "domain": 3,
+    "sub": "3.2",
+    "difficulty": 3,
+    "qES": "Según el exhibit, ¿cuántas veces se ejecuta el sub-playbook y qué valores de input usa en la segunda iteración?",
+    "qEN": "Based on the exhibit, how many times does the sub-playbook run, and which input values does it use in the second iteration?",
+    "exhibit": "Parent playbook task: \"Enrich Endpoint\" (sub-playbook)\nLoop tab: For each input | Sleep between iterations: 5 s\n\nSub-playbook inputs:\n  Input x = 1,2,3,4\n  Input y = a,b,c,d\n  Input z = 9",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It runs 4 times; the second iteration uses 2, b, 9."
+      },
+      {
+        "letter": "B",
+        "text": "It runs 4 times; the second iteration uses 2 and b."
+      },
+      {
+        "letter": "C",
+        "text": "It runs once, taking all inputs as a whole."
+      },
+      {
+        "letter": "D",
+        "text": "It runs 9 times, once per input value."
+      }
+    ],
+    "optionsES": {
+      "A": "Se ejecuta 4 veces; la segunda iteración usa 2, b, 9.",
+      "B": "Se ejecuta 4 veces; la segunda iteración usa 2 y b.",
+      "C": "Se ejecuta una vez, tomando todos los inputs como un todo.",
+      "D": "Se ejecuta 9 veces, una por cada valor de input."
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: z tiene un solo ítem y solo se usa en la primera iteración.",
+      "B": "Correcta: con listas de distinto largo se recorren por posición: 1,a,9 / 2,b / 3,c / 4,d.",
+      "C": "Incorrecta: ese es el comportamiento de Built-in/Choose Loop Automation, no de For each input.",
+      "D": "Incorrecta: no itera por cada valor individual; itera por posición en las listas."
+    },
+    "expES": "Con For each input, el loop termina al procesar el último ítem. Si hay varias listas de distinto largo, se usa el primer conjunto, luego el segundo, etc. El ejemplo oficial: x=1,2,3,4; y=a,b,c,d; z=9 produce 1,a,9 / 2,b / 3,c / 4,d. Con Built-in o Choose Loop Automation, en cambio, el loop sale por una condición y los inputs se toman completos.",
+    "hint": "Las listas se recorren en paralelo por posición; ¿qué pasa con la lista más corta?",
+    "note": "Máximo de iteraciones por defecto: 100. Si el input de una tarea es un array, se itera automáticamente.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.10.11 Configure a sub-playbook loop"
+  },
+  {
+    "id": "N3-009",
+    "domain": 3,
+    "sub": "3.2",
+    "difficulty": 2,
+    "qES": "En el Work Plan de una alerta, el analista ve que las tareas de un playbook no muestran inputs ni outputs y no se extrajeron indicadores; aun así, los errores y warnings aparecen en el War Room y los datos están en la context data. ¿Cuál es la causa más probable?",
+    "qEN": "In an alert Work Plan, the analyst sees that a playbook's tasks do not display inputs or outputs and no indicators were extracted; however, errors and warnings appear in the War Room and the data is in the context data. What is the most likely cause?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "The tasks are configured with Run without a worker."
+      },
+      {
+        "letter": "B",
+        "text": "Indicator Extraction mode is set to Out of band."
+      },
+      {
+        "letter": "C",
+        "text": "The playbook (or the tasks) is running in Quiet Mode."
+      },
+      {
+        "letter": "D",
+        "text": "The playbook was detached from its content pack."
+      }
+    ],
+    "optionsES": {
+      "A": "Las tareas están configuradas con Run without a worker.",
+      "B": "Indicator Extraction mode está en Out of band.",
+      "C": "El playbook (o las tareas) corre en Quiet Mode.",
+      "D": "El playbook fue desacoplado (detached) de su content pack."
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: esa opción define si la tarea necesita un worker; no oculta inputs/outputs.",
+      "B": "Incorrecta: Out of band enriquece en paralelo; no oculta inputs/outputs de las tareas.",
+      "C": "Correcta: en Quiet Mode no se muestran inputs/outputs ni se extraen indicadores; errores y warnings siguen en el War Room.",
+      "D": "Incorrecta: detach permite editarlo; no cambia cómo se muestran los resultados de las tareas."
+    },
+    "expES": "Quiet Mode se define a nivel de playbook (Advanced) o por tarea. Las tareas no muestran inputs ni outputs y no extraen indicadores, y no se indexan para búsqueda, pero la información sigue en la context data y los errores/warnings se escriben en el War Room. Se recomienda para playbooks con mucho volumen, como los de TIM, donde viene habilitado por defecto.",
+    "hint": "Es una opción pensada para rendimiento en playbooks de alto volumen.",
+    "note": "!getInvPlaybookMetaData en el War Room ayuda a decidir si usar Quiet Mode midiendo el tamaño de inputs/outputs.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.10.3 Manage playbook settings (Quiet Mode); §4.10.5.2 task fields"
+  },
+  {
+    "id": "N3-010",
+    "domain": 3,
+    "sub": "3.2",
+    "difficulty": 1,
+    "qES": "Un playbook debe decidir su camino según si una IP es interna o externa, usando el script IsIPInRanges. ¿Qué opción de tarea condicional corresponde?",
+    "qEN": "A playbook must choose its path based on whether an IP address is internal or external, using the IsIPInRanges script. Which conditional task option should be used?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ask"
+      },
+      {
+        "letter": "B",
+        "text": "Manual"
+      },
+      {
+        "letter": "C",
+        "text": "Data Collection"
+      },
+      {
+        "letter": "D",
+        "text": "Choose automation"
+      }
+    ],
+    "optionsES": {
+      "A": "Ask",
+      "B": "Manual",
+      "C": "Data Collection",
+      "D": "Choose automation"
+    },
+    "answer": [
+      "D"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: Ask envía una pregunta a un usuario y la respuesta define el camino; no evalúa un script.",
+      "B": "Incorrecta: Manual requiere que un analista resuelva la condición a mano.",
+      "C": "Incorrecta: Data Collection es una tarea de comunicación (formulario), no una opción de tarea condicional.",
+      "D": "Correcta: crea la condición en base al resultado de un script, como el ejemplo oficial IsIPInRanges."
+    },
+    "expES": "Al crear una tarea Conditional se elige entre Built-in (enunciado lógico sobre datos del playbook), Manual (resuelta por un analista), Ask (encuesta de una pregunta) y Choose automation (condición basada en el resultado de un script). La guía usa precisamente IsIPInRanges como ejemplo de Choose automation; en ese caso los inputs y outputs los define el script.",
+    "hint": "La decisión depende del resultado de un script.",
+    "note": "Conditional: Built-in, Manual, Ask, Choose automation. Una tarea condicional es el \"árbol de decisión\" del playbook.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.10.5.3 Create a conditional task"
+  },
+  {
+    "id": "N3-011",
+    "domain": 3,
+    "sub": "3.2",
+    "difficulty": 2,
+    "qES": "Un playbook inicia un timer \"Time to Remediate\". Mientras se espera la respuesta del dueño del activo, el SLA no debe contar, y luego debe seguir contando sin perder el tiempo acumulado. ¿Qué DOS afirmaciones son correctas? (Elige dos.)",
+    "qEN": "A playbook starts a \"Time to Remediate\" timer. While waiting for the asset owner's reply, the SLA must not count, and afterwards it must continue counting without losing accumulated time. Which two statements are correct? (Choose two.)",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Timers start automatically when the alert is created, so no start task is needed."
+      },
+      {
+        "letter": "B",
+        "text": "Timer.stop keeps the accumulated time, and startTimer resumes it later."
+      },
+      {
+        "letter": "C",
+        "text": "Timers keep running after the alert is closed until a task stops them."
+      },
+      {
+        "letter": "D",
+        "text": "Use Timer.pause while waiting; a paused timer can be started again without being reset."
+      },
+      {
+        "letter": "E",
+        "text": "If Timer.stop were used, the timer would need resetTimer before starting again, losing the accumulated time."
+      }
+    ],
+    "optionsES": {
+      "A": "Los timers parten solos cuando se crea la alerta, así que no se necesita tarea de inicio.",
+      "B": "Timer.stop conserva el tiempo acumulado y startTimer lo reanuda después.",
+      "C": "Los timers siguen corriendo tras cerrar la alerta hasta que una tarea los detenga.",
+      "D": "Usar Timer.pause durante la espera; un timer pausado puede iniciarse de nuevo sin resetearlo.",
+      "E": "Si se usara Timer.stop, habría que ejecutar resetTimer antes de reiniciarlo, perdiendo el tiempo acumulado."
+    },
+    "answer": [
+      "D",
+      "E"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: los timers no se inician automáticamente al crear la alerta salvo que un playbook los inicie.",
+      "B": "Incorrecta: tras un stop hay que usar resetTimer (borra los campos) antes de volver a iniciarlo.",
+      "C": "Incorrecta: los timers se detienen automáticamente al cerrar la alerta.",
+      "D": "Correcta: pause conserva el tiempo acumulado y se reanuda con Timer.start/startTimer.",
+      "E": "Correcta: stop da la corrida por terminada; resetTimer limpia todos los campos del timer."
+    },
+    "expES": "En una tarea (o section header) se puede asociar Timer.start, Timer.pause o Timer.stop. Pause conserva el tiempo acumulado y permite reanudar. Stop considera la corrida terminada: para volver a iniciar hay que usar resetTimer, que limpia los campos. Los timers no parten solos al crear la alerta y se detienen automáticamente al cerrarla. En CLI existen !startTimer, !pauseTimer, !stopTimer y !resetTimer.",
+    "hint": "Una acción conserva lo acumulado; la otra cierra la corrida.",
+    "note": "Para SLA que se reanuda: pause. Para terminar definitivamente: stop. Reiniciar tras stop exige resetTimer.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.5.2.7.1.2 Create Custom Alert Fields - Timer fields (Timer.start/pause/stop, startTimer, pauseTimer, stopTimer, resetTimer)"
+  },
+  {
+    "id": "N3-012",
+    "domain": 3,
+    "sub": "3.3",
+    "difficulty": 1,
+    "qES": "En el CLI del War Room, un analista quiere notificar a un compañero de su equipo sobre un hallazgo. ¿Qué carácter debe usar?",
+    "qEN": "In the War Room CLI, an analyst wants to notify a teammate about a finding. Which character should the analyst use?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "@"
+      },
+      {
+        "letter": "B",
+        "text": "!"
+      },
+      {
+        "letter": "C",
+        "text": "#"
+      },
+      {
+        "letter": "D",
+        "text": "$"
+      }
+    ],
+    "optionsES": {
+      "A": "@",
+      "B": "!",
+      "C": "#",
+      "D": "$"
+    },
+    "answer": [
+      "A"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Correcta: @ envía una notificación a administradores, equipos o analistas desde el War Room.",
+      "B": "Incorrecta: ! se usa para ejecutar comandos de integración, automatizaciones y comandos built-in.",
+      "C": "Incorrecta: # no es el prefijo documentado para notificar usuarios en el War Room.",
+      "D": "Incorrecta: $ no es un prefijo del CLI del War Room; las referencias a contexto usan ${...} en playbooks."
+    },
+    "expES": "El War Room funciona con ChatOps: en el CLI se escribe ! para ejecutar comandos de integración, automatizaciones (scripts) y comandos built-in, y @ para enviar una notificación a administradores, equipos o analistas. Además, entradas pueden marcarse como nota, etiquetarse y descargarse.",
+    "hint": "Es el mismo símbolo que se usa para mencionar personas en apps de chat.",
+    "note": "! = ejecutar comandos/scripts; @ = notificar; /playground_create = comando de sistema para recrear el Playground.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.5.2 Alert Investigation (War Room): \"type ! for integration commands... Add @ to send a notification\""
+  },
+  {
+    "id": "N3-013",
+    "domain": 3,
+    "sub": "3.3",
+    "difficulty": 2,
+    "qES": "Tras varios días probando comandos, el Playground del analista tiene archivos subidos, entradas y context data de prueba. Quiere borrarlo completo y partir con un Playground nuevo. ¿Qué debe ejecutar en el CLI?",
+    "qEN": "After several days of testing commands, the analyst's Playground contains uploaded files, entries, and test context data. The analyst wants to erase it completely and start with a new Playground. What should the analyst run in the CLI?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "!DeleteContext all=yes"
+      },
+      {
+        "letter": "B",
+        "text": "/playground_create"
+      },
+      {
+        "letter": "C",
+        "text": "!getInvPlaybookMetaData"
+      },
+      {
+        "letter": "D",
+        "text": "!deleteParentIncidentContext"
+      }
+    ],
+    "optionsES": {
+      "A": "!DeleteContext all=yes",
+      "B": "/playground_create",
+      "C": "!getInvPlaybookMetaData",
+      "D": "!deleteParentIncidentContext"
+    },
+    "answer": [
+      "B"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: solo limpia la context data; no elimina entradas ni archivos del Playground.",
+      "B": "Correcta: borra el Playground existente y crea uno nuevo.",
+      "C": "Incorrecta: analiza el tamaño de inputs/outputs de tareas de playbook; no reinicia el Playground.",
+      "D": "Incorrecta: borra contexto del incidente padre de una alerta, no el Playground."
+    },
+    "expES": "El Playground es un entorno no productivo, no conectado a una investigación activa, para probar scripts, comandos e integraciones sin afectar incidentes. Para borrarlo y crear uno nuevo se ejecuta el comando de sistema /playground_create. !DeleteContext all=yes solo limpia el contexto.",
+    "hint": "Los comandos de sistema no usan el prefijo !.",
+    "note": "El Playground también puede usarse como test data en el debugger de playbooks (archivos y contexto subidos).",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.10.15 Playgrounds; §4.10.14 Debugger (test data: Playground)"
+  },
+  {
+    "id": "N3-014",
+    "domain": 3,
+    "sub": "3.3",
+    "difficulty": 3,
+    "qES": "Según el exhibit, la alerta 4521 pertenece al incidente 310, que agrupa otras alertas con playbooks propios. ¿Qué DOS afirmaciones son correctas? (Elige dos.)",
+    "qEN": "Based on the exhibit, alert 4521 belongs to incident 310, which groups other alerts that run their own playbooks. Which two statements are correct? (Choose two.)",
+    "exhibit": "Alert War Room - Alert 4521 (Incident 310)\n> !Set key=ContainmentDone value=true\n  Done.\n> !setParentIncidentContext key=ContainmentDone value=true\n  Done.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The first command writes ContainmentDone to the incident 310 context because all alerts share it."
+      },
+      {
+        "letter": "B",
+        "text": "!deleteParentIncidentContext can only remove all incident context keys at once."
+      },
+      {
+        "letter": "C",
+        "text": "The first command writes ContainmentDone to the alert 4521 context."
+      },
+      {
+        "letter": "D",
+        "text": "The second command writes to the parent incident context, so playbooks on other alerts in incident 310 can check it."
+      },
+      {
+        "letter": "E",
+        "text": "Running !Set in the Incident War Room writes the key into every alert context of the incident."
+      }
+    ],
+    "optionsES": {
+      "A": "El primer comando escribe ContainmentDone en el contexto del incidente 310 porque todas las alertas lo comparten.",
+      "B": "!deleteParentIncidentContext solo puede borrar todas las llaves del contexto del incidente a la vez.",
+      "C": "El primer comando escribe ContainmentDone en el contexto de la alerta 4521.",
+      "D": "El segundo comando escribe en el contexto del incidente padre, así que playbooks de otras alertas del 310 pueden consultarlo.",
+      "E": "Ejecutar !Set en el Incident War Room escribe la llave en el contexto de cada alerta del incidente."
+    },
+    "answer": [
+      "C",
+      "D"
+    ],
+    "choose": 2,
+    "whyES": {
+      "A": "Incorrecta: !Set en el Alert War Room escribe en el contexto de la alerta, no del incidente.",
+      "B": "Incorrecta: permite borrar una llave específica o todo el contexto.",
+      "C": "Correcta: si !Set se ejecuta en el Alert War Room, el dato queda en el contexto de la alerta.",
+      "D": "Correcta: una alerta no ve el contexto de otras alertas; el contexto del incidente padre sirve para compartir estado.",
+      "E": "Incorrecta: en el Incident War Room, !Set escribe en el contexto del incidente, no en cada alerta."
+    },
+    "expES": "Por regla general, la context data se escribe en la alerta. Una alerta puede leer datos del incidente padre pero no el contexto de otras alertas. !Set escribe donde se ejecuta: Alert War Room → contexto de la alerta; Incident War Room → contexto del incidente. !setParentIncidentContext agrega datos al contexto del incidente padre, útil para evitar acciones duplicadas entre alertas; !deleteParentIncidentContext borra una llave o todo.",
+    "hint": "Fíjate en dónde se ejecuta cada comando y qué contexto puede ver una alerta.",
+    "note": "Para actualizar campos del incidente desde una alerta: !setParentIncidentFields (ej. incident_name=Malware).",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.5.2.2 Context Data Management (Set, setParentIncidentContext, deleteParentIncidentContext)"
+  },
+  {
+    "id": "N3-015",
+    "domain": 3,
+    "sub": "3.3",
+    "difficulty": 2,
+    "qES": "Un analista abre el Incident War Room buscando las entradas de ejecución de las tareas del playbook de phishing que corrió sobre una alerta del incidente, pero no las encuentra. ¿Dónde debe revisarlas?",
+    "qEN": "An analyst opens the Incident War Room looking for the execution entries of the phishing playbook tasks that ran on one of the incident's alerts, but cannot find them. Where should the analyst look?",
+    "exhibit": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "In the Action Center, under All Actions."
+      },
+      {
+        "letter": "B",
+        "text": "In the Playground, after re-running the playbook there."
+      },
+      {
+        "letter": "C",
+        "text": "In the War Room of the alert (Alert War Room) or its Work Plan."
+      },
+      {
+        "letter": "D",
+        "text": "In the incident Timeline tab, filtered by Playbook."
+      }
+    ],
+    "optionsES": {
+      "A": "En el Action Center, en All Actions.",
+      "B": "En el Playground, tras volver a ejecutar el playbook ahí.",
+      "C": "En el War Room de la alerta (Alert War Room) o en su Work Plan.",
+      "D": "En la pestaña Timeline del incidente, filtrada por Playbook."
+    },
+    "answer": [
+      "C"
+    ],
+    "choose": 1,
+    "whyES": {
+      "A": "Incorrecta: el Action Center registra acciones sobre endpoints, no entradas de tareas de playbook.",
+      "B": "Incorrecta: el Playground no está conectado a la investigación; no contiene las entradas de la alerta.",
+      "C": "Correcta: las entradas específicas de playbook están en el Alert War Room; el Incident War Room no las incluye.",
+      "D": "Incorrecta: el Timeline muestra la cronología del incidente, no las entradas de ejecución de tareas."
+    },
+    "expES": "Los playbooks corren sobre alertas. El Incident War Room se usa normalmente para comunicación y para investigar el incidente completo, pero a diferencia del Alert War Room no incluye entradas específicas de playbook. Para ver la ejecución, se abre la alerta (Alerts & Insights) y se revisa su War Room o su Work Plan.",
+    "hint": "Recuerda sobre qué objeto corren los playbooks en XSIAM.",
+    "note": "Incident War Room = comunicación/investigación global. Alert War Room = incluye entradas de playbook.",
+    "ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md §4.5.2 Alert Investigation (War Room): \"unlike the Alert War Room, it does not include playbook specific entries\""
+  }
+]

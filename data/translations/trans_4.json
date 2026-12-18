@@ -1,0 +1,1292 @@
+{
+ "Simulacro_05-Q25": {
+  "opts_es": {
+   "A": "Local Firewall Module (módulo de firewall local)",
+   "B": "WildFire Cloud Inspection (inspección en la nube de WildFire)",
+   "C": "Behavioral Threat Protection",
+   "D": "Static Analysis Engine (motor de análisis estático)"
+  },
+  "why_es": {
+   "A": "Incorrecta: el firewall del host controla tráfico de red; no analiza la estructura de archivos con ML.",
+   "B": "Incorrecta: WildFire analiza en la nube (sandbox), no localmente en el agente.",
+   "C": "Incorrecta: BTP vigila el comportamiento en ejecución (cadenas de eventos), no la estructura estática del archivo.",
+   "D": "Correcta: el análisis estático local con ML pre-ejecución (oficialmente Local Analysis) examina estructura y metadatos del archivo."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q26": {
+  "opts_es": {
+   "A": "CSV",
+   "B": "JSON o YAML",
+   "C": "XML",
+   "D": "ZIP"
+  },
+  "why_es": {
+   "A": "Incorrecta: CSV sirve para datos tabulares (p.ej. indicadores), no para definir playbooks.",
+   "B": "Correcta: los playbooks se serializan en YAML (formato nativo del contenido XSOAR/XSIAM) y también pueden manejarse como JSON.",
+   "C": "Incorrecta: XML no es el formato de definición de playbooks en XSIAM.",
+   "D": "Incorrecta: ZIP empaqueta content packs completos; no es el formato nativo de un playbook individual."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q27": {
+  "opts_es": {
+   "A": "dataset = dataset_A | append dataset = dataset_B",
+   "B": "merge dataset_A, dataset_B",
+   "C": "dataset = dataset_A joint dataset_B",
+   "D": "dataset in (dataset_A, dataset_B)"
+  },
+  "why_es": {
+   "A": "Incorrecta: la etapa \"append\" no existe en XQL; para combinar resultados de otra consulta se usa la etapa union.",
+   "B": "Incorrecta: \"merge\" no es una etapa XQL ni una forma válida de declarar datasets.",
+   "C": "Incorrecta: \"joint\" no existe; la etapa real es join, con sintaxis | join (dataset = ...) as alias ...",
+   "D": "Correcta: XQL permite consultar varios datasets a la vez con dataset in (A, B), útil para un timeline combinado."
+  },
+  "exp_es": "XQL permite consultar varios datasets en una sola consulta con dataset in (dataset_A, dataset_B). Para combinar los resultados de dos consultas distintas existe la etapa union, y para cruzar registros por un campo común, la etapa join. La etapa \"append\" no existe en XQL, por lo que la clave original (A) era incorrecta."
+ },
+ "Simulacro_05-Q28": {
+  "opts_es": {
+   "A": "table",
+   "B": "select",
+   "C": "dataset",
+   "D": "source"
+  },
+  "why_es": {
+   "A": "Incorrecta: \"table\" no es palabra clave de inicio en XQL; es terminología SQL genérica.",
+   "B": "Incorrecta: SELECT es SQL; XQL no lo usa para declarar el origen de datos.",
+   "C": "Correcta: toda consulta XQL comienza con dataset = <nombre> (o preset/datamodel), p.ej. dataset = xdr_data.",
+   "D": "Incorrecta: \"source\" no es la palabra clave XQL para declarar el origen de datos."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q29": {
+  "opts_es": {
+   "A": "network_connections_raw",
+   "B": "panw_ngfw_traffic_raw",
+   "C": "cortex_traffic_logs",
+   "D": "firewall_network_events_raw"
+  },
+  "why_es": {
+   "A": "Incorrecta: nombre inventado; no es el dataset de tráfico de NGFW.",
+   "B": "Correcta: los logs de tráfico de NGFW se almacenan en panw_ngfw_traffic_raw (patrón vendor_product_tipo_raw).",
+   "C": "Incorrecta: cortex_traffic_logs no es un dataset real de XSIAM.",
+   "D": "Incorrecta: firewall_network_events_raw no existe; no sigue el patrón vendor_product_tipo_raw."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q30": {
+  "opts_es": {
+   "A": "Playbook Builder (editor de playbooks)",
+   "B": "XQL Query Window (ventana de consultas XQL)",
+   "C": "Command Line Interface (interfaz de línea de comandos)",
+   "D": "Script Playground / Integration Test (prueba de integración)"
+  },
+  "why_es": {
+   "A": "Incorrecta: el editor diseña flujos; no es la herramienta para probar comandos de integración de forma aislada.",
+   "B": "Incorrecta: la ventana XQL consulta datos ingeridos; no ejecuta scripts ni comandos de integración.",
+   "C": "Incorrecta: no hay una CLI independiente para esto; los comandos (!comando) se ejecutan dentro del Playground o del War Room.",
+   "D": "Correcta: el Playground y el botón Test de la instancia ejecutan comandos/scripts con datos reales sin afectar incidentes."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q31": {
+  "opts_es": {
+   "A": "180 días",
+   "B": "15 días",
+   "C": "30 días",
+   "D": "90 días"
+  },
+  "why_es": {
+   "A": "Incorrecta: 180 días corresponde a la retención de alertas/incidentes, no al hot storage por defecto.",
+   "B": "Incorrecta: 15 días es menos que el hot storage incluido por defecto en la licencia.",
+   "C": "Correcta: la licencia estándar incluye ~30 días (31) de hot storage; se amplía con add-ons de retención.",
+   "D": "Incorrecta: 90 días no es el valor por defecto; requiere ampliar la retención hot con licencia adicional."
+  },
+  "exp_es": "La licencia estándar de Cortex XSIAM incluye por defecto alrededor de 30 días (31) de retención en hot storage, consultable al instante con XQL. Ese período se amplía con add-ons de retención hot y se complementa con cold storage para cumplimiento normativo. Los 180 días aplican a alertas e incidentes. La explicación original (90 días) no corresponde al valor por defecto."
+ },
+ "Simulacro_05-Q32": {
+  "opts_es": {
+   "A": "Hot Data Expansion (expansión de datos en caliente)",
+   "B": "Extended Data Retention (EDR) (retención extendida de datos)",
+   "C": "Cold Storage Backup (respaldo en almacenamiento frío)",
+   "D": "Archive Log Policy (política de archivo de logs)"
+  },
+  "why_es": {
+   "A": "Incorrecta: ampliar hot storage aumenta el almacenamiento de alto rendimiento, no el de bajo costo.",
+   "B": "Correcta (ambigua): es la única plausible, aunque el nombre oficial es retención en cold storage (Period-Based Retention), mínimo 6 meses.",
+   "C": "Incorrecta: suena plausible, pero XSIAM no ofrece un \"backup\"; la función real es retención en cold storage.",
+   "D": "Incorrecta: \"Archive Log Policy\" no es una configuración de retención de XSIAM."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q33": {
+  "opts_es": {
+   "A": "Resolution Category (categoría de resolución)",
+   "B": "Incident Type (tipo de incidente)",
+   "C": "Close Reason (motivo de cierre)",
+   "D": "Severity Type (tipo de severidad)"
+  },
+  "why_es": {
+   "A": "Incorrecta: no es el nombre del campo, aunque se parece al \"resolution reason\" de XSIAM (fuente de ambigüedad).",
+   "B": "Incorrecta: Incident Type clasifica la naturaleza del incidente (p.ej. phishing), no el resultado del cierre.",
+   "C": "Correcta: Close Reason (término XSOAR) registra True/False Positive; en XSIAM equivale al resolution reason del estado Resolved.",
+   "D": "Incorrecta: la severidad indica gravedad/prioridad, no la conclusión del análisis."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q34": {
+  "opts_es": {
+   "A": "Broker VM Database Links (vínculos de base de datos del Broker VM)",
+   "B": "System Data Models (modelos de datos del sistema)",
+   "C": "Local Ingestion Filters (filtros de ingesta locales)",
+   "D": "Marketplace Integration Packs (paquetes de integración del Marketplace)"
+  },
+  "why_es": {
+   "A": "Incorrecta: el Broker VM recolecta datos on-prem (incluye un DB Collector); no gestiona tickets en ServiceNow.",
+   "B": "Incorrecta: los data models (XDM) normalizan datos ingeridos; no interactúan con sistemas externos.",
+   "C": "Incorrecta: los filtros de ingesta controlan qué datos entran; no integran sistemas de ticketing.",
+   "D": "Correcta: el content pack de ServiceNow del Marketplace aporta la integración bidireccional vía API (crear/sincronizar tickets)."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q35": {
+  "opts_es": {
+   "A": "Pending / Waiting (pendiente / en espera)",
+   "B": "Suspended (suspendido)",
+   "C": "Deferred (diferido)",
+   "D": "Under Investigation (en investigación)"
+  },
+  "why_es": {
+   "A": "Correcta según la clave (pregunta inventada): XSIAM no tiene estado Pending/Waiting; solo New, Under Investigation y Resolved.",
+   "B": "Incorrecta: \"Suspended\" no es un estado de incidente en XSIAM.",
+   "C": "Incorrecta: \"Deferred\" no es un estado de incidente en XSIAM.",
+   "D": "Incorrecta según la clave; en la práctica, en XSIAM el incidente seguiría en Under Investigation mientras se espera al tercero."
+  },
+  "exp_es": "Pregunta inventada: Cortex XSIAM solo maneja los estados de incidente New, Under Investigation y Resolved (con su motivo de resolución). No existen Pending/Waiting, Suspended ni Deferred; esos estados vienen de XSOAR o de herramientas ITSM genéricas. La clave del banco es A, pero en un tenant real el incidente se mantendría en Under Investigation mientras se espera la respuesta externa."
+ },
+ "Simulacro_05-Q36": {
+  "opts_es": {
+   "A": "Redirige todo el tráfico web a un proxy sandbox local seguro",
+   "B": "Deshabilita por completo el hardware de la interfaz de red local",
+   "C": "Fuerza un reinicio a nivel de hardware de la interfaz de red",
+   "D": "Bloquea todo el tráfico de red excepto la comunicación con el plano de gestión en la nube de Cortex XSIAM"
+  },
+  "why_es": {
+   "A": "Incorrecta: el aislamiento no redirige tráfico a ningún proxy; simplemente lo bloquea.",
+   "B": "Incorrecta: no apaga la NIC; si lo hiciera se perdería el canal con XSIAM y no se podría revertir de forma remota.",
+   "C": "Incorrecta: no reinicia hardware; el agente aplica filtrado de tráfico.",
+   "D": "Correcta: el agente bloquea todo el tráfico salvo la comunicación con el tenant Cortex (más las excepciones de aislamiento configuradas)."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q37": {
+  "opts_es": {
+   "A": "Behavioral Threat Protection Profile",
+   "B": "Ransomware Protection Profile",
+   "C": "Exploit Protection Profile",
+   "D": "Digital Weaponry Profile"
+  },
+  "why_es": {
+   "A": "Incorrecta: BTP (del Malware profile) detecta cadenas de comportamiento malicioso, no técnicas de explotación de memoria en navegadores.",
+   "B": "Incorrecta: la protección anti-ransomware vigila el cifrado masivo de archivos, no la inyección en memoria.",
+   "C": "Correcta: el Exploit profile (p.ej. Browser Exploits Protection) protege procesos como navegadores frente a explotación de memoria.",
+   "D": "Incorrecta: \"Digital Weaponry Profile\" no existe en Cortex XDR/XSIAM."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q38": {
+  "opts_es": {
+   "A": "Suspended (suspendido)",
+   "B": "Retired (retirado)",
+   "C": "Disconnected (desconectado)",
+   "D": "Inactive (inactivo)"
+  },
+  "why_es": {
+   "A": "Incorrecta: \"Suspended\" no es un estado de agente/endpoint en XSIAM.",
+   "B": "Incorrecta: \"Retired\" no es un estado de agente en XSIAM.",
+   "C": "Incorrecta según la clave, aunque Disconnected es un estado real; tras ~30 días sin conexión pasa a Connection Lost.",
+   "D": "Correcta según la clave (inventada): \"Inactive\" no es estado real; existen Connected, Disconnected, Connection Lost y Uninstalled."
+  },
+  "exp_es": "Pregunta con opciones inventadas: los estados reales del agente en XSIAM son Connected, Disconnected, Connection Lost (por defecto tras 30 días sin comunicarse) y Uninstalled. Ninguna opción es exacta; la clave del banco es D (Inactive). Para el examen, recuerda que la falta prolongada de comunicación se refleja como Connection Lost y se revisa con la columna Last Seen."
+ },
+ "Simulacro_05-Q39": {
+  "opts_es": {
+   "A": "Line Chart (gráfico de líneas)",
+   "B": "Incident Distribution Matrix (matriz de distribución de incidentes)",
+   "C": "Markdown Table (tabla Markdown)",
+   "D": "Single Value Gauge (indicador de valor único)"
+  },
+  "why_es": {
+   "A": "Correcta: un gráfico de líneas muestra la evolución de una métrica en el tiempo (tendencia de 30 días).",
+   "B": "Incorrecta: no es un widget nativo y una matriz no muestra tendencia temporal.",
+   "C": "Incorrecta: una tabla Markdown presenta texto/datos estáticos; no visualiza tendencias.",
+   "D": "Incorrecta: un valor único muestra un solo número, no su variación en el tiempo."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q40": {
+  "opts_es": {
+   "A": "distinct",
+   "B": "deduplicate",
+   "C": "isolate",
+   "D": "unique"
+  },
+  "why_es": {
+   "A": "Correcta según la clave, pero XQL no tiene etapa \"distinct\"; se usa dedup <campo> (o comp count() by). Es la más cercana.",
+   "B": "Incorrecta: \"deduplicate\" no existe; la etapa real se llama dedup, aunque la idea es la misma.",
+   "C": "Incorrecta: \"isolate\" es una acción de respuesta sobre endpoints, no una etapa XQL.",
+   "D": "Incorrecta: \"unique\" no es una etapa XQL."
+  },
+  "exp_es": "Pregunta inventada: XQL no tiene la etapa distinct. Para quedarse con combinaciones únicas se usa la etapa dedup (p.ej. | dedup campo1, campo2) o se agrupa con | comp count() by campo1, campo2. Ninguna opción es exacta; la clave del banco es A por ser la más cercana conceptualmente. Para el examen, recuerda dedup."
+ },
+ "Simulacro_05-Q41": {
+  "opts_es": {
+   "A": "field LIKE \"%string%\"",
+   "B": "field CONTAINS \"string\"",
+   "C": "field == \"string\"",
+   "D": "field MATCH \"string\""
+  },
+  "why_es": {
+   "A": "Incorrecta: XQL no tiene operador LIKE ni el comodín %; es sintaxis SQL.",
+   "B": "Correcta: XQL usa el operador contains para buscar una subcadena (| filter campo contains \"texto\").",
+   "C": "Incorrecta: compara igualdad exacta del valor completo, no subcadenas.",
+   "D": "Incorrecta: MATCH no es operador XQL; para patrones se usa ~= (regex)."
+  },
+  "exp_es": "En XQL la búsqueda de subcadenas se hace con el operador contains, p.ej. | filter action_process_image_name contains \"powershell\". Para expresiones regulares se usa ~= y para comodines se puede usar * con = o in. LIKE con % es sintaxis SQL y no existe en XQL, por lo que la clave original (A) era incorrecta."
+ },
+ "Simulacro_05-Q42": {
+  "opts_es": {
+   "A": "Una acción administrativa benigna que generó una alerta de forma incorrecta",
+   "B": "Una alerta que no se registró por errores de conexión del sistema",
+   "C": "Un playbook automatizado que se quedó sin memoria",
+   "D": "Una amenaza crítica que pasó completamente desapercibida"
+  },
+  "why_es": {
+   "A": "Correcta: un falso positivo es actividad benigna que disparó una alerta; se resuelve como Resolved - False Positive.",
+   "B": "Incorrecta: describe una falla de registro/ingesta, no un resultado de triage.",
+   "C": "Incorrecta: es un error operativo del playbook, no un falso positivo.",
+   "D": "Incorrecta: una amenaza no detectada es un falso negativo."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q43": {
+  "opts_es": {
+   "A": "Cifra localmente las credenciales de inicio de sesión de cada usuario",
+   "B": "Calcula analíticas de productividad de los usuarios",
+   "C": "Aporta contexto unificado sincronizando directorios de usuarios entre sistemas on-premises y cloud",
+   "D": "Aprovisiona automáticamente máquinas virtuales de infraestructura cloud"
+  },
+  "why_es": {
+   "A": "Incorrecta: Cloud Identity Engine no cifra credenciales locales; sincroniza atributos de identidad.",
+   "B": "Incorrecta: XSIAM no mide productividad; el contexto de usuario se usa para seguridad (analytics, ITDR).",
+   "C": "Correcta: CIE sincroniza AD on-prem e IdP cloud y aporta contexto de usuarios/grupos a alertas, analytics e ITDR.",
+   "D": "Incorrecta: CIE no aprovisiona infraestructura; es un servicio de identidad."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q44": {
+  "opts_es": {
+   "A": "Causality Card (tarjeta de causalidad)",
+   "B": "Attack Tree Matrix (matriz de árbol de ataque)",
+   "C": "Network Topology Map (mapa de topología de red)",
+   "D": "Investigation Graph (grafo de investigación)"
+  },
+  "why_es": {
+   "A": "Incorrecta: la Causality Card muestra la cadena de procesos de una alerta (Causality View), no todos los activos y usuarios del incidente.",
+   "B": "Incorrecta: \"Attack Tree Matrix\" no es una vista de XSIAM.",
+   "C": "Incorrecta: el layout del incidente en XSIAM no incluye un mapa de topología de red.",
+   "D": "Correcta según la clave (ambigua): no figura en la doc actual; las vistas reales son Causality View, Timeline y Key Assets & Artifacts."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q45": {
+  "opts_es": {
+   "A": "Manual Task (tarea manual)",
+   "B": "Automation Task (tarea automatizada)",
+   "C": "Condition Task (tarea condicional)",
+   "D": "API Integration Task (tarea de integración API)"
+  },
+  "why_es": {
+   "A": "Correcta: una tarea manual detiene el playbook hasta que un analista la completa o confirma.",
+   "B": "Incorrecta: ejecuta un script/comando automáticamente, sin intervención humana.",
+   "C": "Incorrecta: elige una rama según una condición; normalmente se resuelve sola (aunque existe una variante manual).",
+   "D": "Incorrecta: no es un tipo de tarea; las llamadas a integraciones se hacen en tareas automatizadas."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q46": {
+  "opts_es": {
+   "A": "Work Plan Tab (pestaña Work Plan)",
+   "B": "Action Center Dashboard",
+   "C": "Incident Summary Panel (panel de resumen del incidente)",
+   "D": "System Log Viewer (visor de logs del sistema)"
+  },
+  "why_es": {
+   "A": "Correcta: en Work Plan se ve el playbook en ejecución con estado, entradas/salidas y errores de cada tarea.",
+   "B": "Incorrecta: Action Center registra acciones de respuesta sobre endpoints, no el detalle de tareas del playbook.",
+   "C": "Incorrecta: el resumen muestra datos generales del incidente, no la ejecución paso a paso del playbook.",
+   "D": "Incorrecta: no es una vista de XSIAM para seguir la ejecución de playbooks."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q47": {
+  "opts_es": {
+   "A": "Broker VM identifiers (identificadores del Broker VM)",
+   "B": "Causality ID (o Story ID)",
+   "C": "MAC Address matching (coincidencia de direcciones MAC)",
+   "D": "Causality Assessment Engine (motor de evaluación de causalidad)"
+  },
+  "why_es": {
+   "A": "Incorrecta: el Broker VM solo recolecta y reenvía datos; sus identificadores no unen eventos.",
+   "B": "Correcta: el data stitching agrupa eventos de red, endpoint y cloud en \"stories\" (story_id) según causalidad.",
+   "C": "Incorrecta: la MAC es solo un atributo; el stitching no se basa en ella.",
+   "D": "Incorrecta: \"Causality Assessment Engine\" es un nombre inventado."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q48": {
+  "opts_es": {
+   "A": "System Integration Parameters (parámetros de integración del sistema)",
+   "B": "Incident Context Data Bucket (Context Data del incidente)",
+   "C": "Incident War Room Chat (chat del War Room del incidente)",
+   "D": "Global XQL Cache (caché global de XQL)"
+  },
+  "why_es": {
+   "A": "Incorrecta: son ajustes de la instancia (URL, credenciales), no datos generados durante la ejecución.",
+   "B": "Correcta: el Context Data guarda en JSON las salidas de tareas (p.ej. IPs extraídas) para reutilizarlas en pasos posteriores.",
+   "C": "Incorrecta: el War Room registra actividad y notas; no es el almacén de variables entre tareas.",
+   "D": "Incorrecta: no existe una caché XQL global que pase datos entre tareas de playbook."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q49": {
+  "opts_es": {
+   "A": "Line Graph (gráfico de líneas)",
+   "B": "Single Value (valor único)",
+   "C": "Markdown text (texto Markdown)",
+   "D": "Pie Chart (gráfico circular)"
+  },
+  "why_es": {
+   "A": "Incorrecta: muestra tendencia temporal, no distribución por categoría.",
+   "B": "Incorrecta: muestra un solo número, no un desglose por analista.",
+   "C": "Incorrecta: es texto estático; no visualiza distribuciones.",
+   "D": "Correcta: un gráfico circular (o de barras) muestra la distribución categórica de incidentes por analista asignado."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q50": {
+  "opts_es": {
+   "A": "!= \"valid\"",
+   "B": "IS NULL",
+   "C": "#ERROR! (texto ilegible en la fuente original)",
+   "D": "IS EMPTY"
+  },
+  "why_es": {
+   "A": "Incorrecta: solo excluye el valor \"valid\"; no comprueba si el campo está vacío o es nulo.",
+   "B": "Incorrecta: IS NULL es sintaxis SQL; en XQL se escribe | filter campo = null.",
+   "C": "Correcta según la auditoría (ambigua): la opción está corrupta (#ERROR!); probablemente era = null, la sintaxis XQL real.",
+   "D": "Incorrecta: IS EMPTY no es un operador XQL."
+  },
+  "exp_es": "En XQL la ausencia de valor se comprueba con null: | filter campo = null (y campo != null para excluirlos). IS NULL e IS EMPTY son sintaxis SQL/genérica y no existen como operadores XQL. La opción C aparece corrupta (#ERROR!) en la fuente; muy probablemente era = null, por eso se toma como correcta. La clave original (B, IS NULL) no es XQL válido."
+ },
+ "Simulacro_05-Q51": {
+  "opts_es": {
+   "A": "Endpoint Activity Logs (logs de actividad de endpoint)",
+   "B": "System Audit Logs (logs de auditoría del sistema)",
+   "C": "Analyst Traffic Logs (logs de tráfico de analistas)",
+   "D": "Operational Intelligence Logs (logs de inteligencia operacional)"
+  },
+  "why_es": {
+   "A": "Incorrecta: registran actividad en endpoints (procesos, red), no cambios de configuración del tenant.",
+   "B": "Correcta: los cambios administrativos del tenant se registran en los audit logs (nombre oficial: Management Audit Logs).",
+   "C": "Incorrecta: \"Analyst Traffic Logs\" no es un tipo de log de XSIAM.",
+   "D": "Incorrecta: \"Operational Intelligence Logs\" no existe en XSIAM."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q52": {
+  "opts_es": {
+   "A": "El veredicto permanece activo exactamente 24 horas",
+   "B": "El veredicto se actualiza solo dentro del War Room del incidente",
+   "C": "El veredicto se envía a todos los clientes de Palo Alto Networks a nivel global",
+   "D": "El veredicto aplica a todo el tenant en todas las investigaciones actuales y futuras"
+  },
+  "why_es": {
+   "A": "Incorrecta: un veredicto manual no tiene una expiración fija de 24 horas.",
+   "B": "Incorrecta: el indicador es un objeto del tenant; su veredicto no se limita a un incidente.",
+   "C": "Incorrecta: un veredicto manual no se comparte con otros clientes.",
+   "D": "Correcta: el veredicto manual aplica a todo el tenant y prevalece en investigaciones actuales y futuras."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q53": {
+  "opts_es": {
+   "A": "Broker VM Applet / Integration Instance Logs (logs de la instancia de integración)",
+   "B": "System Diagnostics / Cloud Engines (diagnóstico del sistema / motores cloud)",
+   "C": "XQL Builder",
+   "D": "Marketplace Management (gestión del Marketplace)"
+  },
+  "why_es": {
+   "A": "Correcta (ambigua): mezcla términos; lo real es revisar los logs/Troubleshoot de la instancia de integración del feed.",
+   "B": "Incorrecta: no es la vista donde se revisan los logs de una instancia de integración concreta.",
+   "C": "Incorrecta: XQL Builder consulta datos ingeridos; no muestra logs de la integración.",
+   "D": "Incorrecta: Marketplace instala/actualiza content packs; no diagnostica instancias."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q54": {
+  "opts_es": {
+   "A": "Un BIOC solo puede aplicarse a firewalls de infraestructura de red",
+   "B": "Un BIOC requiere menos memoria para ejecutarse",
+   "C": "Un BIOC depende totalmente de reputaciones de feeds de amenazas externos",
+   "D": "Un BIOC analiza tácticas y comportamientos en vez de variables estáticas como hashes de archivo o direcciones IP"
+  },
+  "why_es": {
+   "A": "Incorrecta: los BIOC se evalúan sobre datos de endpoints y otras fuentes, no solo firewalls.",
+   "B": "Incorrecta: la diferencia es conceptual (comportamiento vs artefacto), no de consumo de memoria.",
+   "C": "Incorrecta: depender de reputación describe más a IOC/threat intel; los BIOC detectan comportamientos.",
+   "D": "Correcta: el BIOC detecta comportamientos/TTPs; el IOC detecta artefactos estáticos (hash, IP, dominio)."
+  },
+  "exp_es": null
+ },
+ "Simulacro_05-Q55": {
+  "opts_es": {
+   "A": "panw_wildfire_analysis_raw",
+   "B": "wildfire_raw",
+   "C": "wildfire_reports_raw",
+   "D": "cortex_malware_logs"
+  },
+  "why_es": {
+   "A": "Incorrecta: dataset inventado; no existe en la documentación de XSIAM.",
+   "B": "Correcta según la clave (inventada): no existe wildfire_raw; los datos WildFire del NGFW llegan a panw_ngfw_threat_raw/filedata.",
+   "C": "Incorrecta: wildfire_reports_raw no es un dataset real de XSIAM.",
+   "D": "Incorrecta: cortex_malware_logs no es un dataset real de XSIAM."
+  },
+  "exp_es": "Pregunta inventada: la documentación de XSIAM no define un dataset wildfire_raw. Los envíos y veredictos WildFire registrados por el NGFW llegan a datasets como panw_ngfw_threat_raw o panw_ngfw_filedata_raw, y en endpoints el veredicto se ve en las alertas y en xdr_data. La clave del banco es B; tómala solo como referencia del banco, no como dato real."
+ },
+ "Simulacro_06-Q01": {
+  "opts_es": {
+   "A": "Implementando una excepción de regla BIOC",
+   "B": "Eliminando la regla por completo",
+   "C": "Cambiando el idioma de la plataforma",
+   "D": "Reduciendo la tasa global de ingesta de logs del sistema"
+  },
+  "why_es": {
+   "A": "Correcta: una excepción/alert exclusion suprime el comportamiento benigno concreto sin desactivar la regla para el resto.",
+   "B": "Incorrecta: eliminar la regla pierde la detección en todos los casos, no solo en el benigno.",
+   "C": "Incorrecta: el idioma de la interfaz no afecta las detecciones.",
+   "D": "Incorrecta: reducir la ingesta degrada la visibilidad y no apunta a un comportamiento específico."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q02": {
+  "opts_es": {
+   "A": "La alerta BIOC Low",
+   "B": "La alerta de Correlation",
+   "C": "La alerta Analytics BIOC Informational",
+   "D": "La alerta WildFire Medium"
+  },
+  "why_es": {
+   "A": "Incorrecta: las alertas Low no crean incidentes nuevos; se agregan a uno existente.",
+   "B": "Incorrecta: el escenario no incluye ninguna alerta de Correlation.",
+   "C": "Incorrecta: aunque es la primera cronológicamente, una alerta Informational no crea un incidente por sí sola.",
+   "D": "Correcta: solo alertas Medium, High o Critical crean un incidente nuevo; la WildFire Medium lo originó."
+  },
+  "exp_es": "En Cortex XSIAM solo las alertas de severidad Medium, High o Critical crean un incidente nuevo. Las Informational y Low no generan incidentes por sí mismas: se agrupan en un incidente existente o quedan como insights. Por eso, aunque la Analytics BIOC Informational sea la primera cronológicamente, la creación del incidente la dispara la alerta WildFire Medium. La explicación original (orden cronológico) es incorrecta."
+ },
+ "Simulacro_06-Q03": {
+  "opts_es": {
+   "A": "Comportamiento administrativo de baja prioridad",
+   "B": "El tenant alcanzó sus límites diarios de ingesta de datos",
+   "C": "Una falla en la ejecución de un playbook",
+   "D": "Severidad crítica que requiere investigación inmediata del analista"
+  },
+  "why_es": {
+   "A": "Incorrecta: un score alto indica lo contrario: máxima prioridad.",
+   "B": "Incorrecta: el score de incidente no mide ingesta ni licencias.",
+   "C": "Incorrecta: el score no refleja errores de playbooks.",
+   "D": "Correcta: es la única razonable; ojo, el score (scoring rules/SmartScore) es distinto de la severidad, pero 100 implica máxima prioridad."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q04": {
+  "opts_es": {
+   "A": "Abrir la pestaña de análisis de WildFire directamente en Alert Details",
+   "B": "Revisar el Endpoint Action Center",
+   "C": "Ejecutar una consulta XQL sobre el dataset wildfire_raw",
+   "D": "Descargar la base de datos de logs del agente local"
+  },
+  "why_es": {
+   "A": "Correcta: desde la alerta (o la Causality View) se abre directamente el WildFire Analysis Report del archivo.",
+   "B": "Incorrecta: Action Center rastrea acciones de respuesta, no reportes de análisis de WildFire.",
+   "C": "Incorrecta: wildfire_raw no es un dataset documentado y XQL no es la vía más rápida para ver el reporte.",
+   "D": "Incorrecta: es lento y los logs del agente no contienen el reporte de comportamiento de WildFire."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q05": {
+  "opts_es": {
+   "A": "El script lo sobrescribirá automáticamente si encuentra pruebas maliciosas",
+   "B": "El veredicto manual permanece sin cambios sin importar lo que encuentre el script",
+   "C": "El indicador expirará de inmediato",
+   "D": "El veredicto vuelve a un estado neutral"
+  },
+  "why_es": {
+   "A": "Incorrecta: los scripts de reputación no sobrescriben un veredicto fijado manualmente.",
+   "B": "Correcta: el veredicto manual prevalece sobre feeds/enriquecimiento hasta que alguien lo cambie manualmente.",
+   "C": "Incorrecta: fijar un veredicto no provoca la expiración del indicador.",
+   "D": "Incorrecta: el veredicto no se revierte solo a neutral."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q06": {
+  "opts_es": {
+   "A": "ROI & Operational Dashboards (dashboards operacionales y de ROI)",
+   "B": "Asset Management view (vista de gestión de activos)",
+   "C": "Threat Hunting Dashboard",
+   "D": "Data Ingestion Health Dashboard (salud de la ingesta de datos)"
+  },
+  "why_es": {
+   "A": "Correcta: es la única razonable para KPIs del SOC (MTTR/MTTA); el nombre exacto varía (Command Center, dashboards SOC).",
+   "B": "Incorrecta: la gestión de activos inventaría endpoints/activos; no mide desempeño del SOC.",
+   "C": "Incorrecta: orientado a la búsqueda de amenazas, no a métricas de respuesta.",
+   "D": "Incorrecta: monitorea la ingesta de datos, no métricas como el MTTR."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q07": {
+  "opts_es": {
+   "A": "Security Analyst",
+   "B": "DevOps Engineer",
+   "C": "Instance Administrator",
+   "D": "Guest Viewer"
+  },
+  "why_es": {
+   "A": "Correcta según la clave (inventada): no existe el rol predefinido \"Security Analyst\"; el equivalente real es Investigator.",
+   "B": "Incorrecta: no es un rol predefinido de XSIAM ni está orientado al triage.",
+   "C": "Incorrecta: Instance Administrator otorga mucho más que los permisos mínimos necesarios.",
+   "D": "Incorrecta: un rol de solo lectura (Viewer) no basta para el triage; \"Guest Viewer\" no es un rol predefinido."
+  },
+  "exp_es": "Pregunta inventada: XSIAM no tiene un rol predefinido llamado Security Analyst. Entre los roles predefinidos están Investigator, Privileged Investigator, Responder, Privileged Responder, Viewer e Instance Administrator. Para ver incidentes, ejecutar XQL y hacer triage con permisos mínimos, el equivalente real es Investigator. La clave del banco es A."
+ },
+ "Simulacro_06-Q08": {
+  "opts_es": {
+   "A": "sort",
+   "B": "comp",
+   "C": "fields",
+   "D": "filter"
+  },
+  "why_es": {
+   "A": "Incorrecta: sort ordena resultados; no agrega.",
+   "B": "Correcta: comp calcula agregaciones (count, sum, avg...) agrupando con by (| comp count() by campo).",
+   "C": "Incorrecta: fields selecciona/renombra columnas; no agrega.",
+   "D": "Incorrecta: filter restringe filas según condiciones; no agrega."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q09": {
+  "opts_es": {
+   "A": "Reduce la fatiga de alertas al presentar una narrativa unificada del ataque",
+   "B": "Aumenta la cantidad de elementos distintos en los que el analista debe hacer clic",
+   "C": "Desactiva el motor de inspección WildFire",
+   "D": "Cambia el costo de ingesta de los logs crudos"
+  },
+  "why_es": {
+   "A": "Correcta: agrupar alertas en un incidente reduce la fatiga y muestra la historia completa del ataque.",
+   "B": "Incorrecta: el efecto es el contrario: menos elementos que revisar.",
+   "C": "Incorrecta: la agrupación de alertas no afecta a WildFire.",
+   "D": "Incorrecta: la agrupación de alertas no influye en el costo de ingesta."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q10": {
+  "opts_es": {
+   "A": "Action Center",
+   "B": "XQL Search",
+   "C": "Ingestion Filters (filtros de ingesta)",
+   "D": "Live Terminal"
+  },
+  "why_es": {
+   "A": "Incorrecta: Action Center rastrea acciones de respuesta; no busca en logs.",
+   "B": "Correcta: XQL Search permite hunting flexible sobre grandes volúmenes de datos históricos.",
+   "C": "Incorrecta: los filtros de ingesta controlan qué datos entran; no sirven para buscar.",
+   "D": "Incorrecta: Live Terminal opera sobre un endpoint en tiempo real, no sobre logs históricos."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q11": {
+  "opts_es": {
+   "A": "El próximo escaneo completo de malware programado",
+   "B": "La última vez que el agente se comunicó con éxito con XSIAM",
+   "C": "La hora exacta en que se fabricó el dispositivo",
+   "D": "La última vez que el usuario local cambió su contraseña corporativa"
+  },
+  "why_es": {
+   "A": "Incorrecta: el check-in no es una programación de escaneos.",
+   "B": "Correcta: indica la última comunicación del agente con el tenant (en la consola, columna Last Seen).",
+   "C": "Incorrecta: XSIAM no registra la fecha de fabricación del equipo.",
+   "D": "Incorrecta: no tiene relación con cambios de contraseña."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q12": {
+  "opts_es": {
+   "A": "Hostnames, nombres de usuario, direcciones IP y objetos de Active Directory",
+   "B": "Nombres de playbooks, IDs de aplicación, puertos de entrada y temas de la interfaz",
+   "C": "Hashes de archivo, claves de registro, IDs de activo y direcciones de memoria",
+   "D": "Direcciones MAC, picos de uso de CPU, tiempos de escritura en disco y nombres de sensores"
+  },
+  "why_es": {
+   "A": "Correcta: los Featured Fields de XSIAM son hosts, usuarios, IPs y grupos/OUs de Active Directory.",
+   "B": "Incorrecta: no son Featured Fields; los temas de interfaz no tienen relación con la investigación.",
+   "C": "Incorrecta: aunque son artefactos útiles, no son los tipos soportados como Featured Fields.",
+   "D": "Incorrecta: son métricas de rendimiento o atributos que no se usan como Featured Fields."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q13": {
+  "opts_es": {
+   "A": "Suppression Rules (reglas de supresión)",
+   "B": "Ingestion Policy Rules (reglas de política de ingesta)",
+   "C": "Correlation Rules",
+   "D": "Parsing Rules"
+  },
+  "why_es": {
+   "A": "Incorrecta: suprimen alertas; no transforman datos durante la ingesta.",
+   "B": "Incorrecta: no es un tipo de regla de XSIAM con esa función.",
+   "C": "Incorrecta: generan alertas a partir de datos ya almacenados; no los transforman.",
+   "D": "Correcta: las Parsing Rules transforman, descartan (drop) o enmascaran campos en ingesta, antes de almacenarlos."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q14": {
+  "opts_es": {
+   "A": "isolate",
+   "B": "distinct",
+   "C": "individual",
+   "D": "split"
+  },
+  "why_es": {
+   "A": "Incorrecta: \"isolate\" es una acción de respuesta sobre endpoints, no una etapa XQL.",
+   "B": "Correcta según la clave, pero XQL no tiene \"distinct\"; se usa la etapa dedup (o comp ... by). Es la más cercana.",
+   "C": "Incorrecta: \"individual\" no existe en XQL.",
+   "D": "Incorrecta: split es una función de cadenas (divide un string en un array); no obtiene valores únicos."
+  },
+  "exp_es": "Pregunta inventada (repite la idea de otra del banco): XQL no tiene distinct. Para obtener valores únicos de un campo se usa | dedup campo, o bien | comp count() by campo, que además cuenta ocurrencias. Dentro de comp, la función values() devuelve los valores distintos. La clave del banco es B por ser la más cercana conceptualmente; para el examen recuerda dedup."
+ },
+ "Simulacro_06-Q15": {
+  "opts_es": {
+   "A": "Una copia local de la imagen del Broker VM",
+   "B": "Una regla de parsing personalizada",
+   "C": "Un indicador de threat intelligence actualizado y su veredicto",
+   "D": "Una solicitud de playbook de investigación manual"
+  },
+  "why_es": {
+   "A": "Incorrecta: el Broker VM no tiene relación con los veredictos de WildFire.",
+   "B": "Incorrecta: WildFire no genera reglas de parsing.",
+   "C": "Correcta: WildFire emite un veredicto (p.ej. malicious) y protecciones/firmas para el nuevo hash.",
+   "D": "Incorrecta: WildFire no crea solicitudes de playbook manuales."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q16": {
+  "opts_es": {
+   "A": "Las alertas Critical implican mayor riesgo y certeza, lo que las prioriza en la cola de incidentes",
+   "B": "Las alertas Warning no aparecen en los resultados de consultas XQL",
+   "C": "Las alertas Critical requieren una actualización de hardware del Broker VM",
+   "D": "Las alertas Warning omiten por completo los playbooks"
+  },
+  "why_es": {
+   "A": "Correcta: el concepto es válido (más severidad = más prioridad), aunque XSIAM no tiene la severidad \"Warning\".",
+   "B": "Incorrecta: alertas de cualquier severidad son consultables con XQL; además \"Warning\" no es severidad de XSIAM.",
+   "C": "Incorrecta: la severidad no tiene relación con el hardware del Broker VM.",
+   "D": "Incorrecta: la severidad no hace que una alerta omita los playbooks."
+  },
+  "exp_es": "Premisa inventada: XSIAM no usa la severidad Warning. Las severidades de alerta son Informational, Low, Medium, High y Critical. El concepto de la opción A sí es válido: a mayor severidad, mayor riesgo y prioridad en la cola (y solo Medium o superior crea incidentes nuevos). La clave del banco es A."
+ },
+ "Simulacro_06-Q17": {
+  "opts_es": {
+   "A": "Es donde los analistas descargan fondos de pantalla del sistema",
+   "B": "Gestiona la distribución eléctrica del data center local",
+   "C": "Rastrea el estado y el historial de las acciones de remediación enviadas a los endpoints",
+   "D": "Muestra el costo mensual de la suscripción"
+  },
+  "why_es": {
+   "A": "Incorrecta: opción absurda; no tiene relación con la seguridad.",
+   "B": "Incorrecta: XSIAM no gestiona infraestructura eléctrica.",
+   "C": "Correcta: Action Center registra estado (pendiente, completada, fallida) e historial de acciones de respuesta sobre endpoints.",
+   "D": "Incorrecta: Action Center no muestra información de facturación."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q18": {
+  "opts_es": {
+   "A": "Broker VM",
+   "B": "Firewall Gateway Hub",
+   "C": "Cloud Identity Engine",
+   "D": "Local Storage Agent"
+  },
+  "why_es": {
+   "A": "Correcta: el Broker VM recolecta on-prem (Syslog, NetFlow, WEC, etc.), almacena en buffer y reenvía de forma segura al tenant.",
+   "B": "Incorrecta: \"Firewall Gateway Hub\" no es un componente de XSIAM.",
+   "C": "Incorrecta: Cloud Identity Engine sincroniza identidades; no recolecta logs.",
+   "D": "Incorrecta: \"Local Storage Agent\" no existe en XSIAM."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q19": {
+  "opts_es": {
+   "A": "Automation Playbooks (playbooks de automatización)",
+   "B": "Parsing Rules",
+   "C": "Asset Enrichment Templates (plantillas de enriquecimiento de activos)",
+   "D": "Log Forwarding Profiles (perfiles de reenvío de logs)"
+  },
+  "why_es": {
+   "A": "Correcta: los playbooks automatizan enriquecimiento (p.ej. reputación de IP) y pasos repetitivos de triage.",
+   "B": "Incorrecta: las Parsing Rules transforman datos en ingesta; no consultan threat intel.",
+   "C": "Incorrecta: no es una funcionalidad de XSIAM.",
+   "D": "Incorrecta: los Log Forwarding Profiles (p.ej. en NGFW) envían logs; no automatizan triage."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q20": {
+  "opts_es": {
+   "A": "BIOC Rules",
+   "B": "Parsing Rules",
+   "C": "Indicator Rules (reglas de indicadores)",
+   "D": "Correlation Rules"
+  },
+  "why_es": {
+   "A": "Incorrecta: los BIOC detectan comportamientos; no normalizan logs.",
+   "B": "Correcta: las Parsing Rules estructuran logs crudos en datasets; luego las Data Model Rules los mapean a XDM.",
+   "C": "Incorrecta: las reglas de indicadores (IOC) detectan artefactos; no transforman logs.",
+   "D": "Incorrecta: las Correlation Rules generan alertas sobre datos ya almacenados."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q21": {
+  "opts_es": {
+   "A": "Una falsa alarma disparada por una regla de detección defectuosa",
+   "B": "Un incidente de seguridad confirmado que representa actividad maliciosa real",
+   "C": "Una entrada de log que no se parseó correctamente",
+   "D": "Una alerta que resultó ser actividad administrativa benigna"
+  },
+  "why_es": {
+   "A": "Incorrecta: eso es un falso positivo.",
+   "B": "Correcta: verdadero positivo = actividad maliciosa confirmada (Resolved - True Positive).",
+   "C": "Incorrecta: es un problema de ingesta/parsing, no un resultado de triage.",
+   "D": "Incorrecta: eso es un falso positivo (o actividad benigna)."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q22": {
+  "opts_es": {
+   "A": "Strata Logging Service",
+   "B": "Cortex Data Lake",
+   "C": "Panorama Log Collector",
+   "D": "Cloud Logging Service"
+  },
+  "why_es": {
+   "A": "Correcta según la clave, pero la premisa es errónea: XSIAM usa su propio data layer; SLS es solo una vía para reenviar logs de NGFW.",
+   "B": "Incorrecta según la clave, aunque Cortex Data Lake es el nombre anterior de Strata Logging Service (A y B son lo mismo).",
+   "C": "Incorrecta: Panorama Log Collector almacena logs de firewalls para Panorama; no es el motor de XSIAM.",
+   "D": "Incorrecta: nombre antiguo/genérico del servicio de logging (antecesor de Cortex Data Lake); no es el motor de XSIAM."
+  },
+  "exp_es": "Premisa errónea: Cortex XSIAM ingiere y almacena los datos en su propio data layer, con recolección vía agentes, Broker VM, integraciones y APIs. Strata Logging Service (antes Cortex Data Lake, es decir, A y B son el mismo producto) es solo una de las vías para reenviar logs de NGFW. La clave del banco es A; en el examen piensa en agentes, Broker VM e integraciones como mecanismos de recolección."
+ },
+ "Simulacro_06-Q23": {
+  "opts_es": {
+   "A": "System Optimization and Asset Recovery (optimización del sistema y recuperación de activos)",
+   "B": "Security Orchestration, Automation, and Response (orquestación, automatización y respuesta de seguridad)",
+   "C": "Secure Onboarding and Agent Remediation (incorporación segura y remediación de agentes)",
+   "D": "Security Operations and Analytics Repository (repositorio de operaciones de seguridad y analítica)"
+  },
+  "why_es": {
+   "A": "Incorrecta: no es el significado de SOAR.",
+   "B": "Correcta: SOAR = Security Orchestration, Automation and Response.",
+   "C": "Incorrecta: expansión inventada del acrónimo.",
+   "D": "Incorrecta: expansión inventada del acrónimo."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q24": {
+  "opts_es": {
+   "A": "Contactar al administrador del firewall para reiniciar la instancia de XSIAM",
+   "B": "Recrear el playbook desde cero",
+   "C": "Pausar el paso fallido para permitir que los pasos restantes sigan ejecutándose",
+   "D": "Forzar la terminación de todo el flujo del incidente"
+  },
+  "why_es": {
+   "A": "Incorrecta: XSIAM es SaaS; el administrador del firewall no reinicia la instancia y eso no resolvería el error.",
+   "B": "Incorrecta: requiere permisos de edición (que no tiene) y es desproporcionado.",
+   "C": "Correcta (ambigua): en Work Plan la tarea fallida se re-ejecuta o se marca completada/skip para seguir; \"pausar\" es impreciso.",
+   "D": "Incorrecta: detener todo el flujo pierde la automatización restante sin resolver el error."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q25": {
+  "opts_es": {
+   "A": "Cloud Identity Engine",
+   "B": "Broker VM Database Connector (conector de base de datos del Broker VM)",
+   "C": "XQL Sync Engine",
+   "D": "Local Syslog Applet (applet Syslog local)"
+  },
+  "why_es": {
+   "A": "Correcta: Cloud Identity Engine sincroniza usuarios y grupos de AD on-prem e IdP cloud con XSIAM.",
+   "B": "Incorrecta: el DB Collector del Broker VM ingiere datos de bases de datos; no sincroniza identidades de AD.",
+   "C": "Incorrecta: \"XQL Sync Engine\" no existe.",
+   "D": "Incorrecta: el applet Syslog recibe logs; no sincroniza usuarios ni grupos de AD."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q26": {
+  "opts_es": {
+   "A": "cortex_raw_traffic",
+   "B": "firewall_traffic_raw",
+   "C": "panw_ngfw_traffic_raw",
+   "D": "pan_ngfw_logs"
+  },
+  "why_es": {
+   "A": "Incorrecta: no es un dataset real de XSIAM.",
+   "B": "Incorrecta: no existe; no sigue el patrón vendor_product_tipo_raw.",
+   "C": "Correcta: el tráfico de NGFW se almacena en panw_ngfw_traffic_raw.",
+   "D": "Incorrecta: pan_ngfw_logs no existe (el prefijo correcto es panw y el sufijo _raw)."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q27": {
+  "opts_es": {
+   "A": "CONTAINS",
+   "B": "MATCH",
+   "C": "#ERROR! (texto ilegible en la fuente original)",
+   "D": "LIKE"
+  },
+  "why_es": {
+   "A": "Correcta (ambigua): contains busca subcadenas y es la mejor visible; los comodines reales en XQL son * con = o in.",
+   "B": "Incorrecta: MATCH no es un operador XQL.",
+   "C": "Incorrecta (ambigua): opción corrupta (#ERROR!); podría haber sido ~= (regex), pero no se puede evaluar.",
+   "D": "Incorrecta: LIKE es sintaxis SQL; no existe en XQL."
+  },
+  "exp_es": "XQL no tiene operador LIKE. Para comodines se usa * dentro de = o in (p.ej. | filter action_process_image_name = \"*powershell*\"), contains para subcadenas y ~= para expresiones regulares. La opción C aparece corrupta (#ERROR!) en la fuente; podría haber sido ~= u otro operador. Entre las opciones legibles, CONTAINS (A) es la mejor; la clave original (D, LIKE) era incorrecta."
+ },
+ "Simulacro_06-Q28": {
+  "opts_es": {
+   "A": "Deshabilitando la infraestructura de logging en la nube",
+   "B": "Desplegando un virus falso en servidores de producción",
+   "C": "Usando la capacidad \"Test Rule\" contra datos históricos de logs",
+   "D": "Alterando el esquema de la base de datos subyacente"
+  },
+  "why_es": {
+   "A": "Incorrecta: deshabilitar el logging elimina los datos necesarios para probar la regla.",
+   "B": "Incorrecta: es riesgoso e innecesario; nunca se prueba con malware en producción.",
+   "C": "Correcta: se valida la lógica XQL de la regla sobre datos históricos (en la práctica, en Query Builder) antes de activarla.",
+   "D": "Incorrecta: el esquema de datos no se modifica para probar reglas."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q29": {
+  "opts_es": {
+   "A": "field == \"\"",
+   "B": "field IS EMPTY",
+   "C": "field == clear",
+   "D": "field != null and field != 'NA'"
+  },
+  "why_es": {
+   "A": "Incorrecta: selecciona justamente los valores vacíos en lugar de excluirlos.",
+   "B": "Incorrecta: IS EMPTY no es un operador XQL (y además seleccionaría los vacíos).",
+   "C": "Incorrecta: \"clear\" no es un valor ni una palabra clave XQL.",
+   "D": "Correcta (ambigua): != null excluye nulos; el literal NA es arbitrario (lo habitual es != \"\" o isempty())."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q30": {
+  "opts_es": {
+   "A": "Correlation Rule",
+   "B": "Analytics BIOC Rule",
+   "C": "Parsing Rule",
+   "D": "Static Indicator Rule (regla de indicador estático)"
+  },
+  "why_es": {
+   "A": "Incorrecta: las Correlation Rules son lógica XQL definida por el usuario, no perfiles de comportamiento con ML.",
+   "B": "Correcta: Analytics BIOC usa perfiles de comportamiento/ML para detectar anomalías; son reglas de Palo Alto no editables.",
+   "C": "Incorrecta: las Parsing Rules procesan datos en ingesta; no detectan amenazas.",
+   "D": "Incorrecta: un indicador estático se basa justamente en artefactos/firmas conocidas."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q31": {
+  "opts_es": {
+   "A": "Incident War Room",
+   "B": "Asset Inventory Matrix (matriz de inventario de activos)",
+   "C": "XQL Query Builder",
+   "D": "Data Ingestion Dashboard (dashboard de ingesta de datos)"
+  },
+  "why_es": {
+   "A": "Correcta: el War Room registra cronológicamente comandos, notas, playbooks y resultados de integraciones.",
+   "B": "Incorrecta: el inventario de activos no registra las acciones de un incidente.",
+   "C": "Incorrecta: sirve para consultar datos, no es el historial del incidente.",
+   "D": "Incorrecta: monitorea la ingesta, no las acciones sobre un incidente."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q32": {
+  "opts_es": {
+   "A": "project",
+   "B": "alter",
+   "C": "define",
+   "D": "extend"
+  },
+  "why_es": {
+   "A": "Incorrecta: project no es etapa XQL (es de KQL); en XQL las columnas se eligen con fields.",
+   "B": "Correcta: alter crea o modifica campos (| alter total_bytes = bytes_in + bytes_out).",
+   "C": "Incorrecta: define no es una etapa XQL.",
+   "D": "Incorrecta: extend es de KQL (Kusto); en XQL el equivalente es alter."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q33": {
+  "opts_es": {
+   "A": "Enrutar alertas a una lista de distribución de correo externa",
+   "B": "Aumentar el límite de ingesta de la licencia",
+   "C": "Suprimir falsos positivos provenientes de fuentes benignas específicas",
+   "D": "Acelerar las tareas de aislamiento de endpoints"
+  },
+  "why_es": {
+   "A": "Incorrecta: el envío de notificaciones se configura con reglas de notificación/forwarding, no con exclusiones.",
+   "B": "Incorrecta: las exclusiones no afectan los límites de licencia.",
+   "C": "Correcta: las alert exclusions suprimen alertas de fuentes benignas conocidas (p.ej. escáneres internos).",
+   "D": "Incorrecta: las exclusiones no influyen en las acciones de respuesta."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q34": {
+  "opts_es": {
+   "A": "Action Center",
+   "B": "Local Directory (directorio local)",
+   "C": "XQL Query Builder",
+   "D": "Marketplace"
+  },
+  "why_es": {
+   "A": "Incorrecta: Action Center rastrea acciones de respuesta.",
+   "B": "Incorrecta: no existe un repositorio de contenido llamado \"Local Directory\".",
+   "C": "Incorrecta: es la herramienta de consultas XQL, no un repositorio de contenido.",
+   "D": "Correcta: Marketplace ofrece content packs con playbooks, integraciones y dashboards listos para instalar."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q35": {
+  "opts_es": {
+   "A": "Mediante una solicitud API solo desde feeds externos de threat intelligence",
+   "B": "Solo manualmente por un administrador",
+   "C": "Automáticamente al crearse un incidente o al agruparse alertas que cumplen criterios específicos",
+   "D": "Reiniciando el software del agente del endpoint"
+  },
+  "why_es": {
+   "A": "Incorrecta: el \"solo\" la invalida; los feeds no son el disparador principal de playbooks.",
+   "B": "Incorrecta: también pueden ejecutarse manualmente, pero no \"solo\" así.",
+   "C": "Correcta: los playbook triggers ejecutan playbooks automáticamente según criterios de alerta/incidente.",
+   "D": "Incorrecta: el agente del endpoint no tiene relación con la ejecución de playbooks."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q36": {
+  "opts_es": {
+   "A": "Los datos se transfieren de inmediato a un respaldo físico en DVD",
+   "B": "Los logs se almacenan durante un período definido según la política de retención y el contrato de licencia",
+   "C": "Los logs solo se guardan si disparan una alerta crítica",
+   "D": "Los datos se eliminan permanentemente después de 24 horas"
+  },
+  "why_es": {
+   "A": "Incorrecta: opción absurda; XSIAM es SaaS y no usa medios físicos.",
+   "B": "Correcta: la retención depende de licencia/política (hot ~30 días por defecto, ampliable; cold storage con add-on).",
+   "C": "Incorrecta: XSIAM almacena todos los datos ingeridos, no solo los que generan alertas.",
+   "D": "Incorrecta: la retención es mucho mayor que 24 horas."
+  },
+  "exp_es": "La retención de datos en XSIAM depende de la licencia y de la política configurada: por defecto ~30 días en hot storage (ampliable con add-ons) y, opcionalmente, cold storage para retención prolongada. Ojo: la explicación original menciona 90 días en caliente y licencias \"EDR\", lo que no corresponde al valor por defecto ni a la terminología oficial."
+ },
+ "Simulacro_06-Q37": {
+  "opts_es": {
+   "A": "Incident Name (nombre del incidente)",
+   "B": "Severity (severidad)",
+   "C": "Description (descripción)",
+   "D": "Close Reason (motivo de cierre)"
+  },
+  "why_es": {
+   "A": "Incorrecta: identifica el incidente; no indica la conclusión.",
+   "B": "Incorrecta: indica gravedad, no el resultado del análisis.",
+   "C": "Incorrecta: describe el incidente, no clasifica su resolución.",
+   "D": "Correcta: equivale al resolution reason de XSIAM al pasar a Resolved (p.ej. Resolved - True Positive)."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q38": {
+  "opts_es": {
+   "A": "Threat Intelligence Matrix (matriz de threat intelligence)",
+   "B": "Live Terminal",
+   "C": "Action Center",
+   "D": "Quick Query (consulta rápida)"
+  },
+  "why_es": {
+   "A": "Incorrecta: no es una funcionalidad de XSIAM para operar sobre endpoints.",
+   "B": "Correcta: Live Terminal permite ejecutar comandos y gestionar procesos/archivos en tiempo real (requiere permisos).",
+   "C": "Incorrecta: Action Center rastrea acciones; no ofrece una sesión interactiva.",
+   "D": "Incorrecta: una consulta busca datos; no ejecuta comandos en el endpoint."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q39": {
+  "opts_es": {
+   "A": "Under Investigation (en investigación)",
+   "B": "Suspended (suspendido)",
+   "C": "Closed (cerrado)",
+   "D": "Pending (pendiente)"
+  },
+  "why_es": {
+   "A": "Incorrecta: indica trabajo en curso, no cierre.",
+   "B": "Incorrecta: \"Suspended\" no es un estado de incidente en XSIAM.",
+   "C": "Correcta (ambigua): en XSIAM el estado final es Resolved (con motivo); \"Closed\" es término XSOAR, pero es la mejor opción.",
+   "D": "Incorrecta: no es estado de XSIAM e implica trabajo pendiente."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q40": {
+  "opts_es": {
+   "A": "Se actualiza el sistema operativo",
+   "B": "Se fuerza el reinicio de todos los endpoints",
+   "C": "El hash del archivo se bloquea globalmente en todos los endpoints protegidos",
+   "D": "Se deshabilitan los firewalls locales"
+  },
+  "why_es": {
+   "A": "Incorrecta: un veredicto de WildFire no actualiza el sistema operativo.",
+   "B": "Incorrecta: no se reinician endpoints por un veredicto.",
+   "C": "Correcta: el veredicto malicioso de WildFire se aplica a todos los agentes, que bloquean ese hash al intentar ejecutarse.",
+   "D": "Incorrecta: deshabilitar firewalls reduciría la protección; no ocurre."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q41": {
+  "opts_es": {
+   "A": "Identity DM",
+   "B": "User_Logins DM",
+   "C": "Access_Management DM",
+   "D": "Authentication DM"
+  },
+  "why_es": {
+   "A": "Incorrecta: no es un modelo de datos con ese nombre; la identidad aporta contexto, no los eventos de login.",
+   "B": "Incorrecta: nombre inventado.",
+   "C": "Incorrecta: nombre inventado.",
+   "D": "Correcta (ambigua): XDM es un único modelo; los logins se filtran por campos xdm.auth.* o tipo de evento. \"Authentication DM\" simplifica."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q42": {
+  "opts_es": {
+   "A": "alter",
+   "B": "project",
+   "C": "rename",
+   "D": "group"
+  },
+  "why_es": {
+   "A": "Correcta: alter crea campos calculados y permite asignar nuevos nombres; fields campo as alias también renombra.",
+   "B": "Incorrecta: project no es una etapa XQL (es de KQL).",
+   "C": "Incorrecta: rename no es una etapa XQL; para renombrar se usa fields ... as alias o alter.",
+   "D": "Incorrecta: group no es una etapa XQL; la agregación se hace con comp ... by."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q43": {
+  "opts_es": {
+   "A": "Endpoint Isolation (aislamiento de endpoint)",
+   "B": "Broker VM Forwarding (reenvío por Broker VM)",
+   "C": "Process Termination (terminación de proceso)",
+   "D": "System Shutdown (apagado del sistema)"
+  },
+  "why_es": {
+   "A": "Correcta: el aislamiento corta la red del endpoint y mantiene el canal de gestión con XSIAM.",
+   "B": "Incorrecta: el Broker VM reenvía logs; no contiene endpoints.",
+   "C": "Incorrecta: termina un proceso puntual, pero no corta el acceso a la red.",
+   "D": "Incorrecta: apagar el equipo pierde el canal de gestión y la evidencia volátil."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q44": {
+  "opts_es": {
+   "A": "Known Vulnerable Process Protection profile",
+   "B": "Ransomware Protection profile",
+   "C": "Behavioral Threat Protection profile",
+   "D": "Exploits Protection profile"
+  },
+  "why_es": {
+   "A": "Incorrecta: KVPP pertenece al Exploit profile y protege procesos vulnerables conocidos; no bloquea Mimikatz.",
+   "B": "Incorrecta: el módulo anti-ransomware detecta cifrado masivo de archivos, no robo de credenciales.",
+   "C": "Correcta: BTP (junto a Credential Gathering Protection, ambos del Malware profile) bloquea herramientas como Mimikatz.",
+   "D": "Incorrecta: el Exploit profile protege contra técnicas de explotación, no contra herramientas de volcado de credenciales."
+  },
+  "exp_es": "El bloqueo de herramientas de volcado de credenciales como Mimikatz lo realizan módulos del Malware profile: Behavioral Threat Protection (detecta la cadena de comportamiento, p.ej. acceso a la memoria de LSASS) y Credential Gathering Protection. Known Vulnerable Processes Protection es un módulo del Exploit profile que protege procesos vulnerables frente a explotación; por eso la clave original (A) era incorrecta."
+ },
+ "Simulacro_06-Q45": {
+  "opts_es": {
+   "A": "Static Signature Matches (coincidencias de firmas estáticas)",
+   "B": "Grouping Rules and Analytics (reglas de agrupación y analítica)",
+   "C": "Machine Learning Correlation Engine (motor de correlación con ML)",
+   "D": "Playbook Integration Scripts (scripts de integración de playbooks)"
+  },
+  "why_es": {
+   "A": "Incorrecta: las firmas detectan amenazas; no deciden cómo agrupar alertas.",
+   "B": "Correcta (ambigua): el motor de alert grouping usa causalidad/entidades y analítica; no hay reglas editables, por eso C también es defendible.",
+   "C": "Incorrecta según la clave, aunque defendible: la agrupación usa lógica de causalidad y ML, pero el nombre no es oficial.",
+   "D": "Incorrecta: los playbooks actúan sobre incidentes ya creados; no agrupan alertas."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q46": {
+  "opts_es": {
+   "A": "Correlation Rules",
+   "B": "BIOC Rules",
+   "C": "Parsing Rules",
+   "D": "Ingestion Filters (filtros de ingesta)"
+  },
+  "why_es": {
+   "A": "Correcta: las Correlation Rules se escriben en XQL sobre cualquier dataset y generan alertas al cumplirse la condición.",
+   "B": "Incorrecta: los BIOC se limitan a datasets de eventos específicos (endpoint/cloud audit), no a cualquier dataset.",
+   "C": "Incorrecta: las Parsing Rules transforman datos en ingesta; no generan alertas.",
+   "D": "Incorrecta: los filtros de ingesta controlan qué datos se ingieren; no generan alertas."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q47": {
+  "opts_es": {
+   "A": "Servir como línea base del rendimiento de la red",
+   "B": "Proporcionar evidencia de una posible brecha de seguridad, como un hash de archivo o una dirección IP maliciosos conocidos",
+   "C": "Calcular la tasa de asistencia de los empleados",
+   "D": "Medir el consumo de cómputo en la nube"
+  },
+  "why_es": {
+   "A": "Incorrecta: un IOC no mide rendimiento de red.",
+   "B": "Correcta: un IOC es un artefacto estático (hash, IP, dominio) que evidencia un posible compromiso.",
+   "C": "Incorrecta: opción absurda; no tiene relación con la seguridad.",
+   "D": "Incorrecta: un IOC no mide consumo de recursos cloud."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q48": {
+  "opts_es": {
+   "A": "Raw log tags (etiquetas de logs crudos)",
+   "B": "Ingestion scripts (scripts de ingesta)",
+   "C": "Section headers (encabezados de sección)",
+   "D": "XQL limits (límites de XQL)"
+  },
+  "why_es": {
+   "A": "Incorrecta: las etiquetas de logs no organizan las tareas de un playbook.",
+   "B": "Incorrecta: los scripts de ingesta no forman parte de la estructura del playbook.",
+   "C": "Correcta: los Section Headers agrupan tareas en fases (triage, enriquecimiento, contención, remediación).",
+   "D": "Incorrecta: los límites de XQL no tienen relación con la estructura del playbook."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q49": {
+  "opts_es": {
+   "A": "EXE",
+   "B": "TXT o CSV",
+   "C": "MP4",
+   "D": "ISO"
+  },
+  "why_es": {
+   "A": "Incorrecta: EXE es un ejecutable, no un formato de exportación de datos.",
+   "B": "Correcta: los indicadores se exportan como CSV/texto (también existe STIX).",
+   "C": "Incorrecta: MP4 es un formato de video.",
+   "D": "Incorrecta: ISO es una imagen de disco."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q50": {
+  "opts_es": {
+   "A": "Historial de actualizaciones del sistema operativo",
+   "B": "Salida del motor de parsing rules",
+   "C": "Logs de heartbeat del agente",
+   "D": "Logs de RAM del sistema del Broker VM"
+  },
+  "why_es": {
+   "A": "Incorrecta: el historial de actualizaciones no indica la conectividad del agente.",
+   "B": "Incorrecta: el parsing se relaciona con la ingesta de logs, no con la comunicación del agente.",
+   "C": "Correcta: el heartbeat refleja la comunicación; en la consola se verifica con estado Connected y la columna Last Seen.",
+   "D": "Incorrecta: el uso de RAM del Broker VM no indica si un agente se comunica con el tenant."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q51": {
+  "opts_es": {
+   "A": "limit",
+   "B": "restrict",
+   "C": "truncate",
+   "D": "filter_top"
+  },
+  "why_es": {
+   "A": "Correcta: | limit N limita la cantidad de filas devueltas.",
+   "B": "Incorrecta: \"restrict\" no es una etapa XQL.",
+   "C": "Incorrecta: \"truncate\" no es una etapa XQL.",
+   "D": "Incorrecta: \"filter_top\" no existe (XQL tiene la etapa top, pero con otro propósito)."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q52": {
+  "opts_es": {
+   "A": "Bar Chart (gráfico de barras)",
+   "B": "Single Value Widget (widget de valor único)",
+   "C": "Line Chart (gráfico de líneas)",
+   "D": "Markdown Widget (widget Markdown)"
+  },
+  "why_es": {
+   "A": "Incorrecta: compara categorías; no destaca un único número.",
+   "B": "Correcta: un Single Value widget muestra de forma destacada un solo número clave.",
+   "C": "Incorrecta: muestra tendencias en el tiempo, no un conteo puntual.",
+   "D": "Incorrecta: presenta texto estático, no un conteo en tiempo real."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q53": {
+  "opts_es": {
+   "A": "Los datos se exportan de inmediato a un SIEM externo",
+   "B": "Ambos incidentes se dividen en microalertas",
+   "C": "El incidente de origen se elimina permanentemente",
+   "D": "Los detalles se combinan y las acciones históricas pueden revisarse en el War Room del incidente de destino"
+  },
+  "why_es": {
+   "A": "Incorrecta: fusionar incidentes no exporta datos a sistemas externos.",
+   "B": "Incorrecta: es lo contrario de fusionar.",
+   "C": "Incorrecta: el origen no se borra sin más; sus alertas pasan al destino (aunque su context data se pierde).",
+   "D": "Correcta (ambigua): las alertas se combinan en el destino; ojo, según la doc el context data del incidente origen se pierde."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q54": {
+  "opts_es": {
+   "A": "Traduce las alertas a distintos idiomas",
+   "B": "Duplica cada alerta para ofrecer alta disponibilidad",
+   "C": "Agrupa alertas idénticas o muy similares para no saturar la cola del analista",
+   "D": "Elimina todas las alertas automáticamente"
+  },
+  "why_es": {
+   "A": "Incorrecta: la deduplicación no tiene relación con idiomas.",
+   "B": "Incorrecta: es lo contrario de deduplicar.",
+   "C": "Correcta: la deduplicación evita alertas repetidas en la cola del analista.",
+   "D": "Incorrecta: no elimina todas las alertas; solo consolida las repetidas."
+  },
+  "exp_es": null
+ },
+ "Simulacro_06-Q55": {
+  "opts_es": {
+   "A": "EOC Alert",
+   "B": "Local Agent Alert (alerta local del agente)",
+   "C": "BIOC Alert",
+   "D": "Correlation Alert (alerta de correlación)"
+  },
+  "why_es": {
+   "A": "Incorrecta: \"EOC\" no es un tipo de alerta de XSIAM.",
+   "B": "Incorrecta: las alertas del agente provienen de un solo endpoint y módulo, no de múltiples eventos correlacionados.",
+   "C": "Incorrecta: un BIOC detecta un comportamiento puntual, no la combinación de múltiples eventos en 24 horas.",
+   "D": "Correcta: las Correlation Rules combinan múltiples eventos/fuentes en una ventana de tiempo para generar una alerta."
+  },
+  "exp_es": null
+ }
+}

@@ -1,0 +1,559 @@
+# Alternativas incorrectas de la autoevaluación (Estudio y Tarjetas). La correcta sale del material.
+#   id | incorrecta | incorrecta | incorrecta
+#   id ? pregunta corregida        (solo si el material original la trae dañada o incompleta)
+#   id = respuesta corregida       (solo si el material original la trae dañada o incompleta)
+# El id es el de la tarjeta sin "kc-". Después de editar: node tools/build_study.js
+
+# m0
+1b7c7b2a6f | Un hash malicioso conocido que coincide con un archivo. | Varios eventos unidos por una consulta XQL programada. | Un bloqueo hecho por el agente antes de ejecutar un archivo.
+fda70ba213 | Starred issues (issues destacados). | Issue exclusions (exclusiones). | Layout rules (reglas de diseño).
+58e294d8ce | Las Parsing rules (reglas de parsing). | Las Layout rules (reglas de diseño). | Las Issue exclusions (exclusiones).
+32a8085868 | En el dominio IT. | En el dominio Health. | En todos los dominios por igual.
+d62bdffa95 | Python. | SQL estándar. | YARA.
+369cd8cdb8 | Es IOC (dato estático). | Puede ser las dos cosas. | Ninguna: solo sirve en reglas de correlación.
+9f21b72f53 | Se guardan, pero con severidad Low. | Se cierran solas como falso positivo dentro del incidente. | Se envían a la War Room para revisión manual.
+5526be6925 | Solo Critical. | Todas, incluidas Low e Informational. | Low, Medium y High.
+7816592025 | Open, Pending y Closed. | New, Escalated y Closed. | Active, On Hold y Resolved.
+506d79e4b6 | El último proceso que se ejecutó en la cadena. | El usuario que inició sesión en el equipo. | El proceso que generó más alertas.
+ae9711ede2 | Prefetch. | Shimcache. | Amcache.
+a1e48fe82a | No, queda sin ninguna conexión. | Solo si el usuario lo autoriza desde el equipo. | Solo después de reiniciar el equipo.
+4913a4007b | Alertas de distinto tipo dentro de un mismo incidente. | Varios incidentes dentro de un solo informe mensual. | Las reglas IOC y BIOC en una sola regla.
+dff2314c17 | Registros crudos de varias fuentes sobre un mismo evento. | Endpoints con la misma política. | Indicadores con el mismo veredicto.
+3714c7234f | Porque los playbooks siempre se lanzan a mano. | Porque el incidente no tenía un analista asignado. | Porque faltaba un section header.
+68fc3f4a1b | La tarea estándar. | El section header. | La tarea de recopilación de datos.
+503279a6f2 | Los permisos de los analistas. | La severidad de la alerta. | Los reintentos en caso de error.
+d109f89292 | En la War Room del incidente. | En el Action Center. | En el Query Center.
+4544627a87 | Con archivos guardados en el endpoint. | Con comentarios en la War Room. | No pueden intercambiar datos.
+d3d48bb8fc | Stop on error. | Continue on error. | Retry on error, con espera.
+9010fc489e | xdr_ | dataset. | ds.
+341cf6cadc | filter. | alter. | dedup.
+49b8176b98 | fields. | comp. | sort.
+84a923d54c | Con el operador LIKE. | Con la etapa dedup. | Con la función search_text().
+53314bad84 | Con la etapa comp. | Con la etapa dedup. | Con el operador and.
+8473a69326 | Que la consulta esté programada. | Que la consulta se haya ejecutado hoy. | Tener el rol de administrador de cuenta.
+a2d52d0f1a | Hot storage. | Lookup dataset. | Caché del Broker VM.
+664493e415 | De abajo hacia arriba; gana la última que coincide. | Se combinan todas las que coinciden. | Por fecha de creación; gana la más nueva.
+1bf4072acd | El perfil de Restrictions. | El perfil de Agent Settings. | El perfil de Exceptions.
+01555e6010 | 7 días. | 90 días. | 180 días.
+54e078b8bc | Sí, cuando el equipo está apagado. | Sí, tras 30 días sin contacto. | Sí, pero solo en servidores.
+bd7d3fc8fa | Hasta 5 archivos y 100 MB. | Hasta 100 archivos y 2 GB. | No hay límite.
+f4fcfbf7ec | Isolate Endpoint. | Retrieve Support File. | Malware Scan.
+cc5dd4e77b | Malware, Grayware, Benign y Phishing. | High, Medium, Low e Informational. | True Positive, False Positive y Unknown.
+4186f2014c | Malicious, Suspicious, Benign y Unknown. | Critical, High, Medium y Low. | Allowed, Blocked y Quarantined.
+e94c15acf8 | Una regla IOC. | Una exclusión de alertas. | La severidad del incidente.
+b455ad8f8e | Se conserva solo el MD5. | Quedan como dos indicadores sin relación. | Los dos se marcan como Unknown.
+efafcb3ef0 | Cualquier activo con dirección IP pública. | Un activo con un responsable asignado. | Un activo descubierto por el escáner de red.
+736f6236e4 | En el Action Center del endpoint. | En la Query Library del equipo. | En el Playground de la War Room.
+156c0c8f4b | Malware que se ejecuta en los endpoints. | Cambios de rol de los usuarios de la consola. | Errores en las reglas de parsing.
+
+# m11-l3
+48e021861d | Triggers | Timers | Section headers
+ad7043066f | Export (Exportar) | Duplicate (Duplicar) | Pin (Fijar)
+b93b968f84 | createList | setList | getList
+1993c65c27 | addToList | getList | appendList
+6954b679ad | showWarRoom | setList | addToList
+7fc75f3db5 | Activado por tiempo (time triggered) | Activado por un usuario | Activado por severidad
+314e3efa84 | Activado por feed (feed triggered) | Activado por un issue crítico | Activado por el agente
+c74f5e507b | Archive (Archivar) | Duplicate (Duplicar) | Export (Exportar)
+63902c0448 | Vista de tabla (Table View) | Vista de causalidad | Vista de línea de tiempo
+f23fe7d567 | Historial de ejecuciones (Run History) | Programación (Schedule) | Notificaciones (Notifications)
+
+# m10-l8
+02e4f85b6a | Crear roles, asignarlos a los usuarios de la consola y definir a qué datasets puede acceder cada analista. | Instalar agentes en los endpoints de la organización y mantenerlos actualizados. | Diseñar los playbooks que responden a los incidentes y probarlos antes de publicarlos.
+350514db23 | Solo consultas escritas en SQL estándar. | Solo consultas XQL escritas a mano, sin formularios. | Consultas simples en Python y en PowerShell.
+4afe315f06 | Indicar qué usuario creó la consulta. | Ordenar las consultas por gravedad. | Mostrar cuántas filas devolvió la consulta.
+0bd297d48a | En la Biblioteca de consultas. | En el Centro de acciones. | En la página de Issues.
+fde4be2c78 | La consulta no devolvió ningún resultado. | La consulta usa un dataset distinto de xdr_data. | El Centro de consultas solo muestra consultas con errores.
+c542cbebd2 | Traduce las consultas a otros idiomas. | Ejecuta las consultas sin necesidad de permisos. | Convierte cada consulta en una regla BIOC.
+b617a77159 | Un incidente ya confirmado, contenido y cerrado por el equipo. | Un bloqueo automático que hizo el agente en el endpoint. | Un informe mensual con las métricas del SOC.
+1cde3e17d2 | Panel de control | Detection Rules | All Endpoints
+821cd145ba | Crear dashboards con gráficos y widgets a medida. | Programar la ejecución de playbooks cada día. | Aislar de la red los endpoints comprometidos.
+
+# m10-l9
+bfc5b577af | Regla de exclusión | Regla de puntuación (Scoring) | Regla de parsing
+5885bc90d6 | Código XQL | Zona horaria | Versión del agente
+311b535d33 | Cifrar los datasets de búsqueda | Convertir los datasets en dashboards | Enviar los datasets por correo
+4374fa26ff | Severidad | Comentario | Fecha de creación
+274fa18d6c | Todos los dashboards | Navegador del usuario | Zona horaria del tenant
+bf17dc36e9 | Regla de puntuación (Scoring) | Regla de diseño (Layout) | Regla de exclusión
+145086352e | Guardar los inicios de sesión de los analistas. | Almacenar los archivos en cuarentena. | Registrar los cambios de licencia.
+40e802cefc | correlations_auditing | host_inventory | va_cves
+
+# m10-l10
+ef5e0e5f64 = IOC, BIOC y reglas de correlación.
+ef5e0e5f64 ? ¿Cuáles son las tres reglas clave para la detección y respuesta a amenazas en Cortex?
+ef5e0e5f64 | Reglas de parsing, de modelado y de diseño. | Reglas de exclusión, de puntuación y de notificación. | Reglas de firewall, de NAT y de rutas.
+f69734fc61 = Búsqueda de amenazas y detección avanzada de amenazas.
+f69734fc61 | Facturación de licencias y gestión de usuarios. | Copias de seguridad y cifrado de discos. | Diseño de informes y traducción de textos.
+bafa8bb3b7 = Analytics
+bafa8bb3b7 | Broker VM | Query Library | Live Terminal
+abbad2e035 | Exigiendo una instalación nueva cada año. | Limitando la cantidad de datos que se analizan. | Delegando la detección en los usuarios finales.
+744e306e44 | Reducir el costo de las licencias agrupando los endpoints que tienen poca actividad. | Reemplazar al equipo de analistas del SOC en la toma de decisiones. | Guardar los registros por tiempo indefinido para cumplir con las auditorías.
+073dc0b108 ? ¿Cuál es el objetivo principal de los Indicadores de Comportamiento de Compromiso (BIOC)?
+073dc0b108 = Centrarse en el comportamiento y las acciones de los atacantes.
+073dc0b108 | Comparar archivos con una lista de hashes conocidos. | Medir el rendimiento de los analistas del SOC. | Bloquear direcciones IP según su país de origen.
+71a575972d | Los Issues los crean los analistas, mientras que los Casos los crea el agente. | Los Issues son siempre falsos positivos, mientras que los Casos son ataques reales. | No hay diferencia: son dos nombres para lo mismo.
+fcbdb7d723 | Un proceso de Office que abre PowerShell | Un usuario que entra a una hora poco habitual | Un aumento gradual del tráfico de red
+bc83041a00 ? Según el curso, ¿en qué aspecto de la detección de amenazas se centra principalmente Cortex?
+bc83041a00 | Consumo de licencias | Diseño de paneles | Velocidad de la red
+
+# m10-l11
+e083a30e24 | Mediante el orden alfabético del nombre de cada issue. | Mediante un caso nuevo por cada issue, sin agruparlos nunca. | Solo cuando un analista los une a mano en la consola.
+3c6369903f | Vista de línea de tiempo. | Vista de hash. | Vista de políticas.
+9d223a7224 | Eliminando de forma automática los issues que no tienen un analista responsable. | Instalando el agente en los equipos que todavía no tienen protección. | Cambiando las contraseñas de los usuarios que aparecen en el caso.
+e91291f4be = 30 días desde la creación del caso y 14 días desde el último issue detectado.
+e91291f4be | 7 días desde la creación del caso y 1 día desde el último issue detectado. | 90 días desde la creación del caso y 60 días desde el último issue detectado. | 24 horas desde la creación del caso y 12 horas desde el último issue detectado.
+a45585c5b1 | El historial de cambios de las políticas de prevención. | Las versiones del agente disponibles para descargar. | El código de los playbooks ejecutados en el caso.
+e3dea25a03 | Para reducir la cantidad de agentes instalados y el consumo de recursos en los endpoints. | Para evitar que los usuarios cambien su contraseña sin la aprobación del equipo de TI. | Para aumentar el espacio de almacenamiento disponible para los registros.
+31059f803b | Reglas de correlación. | Reglas de parsing. | Reglas de puntuación.
+63173412cb | Muestra la lista de playbooks disponibles para responder al issue. | Muestra qué analistas abrieron el issue y cuánto tardaron. | Muestra las consultas XQL programadas en el tenant.
+e43a33e7f6 | Instalar paquetes de contenido e integraciones desde el Marketplace. | Configurar las políticas de prevención que se aplican a los endpoints. | Revisar el estado de conexión de los agentes.
+
+# m10-l12
+b013b9503f | XML | CSV | YAML
+8f962747d8 | War Room de Licencias | War Room de Endpoints | War Room de Informes
+a3964ab6b7 | Guardar las contraseñas de los analistas | Definir el orden de las políticas de prevención | Cifrar las comunicaciones del agente
+ef49f54a81 | En el menú de configuración del agente | En la parte superior del Query Center | En el panel de control predeterminado
+d38da4efea | @ | / | #
+26d630550e | Todos los casos comparten una única War Room de Casos. | Solo los casos críticos tienen War Room. | La War Room de Casos se crea a mano en cada caso.
+
+# m10-l13
+b38b6e8d72 | La zona horaria local de cada endpoint | La zona horaria del analista que investiga | La zona horaria de la sede principal de la empresa
+643bf4370d | Recopilación de búsqueda (Hunt) | Archivo de soporte del agente | Escaneo de malware
+aedf660683 | Ya existe otra investigación con el mismo nombre. | Los endpoints que quieres investigar están conectados. | La consulta XQL tiene un error de sintaxis.
+c129c68e10 = Exportar los datos con los iconos de descarga o exportación disponibles.
+c129c68e10 | Tomar capturas de pantalla de cada tabla de resultados. | Dejar la investigación abierta de forma indefinida. | Copiar los datos a mano en la War Room del caso.
+cdda46339d | Cifrado con claves propias (BYOK) | Distribución punto a punto (P2P) | Data Source Onboarder
+7f30084cce | Las pestañas Schema, XQL Helper y Query Library. | Las pestañas IOC, BIOC y Correlation. | Las pestañas Layout, Filters y Columns.
+d4b7f21d2e | Se elimina de inmediato junto con todos los datos recopilados, y solo el soporte técnico puede recuperarla durante los 7 días siguientes. | Pasa al estado "archivada" y se conserva para siempre en modo de solo lectura, sin opción de reabrirla ni de eliminarla. | Pasa a solo lectura y se elimina tras 30 días, sin opción de reabrirla.
+14e0f1efa1 | El nivel de gravedad que el analista asignó a cada artefacto recopilado. | El veredicto de WildFire sobre cada archivo: benigno, grayware o malware. | Si el endpoint está conectado, desconectado o aislado.
+52c9628f14 | Elimina el archivo del endpoint y vuelve a ejecutar la recopilación de Hunt para confirmar que ya no aparece en los resultados. | Cierra la investigación para que los demás analistas reciban un aviso con el hallazgo. | Aísla el endpoint desde Action Center para que el hallazgo quede resaltado.
+ebc9a0fdd3 | Recopilación de triaje | Recopilación del archivo de soporte | Recopilación de licencias
+
+# m4-l1
+97cbd290de | Elimina por completo la necesidad de contar con analistas. | Reduce la cantidad de datos de seguridad que se recopilan. | Reemplaza los endpoints físicos por equipos virtuales.
+bcdb30cc5b | Guarda una copia de seguridad diaria de los equipos afectados. | Limita la cantidad de usuarios que pueden ver cada incidente. | Cierra los incidentes que llevan días sin actividad.
+b69c3a1722 | Inventario del hardware de las oficinas | Diseño de la red inalámbrica de la empresa | Compra y renovación de licencias de software
+e8b2b6de0e ? ¿Cuál es el principal desafío de la mayoría de los SOC cuando usan herramientas tradicionales?
+e8b2b6de0e = Revisar a mano muchos silos de datos para identificar amenazas.
+e8b2b6de0e | Tener muy pocos datos que revisar cada día. | Encontrar analistas que trabajen sin herramientas. | Recibir solo alertas reales y bien explicadas.
+92e123d479 | Redacta por su cuenta los informes para la dirección y decide qué presupuesto necesita el equipo de seguridad para el año siguiente. | Sustituye a los analistas en todas las decisiones, incluidas las de alto nivel, para que nadie tenga que revisar los incidentes. | Traduce las alertas a varios idiomas para los equipos internacionales.
+
+# m4-l2
+cffb7640be | Comprar licencias, abrir casos de soporte y descargar el software de los firewalls. | Desarrollar aplicaciones propias, probarlas y publicarlas en la nube de la empresa. | Guardar copias de seguridad de los equipos y restaurarlas después de un ataque.
+bc3018a6a6 | Escribir consultas XQL, programarlas y guardar los resultados en datasets para compartirlos con el equipo. | Analizar los archivos sospechosos en un entorno aislado y emitir el veredicto. | Ejecutar playbooks, aislar endpoints y responder a los incidentes de seguridad.
+0b8b5c9d5f | Query Center | WildFire | Broker VM
+f77481e553 | Recopilar registros de los dispositivos de red locales y enviarlos a Cortex. | Analizar archivos desconocidos en un entorno aislado y emitir veredictos. | Crear, probar y programar las consultas XQL de los analistas.
+e334b68944 = Sin estado (stateless)
+e334b68944 | Con estado (stateful) | Orientado a conexión | Punto a punto (P2P)
+b1a05eaf81 = Consola de Cortex y Cortex Gateway
+b1a05eaf81 | WildFire y AutoFocus | Broker VM y Cytool | Marketplace y Playground
+9e89563b0e | Investigar casos, issues y artefactos, y asignarlos a analistas. | Aislar endpoints, terminar procesos y poner archivos en cuarentena. | Crear dashboards, widgets e informes.
+f69fc77ccf | El Portal de Soporte al Cliente, el correo y el chat de soporte. | El agente del endpoint, WildFire y el Broker VM. | El firewall, Panorama y GlobalProtect.
+af525fef72 | Tener instalado el agente en el equipo del analista. | Haber creado al menos una consulta XQL. | Contar con un Broker VM activo.
+08d076d756 | Detectar amenazas en la red y bloquear archivos maliciosos. | Guardar los registros que envían los firewalls locales. | Distribuir las actualizaciones de contenido del agente.
+d25e40f895 = https://cortex-gateway.paloaltonetworks.com
+d25e40f895 | https://wildfire.paloaltonetworks.com | https://docs-cortex.paloaltonetworks.com | https://live.paloaltonetworks.com
+
+# m4-l3
+0db15531d3 | Gestionar los casos de soporte, renovar las licencias, descargar el software de los firewalls y registrar los equipos comprados a Palo Alto Networks. | Analizar archivos desconocidos en un entorno aislado y devolver un veredicto al agente, al firewall y a otros productos. | Recopilar los registros de la red local y reenviarlos a Cortex por una conexión segura.
+b5691d6661 = Diseño (Layout)
+b5691d6661 | Filtros (Filters) | Esquema (Schema) | Cronología (Timeline)
+76d0464440 | Subiendo una imagen desde el equipo. | Creando una regla de exclusión. | Solicitándolo en el Portal de Soporte al Cliente.
+400dc83065 | Limita la cantidad de consultas XQL por día. | Define cuántos endpoints se pueden aislar. | Establece la duración de los informes programados.
+a6459d80a4 | Query Center | Casos | All Endpoints
+d5549d8ec6 | Guardar la página como widget. | Crear una consulta programada. | Marcar la página como issue destacado.
+ab29f88e63 | Cambiar el rol del usuario para que vea menos filas. | Exportar la tabla, editarla y volver a importarla. | Borrar del dataset las filas que no interesan.
+
+# m4-l4
+6915a379af | Biblioteca de scripts | Reglas de detección | Centro de acciones
+aa77c66c64 | Reglas IOC | Perfiles de prevención | Comandos de Cytool
+1085dacf5f | Biblioteca de widgets | Administrador de paneles de control | Centro de consultas
+ff581a10ec | Biblioteca de widgets (Widget Library) | Plantillas de informes | Centro de acciones (Action Center)
+e0fd36e3ab | Biblioteca de widgets | Plantilla de informes | Administrador de paneles de control
+ddf9c46279 | Plantilla de informes | Informes | Detection Rules
+9f8c189efd | Centro de acciones | Reglas de política | Biblioteca de scripts
+
+# m4-l5
+8b9c0bb998 | Los usuarios finales | Los proveedores de internet | Los desarrolladores del producto
+833141a300 | Query Center | Cortex Gateway | War Room
+744c75898f = Multas, posible pena de cárcel y salida forzosa de directivos.
+744c75898f ? ¿Cuáles son tres posibles consecuencias de no cumplir con las normativas?
+744c75898f | Más licencias, mejor soporte y descuentos. | Reinicio de equipos, pérdida del wifi y cambio de horario. | Nuevos empleados, más oficinas y más presupuesto.
+85c1697b33 | Cantidad de empleados con acceso a los sistemas | Países en los que la empresa tiene oficinas | Número de endpoints con agente instalado
+0e051aee5c ? ¿Verdadero o falso? El auditor decide qué evidencia es aceptable, y la evidencia reunida para un auditor puede no servirle a otro.
+0e051aee5c = Verdadero
+0e051aee5c | Falso
+8970a8a333 | Live Terminal | Query Center | Playground
+b858ca4e7b | Hackers éticos | Proveedores de nube | Usuarios finales
+
+# m4-l6
+68c780859c | Firewalls de nueva generación | Consultas XQL programadas | Sensores de WildFire
+d4ad2d67b3 | Por antigüedad del usuario y horario laboral | Por marca y modelo del equipo | Por cantidad de consultas ejecutadas
+2958db5075 | Escribir una regla de correlación. | Aislar todos los endpoints nuevos. | Descargar los registros del Broker VM.
+1389c85947 | Broker VM | Cytool | WildFire
+34358dfe4b | WildFire | Marketplace | Network Mapper
+d6cebede04 | Deben estar en regiones distintas para que los datos tengan siempre una copia de respaldo. | Pueden estar en cualquier región, sin ninguna restricción ni efecto en los datos. | Deben estar en la región donde trabaja el equipo de soporte.
+b2751847a1 | Contraseñas | Direcciones MAC | Consultas XQL
+
+# m4-l7
+e2081008fd | Cortex Copilot funciona sin conexión a internet y sin tenant. | Cortex Copilot reemplaza por completo a los analistas del SOC. | Cortex Copilot ignora los permisos del usuario al responder.
+ca1020f10d | El Centro de ayuda borra las conversaciones al terminar cada sesión, y el usuario necesita conservarlas dentro del tenant para las auditorías. | El Centro de ayuda solo responde en inglés, aunque el tenant esté configurado en otro idioma. | El Centro de ayuda consume el espacio de almacenamiento reservado para los registros del tenant.
+b0f4a5722b = El usuario debe confirmar la acción y tener los permisos (RBAC) de XSIAM para realizarla.
+b0f4a5722b | Ninguna: Copilot ejecuta las acciones de forma automática en cuanto las sugiere. | Un administrador debe aprobar por correo cada acción que propone Copilot. | El endpoint debe estar aislado y la acción debe programarse con antelación.
+ea7b0b3a41 | Comprar, Instalar y Desinstalar | Crear, Copiar y Pegar | Filtrar, Ordenar y Agrupar
+486f660f1a | Cortex Copilot puede cerrar los incidentes de gravedad alta por su cuenta, sin que ningún analista los revise ni reciba un aviso previo. | Cortex Copilot puede instalar el agente en los equipos de la red que todavía no están protegidos. | Cortex Copilot puede ampliar el período de retención de los registros cuando detecta un incidente.
+853cb9963e | Generación de consultas XQL | Resumen de incidentes | Navegación por la consola
+79e86b42b8 | Descargando el informe diario de Cortex Copilot desde el Portal de Soporte al Cliente de la empresa. | Escribiendo un comando de Cortex Copilot en una sesión de Live Terminal. | Creando una consulta de Cortex Copilot en la página Scheduled Queries.
+
+# m4-l8
+ccacdb216a = BigQuery y otros servicios
+ccacdb216a ? ¿Cómo se agrupan los dos tipos de servicios que cifran los datos de los tenants?
+ccacdb216a | WildFire y el Broker VM | Cytool y Live Terminal | Marketplace y Playground
+89152a3eb6 | Clave asimétrica de 2048 bits, codificada en Base64. | Contraseña de al menos 12 caracteres, en texto plano. | Certificado X.509 firmado, en formato PEM.
+7cf5043311 | Elimina la necesidad de auditorías externas. | Comparte las claves entre todos los clientes. | Desactiva el cifrado para acelerar las consultas.
+07c9920607 | No tiene ningún efecto hasta el mes siguiente. | Solo impide crear usuarios nuevos. | Descifra los datos y los deja públicos.
+dd9fbe3a57 | 1 | 5 | 10
+66ee1661c1 | Mediante la copia de las claves en cada endpoint. | Mediante el envío de las claves por correo cifrado. | Mediante la eliminación diaria de todos los registros.
+a9f534ea4d | Reduce el costo de las licencias. | Acelera la ejecución de las consultas XQL. | Evita tener que instalar agentes.
+
+# m4-l9
+680231fc06 | Es un modelo en el que todos los clientes comparten los mismos datos y usuarios en un único tenant sin separación. | Es una función que divide un solo endpoint en varios equipos virtuales independientes. | Es un tipo de licencia que impide administrar más de un tenant a la vez.
+1275d5b46d | Es un agente que se instala en cada tenant secundario. | Es un dataset que guarda los registros de ambos tenants. | Es un playbook que se ejecuta en el tenant principal.
+b26e78b448 | Una tienda pequeña con una sola oficina. | Un usuario doméstico con un solo equipo. | Un fabricante de hardware sin equipo de seguridad.
+252e8c2d00 | El administrador del tenant secundario puede ver y editar los datos de todos los demás tenants secundarios de la empresa. | El administrador del tenant secundario puede eliminar el tenant principal sin aprobación. | El administrador del tenant principal no puede cambiar nada en los tenants secundarios.
+6f155bd326 | Obliga a cada filial a comprar, activar y renovar sus propias licencias por separado cada año. | Elimina el límite de datos que puede ingerir cada una de las filiales. | Permite usar Cortex XSIAM en las filiales sin necesidad de ninguna licencia.
+
+# m4-l10
+071bcfe239 | El área desaparece de la consola del tenant secundario. | El tenant secundario queda desactivado. | El tenant secundario pasa a ser el principal.
+13981e6ad7 | Casos de soporte, contratos de licencias, facturas y descargas de software del portal de clientes. | Notas personales, idioma de la consola, zona horaria y tema de colores. | Contraseñas de los usuarios, cuentas de correo y permisos de Active Directory.
+e0e370c61c | Severity | Event_type | Agent_version
+b28955b744 | Activos o archivados | Públicos o privados | Críticos o informativos
+48984878f4 | Solo el número de licencias disponibles | Correos, calendarios y documentos de los usuarios | Únicamente los informes que el tenant secundario envía por correo
+dd8078b4e6 | Almacenar copias de seguridad de los endpoints. | Vender licencias a los tenants secundarios. | Analizar archivos en lugar de WildFire.
+
+# m8-l1
+766873a3a4 = Etapa (stage)
+766873a3a4 | Dataset | Función | Comentario
+2a0c11e98c | endpoints | correlations_auditing | host_inventory
+a21f1989bd = Presets de historias (stories)
+a21f1989bd | Presets de licencias | Presets de usuarios | Presets de políticas
+1f5f62097e | Programar las actualizaciones de los agentes | Diseñar las páginas de la consola | Cifrar las comunicaciones entre endpoints
+c20712b386 | Convierte las consultas en playbooks | Traduce las consultas a otros lenguajes | Borra las consultas cada 24 horas
+79777dfaa1 | Copias de seguridad | Gestión de licencias | Diseño de paneles
+c216d84df8 | Centro de acciones | Administración de políticas | Vista de causalidad
+
+# m8-l2
+9f17e7125c ? En la condición XQL «filter action_remote_port in (80, 443)», ¿qué papel cumple «in»?
+9f17e7125c = Es un operador
+9f17e7125c | Es una etapa | Es un dataset | Es una función de agregación
+441b876cbd ? ¿Cuál de las siguientes opciones hace que el botón Run quede desactivado?
+441b876cbd | La consulta tiene más de tres etapas. | La consulta usa el dataset xdr_data. | La consulta ya se ejecutó una vez.
+a139cd7a4c | Configuraciones > Ajustes del agente | Endpoints > Administración de políticas | Dashboards > Biblioteca de widgets
+5001438222 | # | -- | %
+4af5cf27df | Esquema | Dataset | Preset
+b510609e85 = Ejecutar (Run) y programar (Schedule)
+b510609e85 ? ¿Cuáles son las dos opciones disponibles para ejecutar consultas?
+b510609e85 | Copiar (Copy) y pegar (Paste) | Aislar (Isolate) y escanear (Scan) | Fusionar (Merge) y dividir (Split)
+
+# m8-l3
+1a540d0b26 = config
+1a540d0b26 | limit | sort | comp
+931a8543fe = filter
+931a8543fe | fields | sort | alter
+f34fd7bd4b = fields
+f34fd7bd4b | filter | limit | dedup
+331ca74e43 | Debe ser la última etapa. | Justo después de la etapa filter. | En cualquier posición.
+bcb5ca26b8 | Indica cuánto tiempo se guardará la consulta en la biblioteca antes de borrarse. | Indica cuántos segundos puede tardar la consulta antes de cancelarse. | Indica a qué hora del día se enviarán los resultados por correo.
+738d2ed6e6 = dataset
+738d2ed6e6 | count() | ENUM | xdr_data
+d9573e34e4 = fields
+d9573e34e4 ? ¿Qué etapa deja fuera todos los campos y variables anteriores que no se mencionen en ella?
+d9573e34e4 | sort | limit | filter
+
+# m8-l4
+3731259d66 ? ¿Cuánto vale `num` al ejecutar: alter num = array_length(split("192.168.1.20", "2."))?
+3731259d66 = 2
+3731259d66 | 1 | 4 | 12
+c685c37836 | Array | Booleano | Número
+da78f49459 = Azúcar sintáctico (syntactic sugar)
+da78f49459 | Expresiones regulares (regex) | Notación CIDR para subredes | Codificación Base64
+0647838a70 | Un parámetro obligatorio | Un comentario | El tipo de dato del resultado
+0b9420346e = regextract() y split()
+0b9420346e ? ¿Qué dos funciones XQL devuelven un array?
+0b9420346e | lowercase() y uppercase() | len() y to_integer() | concat() y replace()
+cd40aaccf2 = alter ret = arraycreate("10", "20", 30)
+cd40aaccf2 | alter ret = "a\\b" | alter ret = split("192.168.1.20") | alter ret = len(concat("a", "b"))
+
+# m8-l5: todas usan el mismo JSON del material
+d5a4a553e0 ? Dado root = {"B": {"D": [{"E": 30}, {"E": 40}], "F": [50, 60, 70]}}, ¿qué expresión obtiene el valor 30?
+d5a4a553e0 = root->B.D[0].E
+d5a4a553e0 | root->B.D[1].E | root->B.F[0] | root->D.B[0].E
+df6ec1699a ? Dado root = {"B": {"D": [{"E": 30}, {"E": 40}], "F": [50, 60, 70]}}, ¿qué dos expresiones se refieren al elemento D?
+df6ec1699a = root.B.D{} y json_extract_array(root, "$.B.D{}")
+df6ec1699a | root.D.B{} y json_extract_array(root, "$.D.B{}") | root.B.F{} y json_extract_array(root, "$.B.F{}") | root.E.D{} y json_extract_array(root, "$.E.D{}")
+4b56eafaf3 ? Dado root = {"B": {"D": [{"E": 30}, {"E": 40}], "F": [50, 60, 70]}}, ¿qué dos llamadas pueden devolver el valor 50?
+4b56eafaf3 = json_extract_scalar(root, "$.B.F[0]") y json_extract(root, "$.B.F")->[0]
+4b56eafaf3 | json_extract_scalar(root, "$.B.F[1]") y json_extract(root, "$.B.F")->[1] | json_extract_scalar(root, "$.B.D[0]") y json_extract(root, "$.B.D")->[0] | json_extract_scalar(root, "$.F.B[0]") y json_extract(root, "$.F.B")->[0]
+a79ae0cc31 ? Dado root = {"B": {"D": [{"E": 30}, {"E": 40}], "F": [50, 60, 70]}}, ¿qué ruta JSON llega al valor 40?
+a79ae0cc31 | $.B.D[0].E | $.B.D[2].E | $.B.F[1]
+ff0dc20b2d ? Dado root = {"B": {"D": [{"E": 30}, {"E": 40}], "F": [50, 60, 70]}}, ¿qué ruta JSON llega al valor 40?
+ff0dc20b2d | $.D.B[1].E | $.B.E[1].D | $.B.D.E[0]
+99b0c28d4b | root->D.B{} | root->F{} | root->B.D[0]
+9159e28985 ? Dado root = {"B": {"D": [{"E": 30}, {"E": 40}], "F": [50, 60, 70]}}, ¿qué azúcar sintáctico llega al valor 70?
+9159e28985 | root->B.F[3] | root->B.F[0] | root->B.D[2]
+
+# m8-l7
+9b9c76d25a | Un número con la cantidad de coincidencias. | Una lista con todas las filas del dataset. | Un nuevo campo con el valor comparado.
+8b91766b32 | contains | ~= | between
+3f1a16936f | != | contains | incidr
+f8a94da367 = in y or
+f8a94da367 | like y between | starts_with y ends_with | is y isnt
+993e320a54 | Array | Cadena | Fecha
+f5d3b8afa4 = filter
+f5d3b8afa4 | limit | dataset | dedup
+93dbc65cf8 | = | in | !=
+
+# m8-l8
+7ef13954ef = _insert_time y _product
+7ef13954ef ? ¿Qué dos campos se agregan automáticamente a una tabla de resultados en el modo Tabla?
+7ef13954ef | _severity y _status | _country y _city | _owner y _group
+3008482cb5 = Cadena (string) y ENUM
+3008482cb5 ? ¿Qué dos tipos de campos puede analizar un histograma en la pestaña de resultados?
+3008482cb5 | Imagen y audio | JSON y archivo | Contraseña y clave
+e02cdf0f50 = Valor, recuento y porcentaje
+e02cdf0f50 ? ¿Qué tres columnas muestra la tabla de un histograma en el panel Campos?
+e02cdf0f50 | Usuario, equipo y hora | Severidad, estado y responsable | Origen, destino y puerto
+af26fdd924 = Árbol (Tree) y JSON
+af26fdd924 ? ¿En qué dos formatos puede mostrar el modo avanzado los resultados de una consulta?
+af26fdd924 | PDF y Word | XML y CSV | Mapa y calendario
+eafd0cc745 = _time y Event
+eafd0cc745 ? ¿Qué dos campos muestra el modo avanzado en la tabla de resultados?
+eafd0cc745 | Host y User | Severity y Status | Name y Owner
+cb4f6023b7 | Cambiar los datos que están guardados en el dataset original. | Programar la consulta para que se repita todos los días. | Aislar el endpoint que aparece en cada fila.
+
+# m8-l10
+f38be4986d = alter, fields y filter
+f38be4986d ? ¿Qué tres etapas de XQL son compatibles con XQLP (reglas de parsing)?
+f38be4986d | comp, sort y limit | join, union y comp | view, comp y dedup
+f3df29330a = Administrador de cuenta y administrador de instancia
+f3df29330a ? ¿Qué dos roles de Cortex XSIAM pueden acceder a la página de reglas de parsing?
+f3df29330a | Investigador y cazador de amenazas (Hunter) | Usuario de solo lectura y responsable de TI | Analista de nivel 1 y auditor externo
+7c60586139 = Broker VM y recopilador XDR
+7c60586139 ? ¿Qué dos componentes pueden ejecutar reglas de parsing de XSIAM?
+7c60586139 | Cortex Gateway y Marketplace | Playground y War Room | WildFire y Live Terminal
+fdcaf3cf99 | CONST | RULE | COLLECT
+062c7fe1d7 = Ahorrar almacenamiento, ajustar la hora de los registros y etiquetar datos.
+062c7fe1d7 ? ¿Cuáles son tres razones para usar las reglas de parsing de XSIAM?
+062c7fe1d7 | Aislar equipos, terminar procesos y poner archivos en cuarentena. | Crear usuarios, asignar roles y restablecer contraseñas. | Diseñar paneles, exportar informes y enviar correos.
+
+# m8-l11
+01fe338e25 | Una forma de llamar por teléfono al analista de guardia cuando la consulta encuentra algo. | Una forma de borrar una consulta guardada en la biblioteca. | Una forma de exportar los resultados de la consulta activa a un archivo.
+654661a24e | La consulta debe haberse ejecutado en los últimos siete días. | La consulta debe contener un único campo. | La consulta debe estar asociada a una regla BIOC.
+2429ce7834 = CONST, INGEST y RULE
+2429ce7834 ? ¿Cuáles de estas secciones admiten usar CALL en la etapa JOIN?
+2429ce7834 | FILTER, FIELDS y SORT | IOC, BIOC y ANALYTICS | TABLE, GRAPH y ADVANCED
+ac71fef240 | CALL solo funciona entre las reglas predeterminadas y las definidas por el usuario, en ambos sentidos. | CALL modifica de forma permanente la sección RULE que se llama. | Las secciones RULE se pueden llamar solo una vez al día.
+
+# m8-l12
+5104217bd9 | Elimina la necesidad de contar con permisos de acceso y credenciales en cada proveedor de la nube. | Guarda los datos de cada proveedor en un formato distinto, para poder analizarlos por separado. | Reduce el número de activos que la organización tiene en la nube.
+28cf75301d | Los nodos de activo se visualizan como triángulos, mientras que los de hallazgo se visualizan como estrellas. | Los nodos de activo se visualizan como rombos, mientras que los de hallazgo se visualizan como círculos. | No hay diferencia: los dos se visualizan como cuadrados.
+a1c0d5e60f | Un filtro que el usuario agrega a la búsqueda cuando lo necesita | Una condición opcional que limita los resultados por región | Un informe que se genera solo si hay hallazgos críticos
+
+# m9-l1
+7164449a47 | Protocolos | Firewalls | Datasets
+c90dcf5201 | Mediante una consulta XQL. | Mediante una regla de correlación. | Mediante el Portal de Soporte al Cliente, que los envía por correo.
+c25027106c ? ¿Verdadero o falso? El flujo de análisis y protección de archivos usa varios métodos para proteger los endpoints de malware y exploits, conocidos y desconocidos.
+c25027106c = Verdadero
+c25027106c | Falso
+771ad6e7d7 | Reducir el brillo de las pantallas. | Limitar el número de usuarios de la empresa. | Cambiar de proveedor de internet cada año.
+2f7a65addd | Limitar el uso de unidades USB y otros dispositivos externos. | Recopilar los registros de los firewalls y servidores externos. | Definir cuándo se actualiza el agente.
+16a904ff2d | Se desactivan entre sí de forma automática, para que siempre haya un solo perfil protegiendo el equipo. | Aplican siempre las mismas protecciones, sin importar la política asignada. | Esperan a que el analista apruebe cada bloqueo antes de actuar en el endpoint.
+f49e2e1ae4 ? Cuando se elimina un agente de Cortex, ¿qué sucede con sus datos?
+f49e2e1ae4 | Los datos se borran de inmediato. | Los datos se conservan durante 7 días. | Los datos se conservan para siempre.
+8e673555bf | Color y tamaño de los paneles | Idioma del equipo de soporte | Marca de los monitores
+2d24ccd483 | Organizar los archivos de los usuarios y hacer copias de seguridad automáticas. | Comprimir los archivos grandes para ahorrar espacio en el disco. | Compartir archivos entre equipos de la misma red.
+13dac11b7b | Manualmente, agregando cada endpoint uno por uno desde la lista de equipos y actualizando el grupo cada vez que hay un cambio. | Automáticamente, por orden de instalación del agente, hasta completar cien endpoints en cada grupo. | Mediante un archivo con la lista de equipos que se sube a la consola.
+
+# m9-l2
+dbd8a730f7 = cytool log set_level 7 all
+dbd8a730f7 | cytool startup disable | cytool enum | cytool log delete all
+09348c21b1 = cytool startup disable
+09348c21b1 | cytool log set_level 7 all | cytool enum | cytool scan stop
+8f3c75a031 | El Portal de Soporte al Cliente y el chat de soporte técnico. | El Marketplace de contenido y el Playground de la consola. | La consola del Broker VM y Cortex Gateway.
+7507bf1d59 | El ID de endpoint identifica al usuario, mientras que el ID de máquina identifica su contraseña. | El ID de endpoint identifica el hardware, mientras que el ID de máquina identifica el software del agente. | No hay diferencia: los dos cambian cada vez que se reinicia el equipo.
+59ca6fccc1 | Reiniciar | Restaurar | Reportar
+a127892e8f | Guardar una copia de seguridad de los documentos del usuario antes de reinstalar el equipo. | Enviar a WildFire los archivos sospechosos para obtener un veredicto. | Actualizar el agente a la versión más reciente sin reiniciar el equipo.
+0d2a1283e6 | FTP | SMTP | SNMP
+e10ebc19c7 | Envío por correo electrónico | Descarga manual desde el Portal de Soporte | Copia en unidades USB
+7e7f9b387d | HKCU\Software\Microsoft\Office | HKLM\SOFTWARE\Classes | HKLM\HARDWARE\DESCRIPTION
+0cf9a809b4 | Comprobar que todos los usuarios cierren la sesión del equipo al final del día y cambien su contraseña. | Medir cuántas consultas XQL ejecuta cada analista y cuánto tardan. | Revisar que cada caso cerrado tenga un responsable asignado.
+7720647602 | Para instalar el agente sin necesidad de asignarle una licencia. | Para recuperar los archivos que estaban en cuarentena. | Para acelerar el primer análisis de malware del equipo.
+
+# m9-l3
+180d31f9e7 | Análisis local | Live Terminal | El usuario del equipo
+9d2ea75c67 | Protección contra robo de contraseñas | Análisis local | Control de dispositivos
+0078781352 | Notepad | Calculadora | Microsoft Teams
+912fd81c88 | Análisis dinámico | Network Mapper | Live Terminal
+a43d438488 | Creando una regla de correlación con el nombre de cada uno de los endpoints. | Editando el registro de Windows directamente en cada equipo. | Agregando los endpoints a una consulta programada.
+ffdca1a60e | Un dataset y una etapa, como filter. | Un usuario y una contraseña, con permisos de administrador. | Una fecha y una hora, como medianoche.
+cdf2e259bd | Bluetooth | Contraseñas guardadas | Archivos de Office
+dbd3e5bbfa | Después de la ejecución, al cerrar la aplicación. | Solo cuando el analista la solicita desde la consola. | Durante la instalación del agente.
+9b5789045a | Análisis local > WildFire > Lista permitida: Ruta | WildFire > Análisis local > Lista permitida: Ruta | Análisis local > Lista permitida: Ruta > WildFire
+
+# m9-l4
+b797b7ad42 | Phishing | Fuerza bruta | Escaneo de puertos
+425a6af61f | Cada año aparecen muy pocos exploits individuales. | Las técnicas de explotación cambian cada hora. | Los exploits individuales no causan daño.
+aec5e081c7 | Define qué usuarios pueden iniciar sesión en la consola de administración. | Define cuánto tiempo se conservan los registros de los endpoints. | Define el orden en que los analistas reciben los casos.
+6045f57a97 | Eliminando las aplicaciones vulnerables de los equipos. | Reiniciando los equipos cada vez que se abre una aplicación. | Bloqueando el acceso a internet de todas las aplicaciones.
+61771045bf = cytool enum
+61771045bf | cytool startup disable | cytool log set_level 7 all | cytool checkin
+5ca9ffb8a6 | Colores y fondos de pantalla | Teclados y monitores | Informes y paneles de control
+57ec52c3c8 | Heap spray (rociado del montón) | NOP sled (relleno de instrucciones NOP) | Robo de credenciales por phishing
+adaf9298d8 | Programación orientada a retorno (ROP) | Ingeniería social | Inyección SQL
+218a633e5a | Phishing dirigido | Cifrado de disco | Escaneo de red
+
+# m9-l5
+ba7135263a | Malware | Exploit | Restricciones
+8fe20d29f1 | Exploit | Configuración del agente | Excepciones
+6cfb168689 | Regla de correlación personalizada | Consulta programada del endpoint | Widget personalizado
+d3cf9e312e | Detection Rules > BIOC | Query Center > Layout | Dashboards > Plantilla de informes
+d614b89712 | Protección contra exploits | Protección contra malware | Restricciones
+4af1bae768 | Solo ejecución | Solo impresión | Solo borrado
+750ec1a54e | Un perfil de Malware personalizado | Un perfil de Restricciones personalizado | Cualquier perfil creado por un analista
+c6e6c5add8 | Reenvío de notificaciones | Data Source Onboarder | Query Library
+60532945fd | Reglas IOC | Plantillas de informes | Reglas de parsing
+da0b4654d4 | Informes | Notificaciones | Licencias
+b9f6889d19 | Reglas de exclusión | Plantillas de informes | Reglas de diseño
+
+# m7-l1
+aed810e016 | Cytool | Playground | Cortex Gateway
+23c35af951 = CEF/LEEF, JSON y registros delimitados
+23c35af951 | PDF, DOCX y hojas de cálculo con tablas | STIX, YARA y Sigma | PCAP, ISO y OVA
+f31c01c7a7 = Integración fácil de fuentes, análisis eficiente y automatización
+f31c01c7a7 ? ¿Cuáles son tres ventajas de usar Data Source Onboarder?
+f31c01c7a7 | Aislamiento de equipos, cuarentena y borrado remoto | Menos usuarios, menos roles y menos permisos | Cifrado de discos, copias de seguridad y restauración
+4100ee93dd | Engines solo funciona en equipos macOS. | Broker VM se utiliza exclusivamente para ejecutar playbooks. | No hay diferencia: son dos nombres del mismo componente.
+feb9950e08 | Broker VM | Cortex Gateway | Firewall de nueva generación
+3fc8431e60 ? ¿Qué son los conjuntos preconfigurados de integraciones, playbooks y automatizaciones disponibles en Marketplace?
+3fc8431e60 = Paquetes de contenido (content packs)
+3fc8431e60 | Grupos de datasets (dataset groups) | Plantillas de informes | Perfiles de prevención (profiles)
+b146af4ad7 | Falso
+915803bb0a = ASM y TI (inteligencia de amenazas)
+915803bb0a | Cytool y la consola del agente XDR | Marketplace y Playground | CSP (portal de soporte) y Gateway
+
+# m7-l2
+5cc1b98829 | Registrar los nombres de dominio de la empresa en internet. | Dividir la red en segmentos con distintas direcciones IP. | Guardar los archivos adjuntos de los casos en la nube.
+ae761be972 = Búsqueda de amenazas (Hunting)
+ae761be972 | Facturación (Billing) | Recursos humanos (HR) | Ventas (Sales)
+165490267f | Se eliminan de forma automática. | Quedan ocultos hasta que un analista crea una regla. | Se envían al equipo de soporte de Palo Alto Networks.
+9e03e27bc6 | Exclusiones de issues | Reglas de parsing | Consultas programadas
+627be84ace | Presets de historias | Extensiones | Claves BYOK
+59ef1a6cc1 | Configuraciones de reglas de correlación | Perfiles de restricciones del agente | Plantillas de informes programados
+fdbc41a530 | Se pueden eliminar sin afectar a la plataforma. | Solo los puede ver el usuario que los creó. | Evitan tener que asignar roles a los usuarios.
+5980736c9b = Búsqueda de amenazas (Hunting)
+5980736c9b | Seguridad (Security) | Estado (Health) | Facturación (Billing)
+6e104c13e8 = Seguridad (Security)
+6e104c13e8 | Búsqueda de amenazas (Hunting) | Estado (Health) | TI (IT)
+
+# m7-l3
+1b6fd4e32c = Parsing y modelos de datos
+1b6fd4e32c | Cifrado y compresión | Aislamiento y cuarentena | Dashboards e informes
+9cc0120e5e | Es un tipo de almacenamiento sin conexión, en cintas. | Es un tipo de almacenamiento solo para copias de seguridad. | Es un tipo de almacenamiento en el disco de cada endpoint.
+50ef213f66 | El parsing se ejecuta una vez al año. | El parsing no se puede configurar. | El parsing guarda siempre una copia del registro original.
+952fe5a7d7 | correlations_auditing | host_inventory | cloud_audit_log
+b7ce98ab15 | Aceleran la instalación de agentes en los equipos nuevos. | Permiten que todos los usuarios vean todos los datos sin restricciones. | Convierten los datasets en playbooks de forma automática.
+271ed9a75f | 7 días para registros e issues | 180 días para registros e issues | 365 días para registros e issues
+
+# m7-l4
+ba97cc42ab = Objetivo (target)
+ba97cc42ab | Origen (source) | Intermediario (intermediate) | Observador (observer)
+3af750cfff | Bloqueando por su cuenta los archivos que WildFire marca como malware en los endpoints. | Reduciendo la cantidad de fuentes de datos que la organización puede conectar. | Guardando cada registro en el formato original de su fabricante, sin cambios ni relaciones.
+ad22140bc6 | Antes de la ingesta, en el propio dispositivo que genera los registros. | Durante la instalación del agente en cada endpoint. | Solo cuando se eliminan los datos antiguos del tenant.
+1f6953864a = Normalización estándar (OOTB) y normalización personalizada
+1f6953864a ? ¿Cuáles son dos maneras de aplicar la normalización en Cortex?
+1f6953864a | Normalización diurna y normalización nocturna | Normalización por usuario y normalización por contraseña | Normalización en papel y normalización digital
+f44ae168e9 | Definen qué archivos se ponen en cuarentena en los endpoints. | Calculan el costo mensual de las licencias. | Programan la ejecución de los playbooks.
+7e9304963d = Origen (source)
+7e9304963d | Objetivo (target) | Intermediario (intermediate) | Observador (observer)
+37cd2e136b | Eliminar del dataset los registros que tienen más de 30 días. | Cambiar el nombre de los usuarios que aparecen en los registros. | Decidir qué analista recibe cada caso.
+d7168d0854 | WildFire | Live Terminal | Cortex Gateway
+8abdc09e0c | Dar un formato común a los registros antes de guardarlos en los datasets. | Asignar los perfiles de prevención a cada grupo de endpoints. | Elegir las columnas que se ven en cada tabla de la consola.
+
+# m6-l1
+a971794e62 | Playbooks del Marketplace | Roles de usuario | Plantillas de informes
+e1f4588a8e | Ninguna | Dos | Cuatro
+fa5a3a0187 | Envía los datos a Cortex sin cifrar para ganar velocidad. | Solo funciona si los endpoints están aislados. | Necesita que un analista apruebe cada conexión.
+d3f300a514 | Syslog Collector | Network Mapper | Kafka Collector
+4558b820a6 | Dibuja los planos de las oficinas a partir de las direcciones IP. | Instala el agente en todos los equipos que encuentra. | Bloquea el tráfico de los dispositivos desconocidos.
+27edd620ce | Ejecutar archivos sospechosos en un entorno aislado de la nube. | Reemplazar al firewall en el perímetro de la red del usuario. | Crear los paneles e informes que ven los analistas.
+a36be18e27 | Gestionan las licencias, las renovaciones y los casos de soporte de los productos de Cortex. | Muestran avisos en pantalla a los usuarios de los endpoints protegidos. | Bloquean los exploits dentro de la memoria de los procesos del endpoint.
+4a9b57d299 | WildFire Analyzer, Live Terminal y Query Center Collector | Marketplace, Playground y War Room Controller | Correlation Engine, Query Library y Cytool
+b0db6973d4 | Edición y publicación de playbooks en Marketplace. | Creación de usuarios y asignación de roles. | Cifrado de los discos de los endpoints.
+b3f7af9b4c = Network Mapper (mapeador de red)
+b3f7af9b4c | Query Center (centro de consultas) | War Room (sala de guerra) | Widget Library (biblioteca de widgets)
+b3441d06f6 | WildFire y Marketplace | Analistas y auditores | Playbooks y dashboards
+9d8957b909 ? ¿Qué applet de la Broker VM sirve para la ingesta de datos de sensores de terceros?
+9d8957b909 = Syslog Collector (recopilador de Syslog)
+9d8957b909 | Network Mapper (mapeador de red) | Local Agent Settings (configuración del agente local) | Pathfinder
+
+# m6-l2
+8a04ccbf5f | Se detecta de forma automática al encenderla, sin ningún paso adicional. | Se registra por teléfono con el equipo de soporte. | Se registra mediante una consulta XQL programada.
+73b89e1f40 | ISO | EXE | ZIP
+1799956110 | Desactivar | Configurar | Reiniciar
+294287f620 | Hashes | Etiquetas | Playbooks
+5810a8676a | Cada vez que se reinicia uno de los endpoints conectados al Broker VM. | Solo cuando el applet presenta un error y hay que volver a instalarlo. | Nunca: todos los applets vienen activados de fábrica.
+5cbbcc2df7 ? ¿Cuál es un requisito para activar el applet Local Agent Settings (configuración del agente local)?
+5cbbcc2df7 | Un clúster de Kafka | Una regla de correlación | Un dashboard predeterminado
+e3597d83fb | Microsoft Hyper-V | Microsoft Azure | KVM
+fc2fefb48d ? ¿Desde dónde se puede importar la configuración de una Broker VM?
+fc2fefb48d = Desde otra Broker VM.
+fc2fefb48d | Desde un playbook del Marketplace. | Desde un endpoint con el agente instalado. | Desde un informe en PDF.
+5f30943562 | Se envía un correo de activación desde la instancia de Broker VM al administrador. | Se instala el agente Cortex XDR en la instancia de Broker VM. | Se introduce en Cortex la contraseña del hipervisor donde corre la Broker VM.
+1be2363166 | Cytool o el registro de Windows de un endpoint | Portal de Soporte al Cliente o Marketplace | War Room del caso o Playground
+802d84779d | Syslog Collector | Kafka Collector | Database Collector
+
+# m6-l3
+855f84598e | Portal de Soporte al Cliente, en la sección de descargas de software | Consola del agente Cortex XDR, en el propio endpoint | Query Center, en el menú contextual de la consulta
+6a8f3f2935 | PDF | Imagen ISO | Hoja de cálculo de Excel
+0fb4f8db5a | Se borra la configuración de todos los applets de la instancia. | La instancia queda registrada en otro tenant. | Los endpoints de la red también se reinician.
+b01c65c038 ? ¿Qué afirmación describe el uso de la Live Terminal de la Broker VM (BVLT)?
+b01c65c038 = Los comandos se escriben en la ventana inferior de BVLT.
+b01c65c038 | Los comandos se eligen de un menú, sin escribir. | Los comandos se envían por correo a la Broker VM. | Los comandos se escriben en la ventana superior de BVLT.
+9588d64963 | En la ventana superior, pulsando <Esc>. | En la ventana inferior, pulsando <Ctrl+Z>. | En la barra de direcciones del navegador.
+c0446fdabb | Pathfinder | Downloads | Cyvera
+16f59c4d44 | La instancia reiniciada pierde su licencia de forma permanente. | La instancia reiniciada se elimina de la consola. | El tenant de Cortex queda inaccesible para todos los usuarios.
+
+# m12-l1
+5a7481148f = Network Mapper de Broker VM
+5a7481148f | Cytool en el endpoint | Query Library de XQL | Playground de la War Room
+311043430f = Complemento (add-on) Host Insights
+311043430f | Complemento (add-on) Forensics | Clave BYOK | Tenant secundario
+997b343494 | Envía un correo a los dueños de cada equipo. | Revisa las licencias compradas por la organización. | Lee los registros de WildFire de los últimos 30 días.
+a84fa96125 = Network Mapper de Broker VM
+a84fa96125 | Encuestas enviadas a los usuarios | Revisión manual del inventario en papel | Análisis de archivos en WildFire
+191521d9b6 | Una vez al año | Cada 30 días | Solo cuando el analista lo solicita
+5a80f3c9d8 | Un endpoint que está apagado. | Un endpoint sin un responsable asignado. | Un endpoint con el agente Cortex XDR desactualizado.
+ea94c95e86 | Centro de consultas | Biblioteca de widgets | Vista de causalidad
+
+# m5-l1
+bd32ecf062 | XDR Prevent incluye todo lo de Pro, además de la automatización con playbooks y el análisis de datos de terceros. | XDR Pro solo funciona en servidores, mientras que Prevent solo funciona en estaciones de trabajo y portátiles. | No hay diferencias de funciones: solo cambia la duración de la licencia.
+7ac5d622dc | Cifrar los correos electrónicos que la organización envía a sus clientes externos. | Instalar antivirus en los equipos portátiles de los empleados remotos. | Reducir el consumo de ancho de banda de las aplicaciones en la nube.
+4f604c5d7b | Escritura de consultas XQL en Query Builder | Protección de endpoints con el agente | Creación de dashboards
+448650666b | Cortex Xpanse | Cortex XDR Prevent | WildFire
+e7f11f12d1 | Consultas XQL | Protección contra malware | Consola de administración
+37fa1cbfed | Cloud Posture | Cortex Gateway | Network Mapper
+de8f1e6a1b | Firewalls físicos de nueva generación | Auditorías presenciales | Equipos portátiles para los analistas
+31906de49a | Automatizar la respuesta a incidentes con playbooks entre varias herramientas de seguridad. | Ejecutar archivos sospechosos en un entorno aislado para obtener un veredicto. | Cifrar los datos de los clientes con claves propias de la organización.
+
+# m5-l5
+db612aefc9 | Impide instalar actualizaciones del sistema operativo | Obliga a desconectar los equipos de la red | Solo protege los equipos que están apagados
+2c35a14823 | Guarda menos tipos de datos | Necesita más herramientas separadas | Requiere investigar cada evento a mano
+2cd33f5202 | No puede recibir registros de firewalls | Aísla endpoints sin avisar | Cifra los archivos de los usuarios
+420c800d0b | Aumentar la cantidad de consolas que usa cada analista | Dejar de recopilar datos de los endpoints | Sustituir a los analistas por auditores externos
+e5b9d977f6 | Elimina la necesidad de tener contraseñas | Reemplaza las copias de seguridad | Garantiza que no habrá más ataques de phishing
+c4709cc286 | No permite aislar de la red los endpoints comprometidos | No permite escribir consultas XQL sobre los endpoints | No detecta el malware conocido
+9c9c2cedb7 | Bloquea los exploits en la memoria de cada endpoint | Sustituye a los firewalls de la organización | Instala los parches que faltan en los equipos
+c4ab90cb41 | Reciben muy pocos issues para revisar | Todos los issues llegan ya resueltos | No tienen acceso a internet en el SOC
+401eccf86f | Exceso de analistas con mucha experiencia y poco trabajo | Falta de alertas y de registros que investigar | Herramientas demasiado integradas en una sola plataforma
+c3048e588d | Paneles de control | Motor de correlación | Plantillas de informes

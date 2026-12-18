@@ -1,0 +1,80 @@
+{
+  "BM60-Q28": {
+    "status": "FIXED",
+    "answer": ["D"],
+    "note": "La guía de administración de XSIAM indica que las indicator rules se aplican como reglas de PREVENCIÓN SHA256/MD5 en perfiles de prevención del agente, o como reglas de DETECCIÓN de file, IP y domain.",
+    "expES": "Las indicator rules sirven para dos cosas: prevención en tiempo real en el agente y detección del lado del servidor. Para prevención, la regla usa indicadores de hash (SHA256 y MD5) y se asocia a perfiles de prevención (Restrictions profile) de los endpoints. Los indicadores de file, IP address y domain se usan en reglas de DETECCIÓN. Por eso la secuencia correcta es: seleccionar los perfiles de prevención y luego filtrar y elegir indicadores SHA256/MD5.",
+    "whyES": {
+      "A": "Incorrecta: faltan los perfiles de prevención, y file/IP/domain corresponde a reglas de detección.",
+      "B": "Incorrecta: una regla de prevención no admite indicadores de cualquier tipo; solo hashes SHA256/MD5.",
+      "C": "Incorrecta: file/IP/domain son indicadores de reglas de DETECCIÓN, no de prevención en el agente.",
+      "D": "Correcta: la prevención se aplica en perfiles del agente con indicadores de hash SHA256 y MD5."
+    }
+  },
+  "BM50-Q07": {
+    "note": "Opciones corruptas en el banco original: ninguna alternativa menciona los indicadores SHA256/MD5 que exige una regla de prevención. Ver BM60-Q28, que es la versión correcta de esta pregunta."
+  },
+  "Simulacro_05-Q18": {
+    "note": "En la escala de veredictos de TIM, 0 = Unknown y 1 = Benign (2 = Suspicious, 3 = Malicious). El rango '0 a 1' mezcla Unknown con Benign, así que ninguna opción es exacta."
+  },
+  "Simulacro_04-Q21": {
+    "note": "La guía no documenta que el veredicto 'revierta' al expirar: un indicador expirado deja de usarse para detección y prevención. Ninguna opción está respaldada por la documentación."
+  },
+  "BM50-Q46": {
+    "status": "OK",
+    "imageAlt": "Gráfico de barras 'Failed login by non-existent users on host': 0 casi todos los días, una barra de 267 y una última barra punteada de 381; línea de promedio en 267.",
+    "note": "El propio gráfico lo dice al pie: 'The anomalous bar might be based on a time range shorter than one day'. Un valor que se dispara sobre el promedio histórico es una anomalía.",
+    "whyES": {
+      "A": "Incorrecta: el gráfico compara volumen contra un promedio; no aporta contexto de la entidad.",
+      "B": "Incorrecta: la línea base (promedio de 267) es la referencia de comparación, no el tipo de alerta.",
+      "C": "Incorrecta: no se muestra una secuencia de comportamiento, sino un conteo que supera el promedio.",
+      "D": "Correcta: la barra de 381 supera el promedio de 267 y la leyenda la llama 'anomalous bar'."
+    }
+  },
+  "BM50-Q47": {
+    "imageAlt": "Detalle de un artefacto: diagnostic_help..., Unsigned, WF Malware seguido de un hexágono con signo de exclamación, VT Unknown.",
+    "note": "La imagen muestra el veredicto WF Malware con el hexágono al lado, pero no explica el icono. La clave B es la del banco original y no está confirmada.",
+    "whyES": {
+      "A": "Incorrecta: la imagen muestra el veredicto 'Malware', no 'Low Confidence'.",
+      "B": "Correcta: (según el banco) el hexágono con '!' junto a 'WF Malware' indica que el veredicto cambió a Malware.",
+      "C": "Incorrecta: nada en la imagen indica inyección.",
+      "D": "Incorrecta: según el banco, el icono no pide más análisis; WildFire ya dio el veredicto Malware."
+    }
+  },
+  "BM60-Q15": {
+    "status": "OK",
+    "imageAlt": "Cadena de causalidad: cmd.exe con la etiqueta CGO y usuario MK01\\mk lanza Malware.pdf.exe, con una alerta marcada B, y otro proceso con 2 alertas. Panel: alerta WildFire Malware, origen XDR Agent, acción Detected (Reported).",
+    "note": "Dos pistas en la imagen: la etiqueta CGO está en cmd.exe, y la acción de la alerta es 'Detected (Reported)', es decir, se informó pero no se bloqueó.",
+    "whyES": {
+      "A": "Incorrecta: la alerta con la letra B sobre Malware.pdf.exe corresponde a un BIOC, así que no todas las alertas las generó el agente.",
+      "B": "Correcta: la acción 'Detected (Reported)' indica que el perfil de malware informó sin bloquear.",
+      "C": "Incorrecta: Malware.pdf.exe es un proceso hijo; la etiqueta CGO está en cmd.exe.",
+      "D": "Correcta: cmd.exe lleva la etiqueta CGO (Causality Group Owner), responsable de toda la cadena."
+    }
+  },
+  "BM60-Q38": {
+    "status": "OK",
+    "imageAlt": "Cadena de causalidad: la IP 192.168.1.199 conectada a powershell_ise.exe, con la etiqueta CGO y usuario XSIAM-EP\\admin, que conecta con splunkd.exe. Ambos procesos tienen alertas.",
+    "note": "'Secure the endpoint' pide contención: cortar la IP implicada y aislar el equipo. Investigar o reiniciar no contiene.",
+    "whyES": {
+      "A": "Correcta: 192.168.1.199 aparece conectada al CGO powershell_ise.exe; bloquearla corta esa comunicación.",
+      "B": "Incorrecta: reiniciar destruye evidencia en memoria y no contiene al atacante.",
+      "C": "Correcta: aislar la estación comprometida es la medida de contención clara.",
+      "D": "Incorrecta: verificar con Live Terminal es investigación, no un paso para asegurar (contener) el endpoint."
+    }
+  },
+  "BM60-Q52": {
+    "imageAlt": "Playbook 'Create Blog Report Indicator': tres tareas (Get CISA Advisory, Get Talos Intelligence, Get MS Threat Intel), cada una con un camino ERROR PATH rojo hacia la tarea Send email about error."
+  },
+  "BM60-Q54": {
+    "status": "OK",
+    "imageAlt": "Tabla con EPSS Score 0.36%, Severity Score 10 Critical y CWE IDs vacío.",
+    "note": "Separa gravedad de probabilidad: Severity 10 Critical mide el impacto; EPSS 0.36% estima la probabilidad de explotación, que aquí es muy baja.",
+    "whyES": {
+      "A": "Incorrecta: la severidad de vulnerabilidades se basa en CVSS, no en MITRE ATT&CK.",
+      "B": "Incorrecta: ninguna columna de la imagen indica si está confirmada o inferida.",
+      "C": "Incorrecta: CWE IDs vacío solo significa que no hay un CWE asociado en la tabla, no que no existan debilidades.",
+      "D": "Correcta: el EPSS de 0.36% indica una probabilidad muy baja de explotación real, aunque la severidad sea 10."
+    }
+  }
+}

@@ -1,0 +1,1292 @@
+{
+ "BM50-Q01": {
+  "opts_es": {
+   "A": "`!createNewIndicator value=\"indicator@test.com\"`",
+   "B": "`!extractIndicators text=\"indicator@test.com\" auto-extract=inline`",
+   "C": "`!checkIndicatorExtraction text=\"indicator@test.com\"`",
+   "D": "`!emailvalue=\"indicator@test.com\"`"
+  },
+  "why_es": {
+   "A": "Incorrecta: createNewIndicator crea el indicador a la fuerza; no prueba si la extracción automática (regex) funciona.",
+   "B": "Correcta: !extractIndicators con auto-extract=inline aplica las reglas de extracción al texto y muestra qué indicadores detecta.",
+   "C": "Incorrecta: el comando checkIndicatorExtraction no existe en Cortex XSIAM/XSOAR; es un distractor inventado.",
+   "D": "Incorrecta: no es un comando válido (sintaxis inventada); no evalúa la configuración de extracción."
+  },
+  "exp_es": "La forma de comprobar si la extracción de indicadores está configurada como se espera es ejecutar en el War Room/CLI `!extractIndicators text=\"...\" auto-extract=inline`: aplica las reglas de extracción (regex por tipo de indicador) al texto y devuelve lo que encontró. `checkIndicatorExtraction` no existe (la explicación original lo daba por válido) y `createNewIndicator` solo fuerza la creación."
+ },
+ "BM50-Q02": {
+  "opts_es": {
+   "A": "Threat Intel Management -> Sample Analysis (análisis de muestras)",
+   "B": "Threat Intel Management -> Indicators (indicadores)",
+   "C": "Attack Surface -> Threat Response Center",
+   "D": "Attack Surface -> Attack Surface Rules"
+  },
+  "why_es": {
+   "A": "Incorrecta: Sample Analysis es para analizar archivos/muestras, no para revisar CVEs emergentes y su impacto en el entorno.",
+   "B": "Incorrecta: Indicators lista IOCs (hash, IP, dominio); no entrega contexto de una vulnerabilidad ni activos expuestos.",
+   "C": "Correcta: Threat Response Center muestra amenazas/CVE emergentes investigadas por Unit 42 y qué activos del cliente están expuestos.",
+   "D": "Incorrecta: Attack Surface Rules definen detecciones de exposición, no son una fuente de inteligencia sobre zero-days."
+  },
+  "exp_es": null
+ },
+ "BM50-Q03": {
+  "opts_es": {
+   "A": "Cada hora",
+   "B": "Diariamente",
+   "C": "Semanalmente",
+   "D": "Mensualmente"
+  },
+  "why_es": {
+   "A": "Incorrecta: los escaneos externos de ASM (Xpanse) no se refrescan cada hora para las Attack Surface Rules.",
+   "B": "Correcta: los datos de escaneo externo que alimentan las Attack Surface Rules se actualizan diariamente.",
+   "C": "Incorrecta: la frecuencia es mayor que semanal; los hallazgos de ASM se refrescan a diario.",
+   "D": "Incorrecta: mensual sería demasiado lento para la gestión de superficie de ataque; la actualización es diaria."
+  },
+  "exp_es": null
+ },
+ "BM50-Q04": {
+  "opts_es": {
+   "A": "El indicador fue excluido.",
+   "B": "El indicador existe como regla IOC.",
+   "C": "El indicador está expirado.",
+   "D": "El veredicto del indicador se fijó manualmente como Suspicious."
+  },
+  "why_es": {
+   "A": "Incorrecta: un indicador excluido no se sigue procesando/enriqueciendo normalmente; no explica este caso.",
+   "B": "Incorrecta: que exista una regla IOC no bloquea la actualización del veredicto por reputación.",
+   "C": "Incorrecta: un indicador expirado puede volver a calcular su veredicto al enriquecerse; no explica que quede fijo.",
+   "D": "Correcta: un veredicto fijado manualmente prevalece sobre los resultados automáticos de reputación (manual override)."
+  },
+  "exp_es": null
+ },
+ "BM50-Q05": {
+  "opts_es": {
+   "A": "Expirar el indicador URL",
+   "B": "Eliminar la relación entre la URL y la dirección IP antigua",
+   "C": "Enriquecer el indicador de IP asociado a la alerta anterior",
+   "D": "Enriquecer el indicador URL"
+  },
+  "why_es": {
+   "A": "Incorrecta: expirar la URL la saca de detección, pero no corrige la relación obsoleta con la IP antigua.",
+   "B": "Correcta: la relación URL-IP antigua quedó obsoleta; se debe eliminar para evitar correlaciones falsas.",
+   "C": "Incorrecta: enriquecer la IP vieja no resuelve el problema; la URL ya no resuelve a esa IP.",
+   "D": "Correcta: re-enriquecer la URL obtiene su resolución actual y actualiza su reputación y relaciones."
+  },
+  "exp_es": null
+ },
+ "BM50-Q06": {
+  "opts_es": {
+   "A": "Un activo descubierto mediante información de registro (registration) atribuida a la organización",
+   "B": "Un activo atribuido a la organización porque el dominio del name server contiene el dominio de la empresa",
+   "C": "Un activo atribuido a la organización porque el campo Subject Organization contiene el nombre de la empresa",
+   "D": "Un activo aprobado manualmente por un analista de Cortex Xpanse"
+  },
+  "why_es": {
+   "A": "Incorrecta: la información de registro (WHOIS/RIR) atribuida a la organización es evidencia de alta confianza.",
+   "B": "Incorrecta: (ambigua) un NS con el dominio de la empresa también es evidencia débil, pero el banco no la considera la más baja.",
+   "C": "Correcta: (ambigua) el O= de un certificado es texto libre y puede no reflejar propiedad real; la doc no publica un ranking oficial.",
+   "D": "Incorrecta: la aprobación manual de un analista de Xpanse es la evidencia de mayor confianza."
+  },
+  "exp_es": null
+ },
+ "BM50-Q07": {
+  "opts_es": {
+   "A": "Filtrar y seleccionar indicadores de archivo, dirección IP y dominio.",
+   "B": "Seleccionar perfiles para prevención.",
+   "C": "Filtrar y seleccionar uno o más indicadores de archivo, dirección IP y dominio.",
+   "D": "Seleccionar perfiles para prevención."
+  },
+  "why_es": {
+   "A": "Incorrecta: le falta la selección de perfiles de prevención y el matiz \"uno o más\" indicadores.",
+   "B": "Incorrecta: (pregunta corrupta) es idéntica a D; el banco marca D. El paso real sí incluye seleccionar perfiles.",
+   "C": "Correcta: se filtran y seleccionan uno o más indicadores de tipo archivo, IP o dominio.",
+   "D": "Correcta: (pregunta corrupta, B=D) hay que seleccionar los perfiles de prevención donde se aplicará la regla. Ver BM60-Q28."
+  },
+  "exp_es": null
+ },
+ "BM50-Q08": {
+  "opts_es": {
+   "A": "Pueden usarse para detectar una clave de registro específica.",
+   "B": "Pueden tener una fecha de expiración de hasta 180 días.",
+   "C": "Pueden excluirse usando suppression rules, pero no alert exclusions.",
+   "D": "Pueden cargarse usando la REST API."
+  },
+  "why_es": {
+   "A": "Incorrecta: las reglas IOC cubren hash, IP, dominio, nombre/ruta de archivo; detectar claves de registro es tarea de BIOC.",
+   "B": "Correcta: la expiración de una regla IOC puede fijarse en Never o en periodos de hasta 180 días.",
+   "C": "Incorrecta: las alertas generadas por reglas IOC sí admiten alert exclusions.",
+   "D": "Correcta: las reglas IOC pueden crearse/cargarse masivamente vía REST API (y también por CSV en la consola)."
+  },
+  "exp_es": "Las reglas IOC en Cortex XSIAM se basan en indicadores estáticos (hash, IP, dominio, nombre o ruta de archivo) y admiten expiración configurable (Never o hasta 180 días) y carga vía REST API. Detectar una clave de registro requiere una regla BIOC (comportamiento), no IOC, y las alertas IOC sí pueden excluirse con alert exclusions. Por eso la respuesta es B y D (la original A no aplica)."
+ },
+ "BM50-Q09": {
+  "opts_es": {
+   "A": "Configuración de la integración de feed (Feed Integration settings)",
+   "B": "Pestaña Classification & Mapping",
+   "C": "Código del parser STIX",
+   "D": "Indicator Configuration en Object Setup"
+  },
+  "why_es": {
+   "A": "Correcta: en la instancia del feed se define el mapper de indicadores que normaliza los campos entrantes.",
+   "B": "Correcta: en Classification & Mapping se crean/editan los mappers que asignan campos del feed a campos de indicador.",
+   "C": "Incorrecta: no se edita código de un parser STIX para mapear; el mapeo se hace por configuración.",
+   "D": "Incorrecta: Object Setup > Indicators define tipos y campos de indicador, no el mapeo de los datos entrantes."
+  },
+  "exp_es": null
+ },
+ "BM50-Q10": {
+  "opts_es": {
+   "A": "Suspicious AMSI DLL load location",
+   "B": "Rare process execution in organization",
+   "C": "Suspicious admin account creation",
+   "D": "WildFire Malware"
+  },
+  "why_es": {
+   "A": "Incorrecta: es una alerta Low; las alertas Low/Informational no crean incidentes por sí solas.",
+   "B": "Incorrecta: aunque es la primera cronológicamente, es Informational y no crea un incidente.",
+   "C": "Incorrecta: es High, pero llegó 1,5 h después; para entonces el incidente ya existía.",
+   "D": "Correcta: es la primera alerta de severidad Medium o superior (10:24:20), por lo que es la que crea el incidente."
+  },
+  "exp_es": "En Cortex XSIAM las alertas Low e Informational no generan incidentes por sí solas; se agrupan en un incidente si este ya existe. La primera alerta Medium o superior de la secuencia es WildFire Malware (10:24:20), y esa crea el incidente; las demás se agrupan en él. La explicación original (la primera alerta cronológica crea el incidente) es incorrecta: esa alerta es Informational."
+ },
+ "BM50-Q11": {
+  "opts_es": {
+   "A": "Marcar el activo como crítico en Asset Inventory",
+   "B": "SmartScore para aplicar el puntaje específico al activo crítico",
+   "C": "Una scoring rule (regla de puntuación) definida por el usuario para el activo crítico",
+   "D": "Una risk scoring policy (política de puntuación de riesgo) para el activo crítico"
+  },
+  "why_es": {
+   "A": "Incorrecta: marcar el activo como crítico aporta contexto, pero no fija un score de 100 para cada alerta.",
+   "B": "Incorrecta: SmartScore es un puntaje calculado por ML; no permite fijar manualmente un valor para un activo.",
+   "C": "Correcta: las Scoring Rules del usuario asignan puntos según atributos (p. ej. host o usuario) y pueden fijar el score en 100.",
+   "D": "Incorrecta: \"risk scoring policy\" no es una funcionalidad real de XSIAM; es un distractor."
+  },
+  "exp_es": "Para asegurar que toda alerta de un activo crítico obtenga un puntaje de 100 se usa una Scoring Rule definida por el usuario (rule-based scoring), que suma puntos según condiciones como host, usuario o atributos del activo. SmartScore es un cálculo de ML que no se fija manualmente, y \"risk scoring policy\" no existe. La explicación original defendía D, que es incorrecta."
+ },
+ "BM50-Q12": {
+  "opts_es": {
+   "A": "El playbook de alerta se ejecutará automáticamente al agruparse en un incidente.",
+   "B": "El playbook de alerta se ejecutará si la severidad sube a Medium o superior.",
+   "C": "El playbook de alerta puede ser ejecutado manualmente por un analista.",
+   "D": "Solo las alertas de analytics de severidad Low ejecutarán playbooks automáticamente."
+  },
+  "why_es": {
+   "A": "Incorrecta: las alertas Low normalmente no ejecutan el playbook automáticamente aunque exista un trigger.",
+   "B": "Incorrecta: no hay una regla que relance el playbook al subir la severidad; es un distractor.",
+   "C": "Correcta: aunque no se ejecute automáticamente, el analista puede correr el playbook manualmente sobre la alerta.",
+   "D": "Incorrecta: no existe una excepción así para alertas de analytics Low; es inventado."
+  },
+  "exp_es": "Los playbook triggers se aplican a alertas que forman parte de incidentes; la mayoría de las alertas Low/Informational no ejecuta el playbook automáticamente aunque haya un trigger configurado. Aun así, el analista siempre puede ejecutar el playbook manualmente sobre la alerta. La explicación original (que se ejecuta automáticamente al agruparse) no es correcta."
+ },
+ "BM50-Q13": {
+  "opts_es": {
+   "A": "Input Results",
+   "B": "Outputs",
+   "C": "Results",
+   "D": "Inputs"
+  },
+  "why_es": {
+   "A": "Correcta: Input Results muestra los datos de entrada usados en cada iteración del sub-playbook en loop.",
+   "B": "Incorrecta: Outputs muestra las salidas declaradas, no los datos de entrada de cada iteración.",
+   "C": "Incorrecta: Results muestra el resultado de la ejecución de la tarea, no el detalle por iteración de las entradas.",
+   "D": "Incorrecta: Inputs muestra la definición de las entradas, no los valores usados en cada iteración."
+  },
+  "exp_es": null
+ },
+ "BM50-Q14": {
+  "opts_es": {
+   "A": "Examinar el contexto (incident context) del incidente de origen",
+   "B": "Separar (unmerge) los incidentes para recuperar los detalles faltantes.",
+   "C": "Revisar la vista Timeline del incidente",
+   "D": "Revisar el War Room del incidente de destino"
+  },
+  "why_es": {
+   "A": "Correcta: (ambigua) al fusionar, los campos del incidente de origen no pasan al destino; hay que consultar el incidente de origen.",
+   "B": "Incorrecta: XSIAM no ofrece una acción de \"unmerge\" de incidentes; era la clave original, pero no es real.",
+   "C": "Incorrecta: la Timeline muestra eventos y acciones, no los valores de campos personalizados perdidos.",
+   "D": "Incorrecta: el War Room del destino no contiene los campos personalizados del incidente de origen."
+  },
+  "exp_es": "Al fusionar (merge) incidentes, el incidente de destino conserva sus propios campos y los valores de campos personalizados del incidente de origen no se traspasan. Como XSIAM no tiene una acción de \"unmerge\", la opción defendible es revisar el incidente de origen (su contexto y campos). La explicación original defendía el unmerge (B), que no existe. Pregunta ambigua."
+ },
+ "BM50-Q15": {
+  "opts_es": {
+   "A": "Sub-playbook",
+   "B": "Standard",
+   "C": "Job",
+   "D": "Conditional"
+  },
+  "why_es": {
+   "A": "Incorrecta: un sub-playbook encapsula un flujo reutilizable; no crea ramas de decisión.",
+   "B": "Incorrecta: una tarea Standard ejecuta un comando o script; no bifurca el flujo.",
+   "C": "Incorrecta: Job es una ejecución programada de playbooks, no un tipo de tarea dentro del playbook.",
+   "D": "Correcta: las tareas Conditional evalúan condiciones y crean ramas, formando un árbol de decisión."
+  },
+  "exp_es": null
+ },
+ "BM50-Q16": {
+  "opts_es": {
+   "A": "La regla está configurada con severidad de alerta inferior a Medium.",
+   "B": "La regla no tiene una drill-down query configurada.",
+   "C": "La regla tiene habilitada la supresión de alertas (alert suppression).",
+   "D": "La regla usa el mapeo de campos de alerta preconfigurado de Cortex XSIAM."
+  },
+  "why_es": {
+   "A": "Correcta: las alertas Low/Informational no generan incidentes; una correlación de severidad baja no abre incidente.",
+   "B": "Incorrecta: la drill-down query es opcional y solo ayuda a investigar; no afecta la creación de incidentes.",
+   "C": "Incorrecta: la supresión reduce alertas duplicadas, pero las alertas generadas igual pueden crear incidentes.",
+   "D": "Incorrecta: usar el mapeo de campos por defecto es normal y no impide crear incidentes."
+  },
+  "exp_es": null
+ },
+ "BM50-Q17": {
+  "opts_es": {
+   "A": "El analista debe destacar (star) manualmente los incidentes tras determinar qué alertas del incidente se destacaron automáticamente",
+   "B": "La configuración tarda 48 horas en hacer efecto",
+   "C": "El starring se aplica a las alertas después de agruparse en incidentes, pero los incidentes no se destacan",
+   "D": "La configuración de starring se aplica a las alertas nuevas y luego el incidente queda destacado"
+  },
+  "why_es": {
+   "A": "Incorrecta: no hace falta destacar manualmente; el incidente se marca automáticamente al destacar sus alertas nuevas.",
+   "B": "Incorrecta: no existe un retraso de 48 horas; la configuración aplica a alertas nuevas desde que se guarda.",
+   "C": "Incorrecta: los incidentes sí quedan destacados cuando contienen alertas destacadas.",
+   "D": "Correcta: el starring no es retroactivo; se aplica a alertas nuevas y, en consecuencia, se destaca su incidente."
+  },
+  "exp_es": null
+ },
+ "BM50-Q18": {
+  "opts_es": {
+   "A": "Clonar el playbook, eliminar el paso defectuoso y ejecutar el nuevo playbook para evitar el error",
+   "B": "Contactar al TAC para resolver el error de la tarea, ya que el playbook no puede continuar sin ello",
+   "C": "Ir al paso donde ocurrió el error y ejecutar la tarea nuevamente",
+   "D": "Pausar el paso con error, lo que dispara automáticamente la ejecución de los pasos restantes."
+  },
+  "why_es": {
+   "A": "Incorrecta: el analista no tiene permisos para crear o editar playbooks, así que no puede clonar y modificar.",
+   "B": "Incorrecta: no hace falta TAC; un timeout es un error transitorio que se resuelve desde el Work Plan.",
+   "C": "Correcta: en el Work Plan se puede re-ejecutar (Run again) la tarea fallida por timeout sin editar el playbook.",
+   "D": "Incorrecta: pausar una tarea no ejecuta automáticamente los pasos siguientes."
+  },
+  "exp_es": "Un timeout suele ser un error transitorio. Desde el Work Plan del incidente, el analista puede ir a la tarea fallida y volver a ejecutarla (Run again), sin necesitar permisos para editar o crear playbooks; si tiene éxito, el playbook continúa con los pasos restantes. Pausar la tarea no hace avanzar el flujo, como sugería la explicación original."
+ },
+ "BM50-Q19": {
+  "opts_es": {
+   "A": "Security",
+   "B": "Health",
+   "C": "Hunting",
+   "D": "IT"
+  },
+  "why_es": {
+   "A": "Incorrecta: Security es para incidentes de ataques reales/amenazas, no para escaneos de vulnerabilidad internos.",
+   "B": "Incorrecta: Health cubre el estado de la plataforma (colectores, agentes, integraciones).",
+   "C": "Correcta: el dominio Hunting incluye evaluaciones de vulnerabilidad y actividad de monitoreo proactivo.",
+   "D": "Incorrecta: IT cubre incidentes operacionales de TI; el escaneo de vulnerabilidades del SOC va a Hunting."
+  },
+  "exp_es": "Los dominios de incidente predefinidos en Cortex XSIAM son Security, Health, IT y Hunting. Las alertas e incidentes de escaneos de vulnerabilidad internos realizados por el SOC (evaluaciones de vulnerabilidad, monitoreo proactivo) se asignan al dominio Hunting. La explicación original los ubicaba en IT, lo que contradice la clave."
+ },
+ "BM50-Q20": {
+  "opts_es": {
+   "A": "Ocurrió una mala configuración de la instancia del conector.",
+   "B": "No se configuró el clasificador de playbooks para el tipo de alerta.",
+   "C": "No se completó la instalación del content pack correspondiente.",
+   "D": "No se configuraron los \"loggers\" (probable error tipográfico de \"triggers\") de playbook para esas alertas."
+  },
+  "why_es": {
+   "A": "Incorrecta: un problema del conector afectaría la ingesta de alertas, no la ejecución de playbooks sugeridos.",
+   "B": "Incorrecta: no existe un \"playbook classifier\"; en XSIAM la asignación se hace con playbook triggers.",
+   "C": "Incorrecta: si XSIAM sugiere los playbooks, el content pack ya está instalado.",
+   "D": "Correcta: \"loggers\" es un error de \"triggers\"; sin playbook triggers configurados, los playbooks sugeridos no corren solos."
+  },
+  "exp_es": "XSIAM muestra recommended playbook triggers para ciertos tipos de alerta (p. ej. de Core - Investigation and Response). Si no se crean esos playbook triggers, los playbooks sugeridos no se ejecutan automáticamente. La opción D dice \"loggers\", un error tipográfico de \"triggers\". Si el sistema puede sugerir el playbook, el content pack ya está instalado, así que C (clave original) no aplica."
+ },
+ "BM50-Q21": {
+  "opts_es": {
+   "A": "Agregar a los usuarios ejecutivos C-level al asset role Executive Accounts.",
+   "B": "Agregar un tag a los usuarios ejecutivos C-level",
+   "C": "Crear un Featured Alert field para los hosts C-level",
+   "D": "Crear un dynamic group para los hosts C-level."
+  },
+  "why_es": {
+   "A": "Incorrecta: los asset roles clasifican activos/usuarios, pero no son el mecanismo para destacar sus alertas.",
+   "B": "Incorrecta: un tag ayuda a filtrar, pero no destaca automáticamente las alertas de esos hosts.",
+   "C": "Correcta: los Featured Fields (hostnames, usuarios, IPs, grupos AD) destacan las alertas que involucran esos valores.",
+   "D": "Incorrecta: un dynamic group sirve para agrupar endpoints y aplicar políticas, no para destacar alertas."
+  },
+  "exp_es": "Para destacar (highlight) alertas que involucran activos específicos, XSIAM ofrece los Featured Fields: listas de hostnames, user names, IP addresses y grupos de Active Directory. Las alertas que coinciden quedan marcadas y se pueden filtrar. Los asset roles como Executive Accounts aportan contexto, pero no son el mecanismo de highlight. La explicación original defendía A, que no es la clave auditada."
+ },
+ "BM50-Q22": {
+  "opts_es": {
+   "A": "${parentIncidentContext}",
+   "B": "${getparentIncidentFields}",
+   "C": "${parentIncidentFields}",
+   "D": "${getParentIncidentContext}"
+  },
+  "why_es": {
+   "A": "Correcta: ${parentIncidentContext} referencia el contexto del incidente padre desde una tarea o playbook de alerta.",
+   "B": "Incorrecta: no es una sintaxis válida; el prefijo \"get\" es inventado.",
+   "C": "Incorrecta: ${parentIncidentFields} existe, pero referencia los campos del incidente padre, no su contexto.",
+   "D": "Incorrecta: no es una sintaxis válida; el prefijo \"get\" es inventado."
+  },
+  "exp_es": null
+ },
+ "BM50-Q23": {
+  "opts_es": {
+   "A": "Vista detallada del comportamiento o actividad que disparó una Analytics Alert, Analytics BIOC alert o correlation rule",
+   "B": "Representación gráfica de una Causality Instance (CI) de un evento con capacidades adicionales para ampliar el análisis",
+   "C": "Pestaña dentro de un incidente donde los analistas pueden colaborar e iniciar más acciones y automatizaciones",
+   "D": "Secuencia de eventos, alertas, reglas y otras acciones involucradas durante la vida de un incidente"
+  },
+  "why_es": {
+   "A": "Incorrecta: describe la vista de detalle de alertas de Analytics, no la Timeline.",
+   "B": "Incorrecta: describe la Causality View, no la Timeline.",
+   "C": "Incorrecta: describe el War Room, donde se colabora y se ejecutan comandos.",
+   "D": "Correcta: la Timeline muestra en orden cronológico eventos, alertas, reglas y acciones durante la vida del incidente."
+  },
+  "exp_es": null
+ },
+ "BM50-Q24": {
+  "opts_es": {
+   "A": "Device-ID, URL, puerto e indicador",
+   "B": "Endpoint-ID, fuente de alerta, activo crítico y nombre de amenaza",
+   "C": "Rango CIDR, hash de archivo, tags y fuente de logs",
+   "D": "Hostnames, user names, direcciones IP y Active Directory"
+  },
+  "why_es": {
+   "A": "Incorrecta: Device-ID, URL, puerto e indicador no son tipos de Featured Fields.",
+   "B": "Incorrecta: Endpoint-ID, alert source y threat name no son tipos de Featured Fields.",
+   "C": "Incorrecta: CIDR, hashes, tags y log source no forman parte de los Featured Fields.",
+   "D": "Correcta: los Featured Fields son hostnames, user names, IP addresses y grupos de Active Directory."
+  },
+  "exp_es": null
+ },
+ "BM50-Q25": {
+  "opts_es": {
+   "A": "La consulta falla con un error de compilación XQL y no se ejecuta.",
+   "B": "Se devuelven automáticamente todos los campos del dataset crudo xdr_data.",
+   "C": "No se devuelve ningún campo ni columna en la tabla de resultados.",
+   "D": "Se devuelve por defecto el conjunto de campos estándar xdm_core."
+  },
+  "why_es": {
+   "A": "Incorrecta: omitir la etapa fields no es un error; la consulta datamodel se ejecuta igual.",
+   "B": "Incorrecta: datamodel consulta el modelo XDM, no devuelve los campos crudos de xdr_data.",
+   "C": "Incorrecta: sí se devuelven campos; el sistema aplica un fieldset por defecto.",
+   "D": "Correcta: sin etapa fields, una consulta datamodel devuelve el fieldset xdm_core (según la documentación)."
+  },
+  "exp_es": null
+ },
+ "BM50-Q26": {
+  "opts_es": {
+   "A": "dataset = pan_dss_raw",
+   "B": "dataset = ngfw",
+   "C": "dataset = panwngfwtraffic_raw",
+   "D": "dataset = ngfw_threat_panw_raw"
+  },
+  "why_es": {
+   "A": "Incorrecta: pan_dss_raw contiene datos del Directory Sync Service (usuarios/grupos AD), no logs del firewall.",
+   "B": "Incorrecta: no existe un dataset llamado simplemente \"ngfw\".",
+   "C": "Correcta: es la única cercana al dataset real panw_ngfw_traffic_raw (el banco omite los guiones bajos).",
+   "D": "Incorrecta: el orden del nombre es inventado; el real de amenazas es panw_ngfw_threat_raw."
+  },
+  "exp_es": null
+ },
+ "BM50-Q27": {
+  "opts_es": {
+   "A": "Modificar de forma permanente y destructiva los registros almacenados en el Data Lake.",
+   "B": "Crear, modificar o calcular campos y variables temporales en memoria durante la ejecución de la consulta.",
+   "C": "Modificar las asignaciones de permisos de los roles de usuario que ejecutan la búsqueda.",
+   "D": "Eliminar campos sensibles de la base de datos de auditoría."
+  },
+  "why_es": {
+   "A": "Incorrecta: XQL es de solo lectura; alter nunca modifica los datos almacenados en el Data Lake.",
+   "B": "Correcta: alter crea o modifica campos calculados solo en los resultados de la consulta, en tiempo de ejecución.",
+   "C": "Incorrecta: los permisos se gestionan en RBAC, no con etapas XQL.",
+   "D": "Incorrecta: alter no borra datos de ninguna base; solo transforma resultados de la consulta."
+  },
+  "exp_es": null
+ },
+ "BM50-Q28": {
+  "opts_es": {
+   "A": "Account Administrator",
+   "B": "Instance Administrator",
+   "C": "Security Analyst",
+   "D": "Threat Hunter"
+  },
+  "why_es": {
+   "A": "Correcta: según la documentación, Account Administrator puede acceder y configurar Parsing Rules.",
+   "B": "Correcta: Instance Administrator también tiene acceso a la página de Parsing Rules.",
+   "C": "Incorrecta: el rol Security Analyst no tiene permisos para configurar Parsing Rules.",
+   "D": "Incorrecta: Threat Hunter consulta datos, pero no administra reglas de parsing."
+  },
+  "exp_es": null
+ },
+ "BM50-Q29": {
+  "opts_es": {
+   "A": "Broker VM",
+   "B": "XDR Collector",
+   "C": "Cortex Management Console (Cloud Engine)",
+   "D": "Palo Alto Networks NGFW"
+  },
+  "why_es": {
+   "A": "Correcta: (según el banco, premisa falsa) en realidad la Broker VM solo recolecta y reenvía logs; el parsing ocurre en el tenant.",
+   "B": "Incorrecta: el XDR Collector recolecta y reenvía logs; no ejecuta Parsing Rules.",
+   "C": "Correcta: (según el banco, premisa falsa) el parsing sí ocurre en la nube del tenant al ingerir, aunque \"Cloud Engine\" es inventado.",
+   "D": "Incorrecta: el NGFW envía logs ya estructurados; no ejecuta Parsing Rules de XSIAM."
+  },
+  "exp_es": "Pregunta con premisa inventada: las Parsing Rules de Cortex XSIAM se ejecutan en el tenant (pipeline de ingesta en la nube), no en componentes on-premise. La Broker VM y el XDR Collector recolectan y reenvían logs, y el NGFW es una fuente de datos. La clave del banco (A, C) no es confiable; no la uses para estudiar. Recuerda: Parsing Rules = en la ingesta del tenant."
+ },
+ "BM50-Q30": {
+  "opts_es": {
+   "A": "`config case_sensitive = false | dataset = xdr_data | filter event_type = ENUM.PROCESS | filter action_process_image_name = \"Malware.pdf.exe\" | fields causality_actor_effective_username`",
+   "B": "`config case_sensitive = false | dataset = xdr_data | filter event_type = ENUM.PROCESS | filter action_process_image_name = \"Malware.pdf.exe\" | fields actor_process_username`",
+   "C": "`config case_sensitive = false | datamodel dataset = xdrdata | filter xdm.source.process.name = \"Malware.pdf.exe\" | fields xdm.target.user.username`",
+   "D": "`config case_sensitive = false | dataset = xdr_data | filter event_type = ENUM.PROCESS | filter action_process_image_name = \"Malware.pdf.exe\" | fields action_process_username`"
+  },
+  "why_es": {
+   "A": "Correcta: (ambigua) causality_actor_effective_username refleja el usuario efectivo de la cadena de causalidad pese a la escalada.",
+   "B": "Incorrecta: actor_process_username es el usuario del proceso padre que lanzó el archivo, no necesariamente el contexto efectivo.",
+   "C": "Incorrecta: el dataset \"xdrdata\" no existe y filtra por proceso origen, no por el proceso lanzado.",
+   "D": "Incorrecta: (ambigua) action_process_username es el usuario del proceso lanzado; también defendible, pero el banco elige A."
+  },
+  "exp_es": null
+ },
+ "BM50-Q31": {
+  "opts_es": {
+   "A": "`datamodel preset = * | filter XDM.ALIAS.ip = \"99.99.99.99\"`",
+   "B": "`datamodel dataset = * filter XDM.ALIAS.ipv4 = \"99.99.99.99\"`",
+   "C": "`datamodel dataset = * | fields fieldset.xdm_network | filter xdm.source.ipv4 = \"99.99.99.99\"`",
+   "D": "`preset = network_story | filter agent_ip_addresses = \"99.99.99.99\"`"
+  },
+  "why_es": {
+   "A": "Incorrecta: \"datamodel preset\" no es sintaxis válida y un alias de IP no distingue la dirección del tráfico.",
+   "B": "Incorrecta: falta el pipe (|) antes de filter y el alias no distingue origen/destino.",
+   "C": "Correcta: consulta todo el modelo XDM, limita a campos de red y filtra la IP como origen (tráfico entrante desde ella).",
+   "D": "Incorrecta: usa un preset sin XDM y agent_ip_addresses es la IP del agente, no la IP de origen del tráfico."
+  },
+  "exp_es": null
+ },
+ "BM50-Q32": {
+  "opts_es": {
+   "A": "Desde Query Center, ubicar la consulta a guardar en una Query Library personal. Clic derecho y seleccionar \"Save query to library\". Habilitar la opción \"Share with others\"",
+   "B": "Desde XQL Search, ubicar la consulta a guardar en una Query Library personal. Clic derecho y seleccionar \"Save query to library\". Habilitar la opción \"Share with others\"",
+   "C": "Desde XQL Search, en el campo de consulta XQL, definir los parámetros de la consulta. Save as y elegir la opción \"Query to Library\". Habilitar la opción \"Share with others\"",
+   "D": "Desde Query Center, en el campo de consulta XQL, definir los parámetros de la consulta. Save as y elegir la opción \"Query to Library\". Habilitar la opción \"Share with others\""
+  },
+  "why_es": {
+   "A": "Correcta: en Query Center se hace clic derecho sobre una consulta ejecutada y se usa \"Save query to library\".",
+   "B": "Incorrecta: XQL Search no tiene una lista de consultas con menú contextual \"Save query to library\"; eso está en Query Center.",
+   "C": "Correcta: en XQL Search se redacta la consulta y se usa Save as > Query to Library, con opción de compartir.",
+   "D": "Incorrecta: Query Center no tiene un campo de edición de consultas XQL con Save as; eso es XQL Search."
+  },
+  "exp_es": "Hay dos formas de guardar y compartir consultas en la Query Library: desde Query Center, clic derecho sobre una consulta > \"Save query to library\"; y desde XQL Search, escribiendo la consulta y usando Save as > \"Query to Library\". En ambos casos se puede habilitar \"Share with others\". La explicación original asignaba el menú contextual a XQL Search (B), lo cual es incorrecto."
+ },
+ "BM50-Q33": {
+  "opts_es": {
+   "A": "Para disparar una acción de aislamiento de endpoint",
+   "B": "Para obtener datos en intervalos específicos o en un momento determinado",
+   "C": "Para resolver automáticamente una alerta de falso positivo",
+   "D": "Para aumentar la precisión de las consultas en horarios de baja carga"
+  },
+  "why_es": {
+   "A": "Incorrecta: una scheduled query no ejecuta acciones de respuesta como aislar un endpoint.",
+   "B": "Correcta: las scheduled queries se ejecutan en intervalos o en un momento definido (reportes, widgets, seguimiento).",
+   "C": "Incorrecta: resolver alertas es tarea de playbooks o reglas, no de una consulta programada.",
+   "D": "Incorrecta: el horario no cambia la precisión de los resultados de una consulta."
+  },
+  "exp_es": null
+ },
+ "BM50-Q34": {
+  "opts_es": {
+   "A": "<campo> != null or <campo> != \"\"",
+   "B": "<campo> != empty or <campo> != \"NA\"",
+   "C": "<campo> != null and <campo> != \"NA\"",
+   "D": "<campo> != empty and <campo> != \"\""
+  },
+  "why_es": {
+   "A": "Incorrecta: con OR la condición casi siempre es verdadera y además no excluye la cadena \"NA\".",
+   "B": "Incorrecta: \"empty\" no es un literal válido en XQL y con OR no se excluyen ambos casos.",
+   "C": "Correcta: con AND se exige que el campo no sea null y que no sea \"NA\", descartando ambos valores.",
+   "D": "Incorrecta: \"empty\" no es literal válido y la expresión no descarta la cadena \"NA\"."
+  },
+  "exp_es": "Para descartar a la vez los valores null y la cadena de relleno \"NA\" hay que combinar ambas negaciones con AND: `<campo> != null and <campo> != \"NA\"`. Con OR, cualquier valor cumple al menos una de las condiciones (un null es distinto de \"NA\"), por lo que no filtra nada útil. La explicación original usaba OR, lo que contradice la clave C. Regla: dos negaciones = AND."
+ },
+ "BM50-Q36": {
+  "opts_es": {
+   "A": "Los archivos maliciosos eran verdaderos positivos y se pusieron en cuarentena automáticamente, saliendo de los resultados del escaneo",
+   "B": "La acción de escaneo de malware detecta archivos maliciosos, pero no genera alertas para ellos",
+   "C": "Los archivos maliciosos están en un directorio excluido en el Malware Profile",
+   "D": "Los archivos maliciosos eran falsos positivos y se eliminaron automáticamente de los resultados del escaneo"
+  },
+  "why_es": {
+   "A": "Incorrecta: la cuarentena no elimina los archivos de los resultados del escaneo; siguen listados.",
+   "B": "Correcta: (ambigua) clave del banco; los resultados se ven en Action Center. La doc indica que el agente reporta malware: verifícalo.",
+   "C": "Incorrecta: si estuvieran en un directorio excluido, el escaneo no los habría detectado.",
+   "D": "Incorrecta: no existe una eliminación automática de falsos positivos de los resultados del escaneo."
+  },
+  "exp_es": null
+ },
+ "BM50-Q37": {
+  "opts_es": {
+   "A": "Usar la funcionalidad de aislamiento del endpoint para crear un túnel seguro para la recolección de evidencia",
+   "B": "Recolectar la evidencia manualmente desde el agente, accediendo directamente al equipo y ejecutando \"Generate Support File\"",
+   "C": "Usar la consola de gestión para ejecutar remotamente un playbook forense predefinido sobre la alerta asociada",
+   "D": "Desactivar temporalmente el aislamiento total para que las herramientas forenses se comuniquen con el endpoint"
+  },
+  "why_es": {
+   "A": "Incorrecta: el aislamiento no crea un \"túnel\" configurable para evidencia; solo conserva la comunicación con Cortex.",
+   "B": "Incorrecta: \"Generate Support File\" genera logs del agente para soporte/TAC, no evidencia forense (memoria, disco).",
+   "C": "Correcta: el endpoint aislado mantiene su canal con Cortex, así que un playbook forense remoto puede recolectar evidencia.",
+   "D": "Incorrecta: quitar el aislamiento expone la red a la propagación del ransomware; contradice el requisito."
+  },
+  "exp_es": "El aislamiento de un endpoint corta su tráfico de red, pero mantiene la comunicación del agente con el tenant de Cortex. Por eso el analista puede ejecutar acciones de respuesta remotas, como un playbook forense sobre la alerta, sin reconectar el equipo. \"Generate Support File\" solo genera logs del agente para TAC, no imágenes de disco ni volcados de memoria, como afirmaba la explicación original."
+ },
+ "BM50-Q38": {
+  "opts_es": {
+   "A": "cytool security enable",
+   "B": "cytool runtime start",
+   "C": "cytool service start",
+   "D": "cytool protect enable"
+  },
+  "why_es": {
+   "A": "Correcta: (ambigua) cytool security disable/enable pausa y reactiva la protección del agente.",
+   "B": "Incorrecta: runtime start inicia componentes del agente (equivalente en macOS); el banco no lo considera la respuesta.",
+   "C": "Incorrecta: service start inicia servicios del agente, no reactiva la protección pausada.",
+   "D": "Incorrecta: (clave original) cytool protect gestiona la protección anti-tamper de componentes, no la pausa de protección."
+  },
+  "exp_es": null
+ },
+ "BM50-Q39": {
+  "opts_es": {
+   "A": "View Endpoint Policy",
+   "B": "View Endpoint Logs",
+   "C": "View Incidents",
+   "D": "View Actions"
+  },
+  "why_es": {
+   "A": "Incorrecta: View Endpoint Policy muestra las políticas/perfiles asignados, no quién accedió por Live Terminal.",
+   "B": "Incorrecta: View Endpoint Logs muestra logs del agente, no el historial de acciones de los usuarios.",
+   "C": "Incorrecta: View Incidents lista los incidentes del endpoint, no las sesiones de Live Terminal.",
+   "D": "Correcta: View Actions lista las acciones sobre el endpoint, incluidas las sesiones de Live Terminal y quién las inició."
+  },
+  "exp_es": null
+ },
+ "BM50-Q40": {
+  "opts_es": {
+   "A": "Response Center",
+   "B": "Live Terminal",
+   "C": "Exclusion",
+   "D": "Restriction"
+  },
+  "why_es": {
+   "A": "Incorrecta: no es la funcionalidad para terminar procesos de forma interactiva en un endpoint.",
+   "B": "Correcta: Live Terminal permite listar y terminar (kill) procesos en el endpoint durante la investigación.",
+   "C": "Incorrecta: Exclusion define qué ignorar en detección o prevención; no termina procesos.",
+   "D": "Incorrecta: Restriction es un perfil preventivo que bloquea ejecuciones; no es una acción sobre un proceso en curso."
+  },
+  "exp_es": null
+ },
+ "BM50-Q41": {
+  "opts_es": {
+   "A": "La política de recuperación de archivos aplicada a los endpoints puede restringir el acceso a ciertos archivos de sistema o kernel",
+   "B": "El proceso de recuperación está limitado a 500 MB de tamaño total de archivos",
+   "C": "Los agentes estaban en modo offline durante la recuperación, lo que hizo que se omitieran algunos archivos",
+   "D": "El analista debe recuperar manualmente los archivos de kernel accediendo directamente al equipo"
+  },
+  "why_es": {
+   "A": "Incorrecta: no existe una \"file retrieval policy\" en XSIAM; es un distractor.",
+   "B": "Correcta: File Retrieval tiene límites por solicitud (500 MB totales, máx. 20 archivos, 10 endpoints); lo excedido no se trae.",
+   "C": "Incorrecta: si el agente está offline la acción queda pendiente hasta que se conecte; no omite archivos.",
+   "D": "Incorrecta: no es obligatorio acceder físicamente; el límite de tamaño explica los archivos faltantes."
+  },
+  "exp_es": "La acción File Retrieval tiene límites por solicitud: hasta 20 archivos, 500 MB en total y 10 endpoints. Al recolectar muchos archivos (incluidos archivos de kernel grandes), se puede superar ese límite y la lista queda incompleta. La \"file retrieval policy\" que defendía la explicación original no existe. Un agente offline deja la acción en estado pendiente, no omite archivos."
+ },
+ "BM50-Q42": {
+  "opts_es": {
+   "A": "cytool exploit status",
+   "B": "cytool process",
+   "C": "cytool dump --pids",
+   "D": "cytool injection list"
+  },
+  "why_es": {
+   "A": "Incorrecta: \"cytool exploit status\" no es un comando real de cytool.",
+   "B": "Correcta: (según el banco, opciones inventadas) \"cytool process\" no es el comando real; el que lista PIDs protegidos es \"cytool enum\".",
+   "C": "Incorrecta: \"cytool dump --pids\" no existe; cytool dump genera volcados, no lista PIDs protegidos.",
+   "D": "Incorrecta: \"cytool injection list\" no es un comando real de cytool."
+  },
+  "exp_es": "Pregunta con opciones inventadas: el comando real de Cortex XDR que lista los procesos protegidos/inyectados por el módulo de prevención de exploits (con sus PIDs) es `cytool enum`, que no aparece entre las opciones. La explicación original menciona `cytool enum` pero marca B (`cytool process`), que no corresponde. No estudies esta versión; recuerda: cytool enum."
+ },
+ "BM50-Q43": {
+  "opts_es": {
+   "A": "Parcheando el código fuente del ejecutable en tiempo real antes de lanzar el proceso.",
+   "B": "Inyectando Endpoint Protection Modules (EPMs) directamente en el espacio de memoria del proceso durante su inicialización.",
+   "C": "Bloqueando permanentemente la ejecución de cualquier proceso que consuma memoria dinámica.",
+   "D": "Apagando el sistema operativo cuando se detectan más de 500 llamadas al sistema por segundo."
+  },
+  "why_es": {
+   "A": "Incorrecta: el agente no parchea el código de los ejecutables; sería inviable e inseguro.",
+   "B": "Correcta: Exploit Prevention inyecta EPMs en los procesos protegidos al iniciarse, para bloquear ROP, heap spray, etc.",
+   "C": "Incorrecta: casi todos los procesos usan memoria dinámica; bloquearlos dejaría el sistema inutilizable.",
+   "D": "Incorrecta: el agente no apaga el sistema operativo por umbrales de syscalls; distractor absurdo."
+  },
+  "exp_es": null
+ },
+ "BM50-Q44": {
+  "opts_es": {
+   "A": "Activation period (periodo de activación)",
+   "B": "Test period (periodo de prueba)",
+   "C": "Training period (periodo de entrenamiento)",
+   "D": "Deduplication period (periodo de deduplicación)"
+  },
+  "why_es": {
+   "A": "Correcta: Activation Period es el tiempo mínimo de datos (logs) que necesita un detector antes de poder generar alertas.",
+   "B": "Incorrecta: Test period es la ventana de tiempo que el detector evalúa para buscar actividad anómala.",
+   "C": "Incorrecta: Training period es el rango de datos usado para construir el baseline, no la espera antes de alertar.",
+   "D": "Incorrecta: Deduplication period evita alertas repetidas por la misma actividad; no es una espera inicial."
+  },
+  "exp_es": "En los detectores de Analytics, el Activation Period es la cantidad mínima de datos (logs) que deben recibirse antes de que el detector pueda generar alertas. El Training Period es el rango de datos usado para construir el perfil (baseline), el Test Period es la ventana evaluada y el Deduplication Period suprime alertas repetidas. La explicación original elegía Training period."
+ },
+ "BM50-Q45": {
+  "opts_es": {
+   "A": "Implementar una excepción global en el perfil de prevención.",
+   "B": "Implementar un desvío (shunt) en una regla BIOC de bypass",
+   "C": "Implementar una alert exclusion rule.",
+   "D": "Implementar una excepción a la regla BIOC (BIOC rule exception)"
+  },
+  "why_es": {
+   "A": "Incorrecta: las excepciones globales del perfil de prevención afectan la prevención, no las alertas de una BIOC personalizada.",
+   "B": "Incorrecta: \"BIOC bypass rule\" con \"shunt\" no existe en XSIAM; es un distractor.",
+   "C": "Correcta: una alert exclusion rule descarta alertas que coinciden con criterios definidos (host, usuario, proceso, etc.).",
+   "D": "Correcta: una excepción a la regla BIOC evita que la regla se dispare para la actividad legítima conocida."
+  },
+  "exp_es": null
+ },
+ "BM50-Q46": {
+  "opts_es": {
+   "A": "Contextual",
+   "B": "Baseline",
+   "C": "Behavioral",
+   "D": "Anomaly"
+  },
+  "why_es": {
+   "A": "Incorrecta: (no verificable) depende de una imagen ausente; el banco no la marca.",
+   "B": "Incorrecta: (no verificable) depende de una imagen ausente; el banco no la marca.",
+   "C": "Incorrecta: (no verificable) depende de una imagen ausente; el banco no la marca.",
+   "D": "Correcta: (según el banco, no verificable) la imagen falta; la clave original es Anomaly."
+  },
+  "exp_es": null
+ },
+ "BM50-Q47": {
+  "opts_es": {
+   "A": "El veredicto de WildFire devuelto es \"Low Confidence\".",
+   "B": "El veredicto del artefacto cambió de un estado anterior a \"Malware\".",
+   "C": "El artefacto malicioso fue inyectado.",
+   "D": "El malware requiere más análisis."
+  },
+  "why_es": {
+   "A": "Incorrecta: (no verificable) depende de la imagen ausente; el banco no la marca.",
+   "B": "Correcta: (según el banco, no verificable) el icono de hexágono con \"!\" indicaría un cambio de veredicto a Malware.",
+   "C": "Incorrecta: (no verificable) la inyección no se representa con ese icono según el banco.",
+   "D": "Incorrecta: (no verificable) depende de la imagen ausente; el banco no la marca."
+  },
+  "exp_es": null
+ },
+ "BM50-Q48": {
+  "opts_es": {
+   "A": "action_process_image_name",
+   "B": "causality_actor_process_image_name",
+   "C": "actor_effective_username",
+   "D": "action_file_macro_hash"
+  },
+  "why_es": {
+   "A": "Incorrecta: action_process_image_name es el proceso hijo creado por la acción (p. ej. crypt.exe), no el iniciador.",
+   "B": "Correcta: causality_actor_* identifica al Causality Group Owner (CGO), el proceso que inició toda la cadena.",
+   "C": "Incorrecta: es el usuario efectivo del actor, no el proceso iniciador de la secuencia.",
+   "D": "Incorrecta: es el hash de una macro de archivo; no identifica al iniciador de la cadena."
+  },
+  "exp_es": "En xdr_data, los campos causality_actor_* describen al Causality Group Owner (CGO), el proceso raíz responsable de toda la cadena de causalidad. Por eso `causality_actor_process_image_name` identifica al verdadero iniciador de la secuencia maliciosa. Los campos actor_* describen al proceso que ejecuta la acción y action_* al objeto resultante. La explicación original pertenecía a otra pregunta."
+ },
+ "BM50-Q49": {
+  "opts_es": {
+   "A": "Deshabilitar la protección anti-tamper del agente para copiar archivos por SMB.",
+   "B": "Sesión de Cortex Live Terminal sobre el canal seguro que se mantiene durante el aislamiento.",
+   "C": "Reiniciar el endpoint en Windows Recovery Environment.",
+   "D": "Configurar un proxy en la Broker VM para enrutar tráfico forense sin cifrar."
+  },
+  "why_es": {
+   "A": "Incorrecta: SMB está bloqueado por el aislamiento y deshabilitar anti-tamper debilita la protección.",
+   "B": "Correcta: Live Terminal funciona con el endpoint aislado porque usa el canal del agente con Cortex.",
+   "C": "Incorrecta: reiniciar destruye la evidencia en memoria e interrumpe la adquisición en curso.",
+   "D": "Incorrecta: no es un mecanismo soportado y enviar tráfico forense sin cifrar es inseguro."
+  },
+  "exp_es": "Un endpoint aislado conserva la comunicación entre el agente y el tenant de Cortex. Por eso Live Terminal (y otras acciones de respuesta) siguen disponibles para recolectar artefactos forenses de forma remota sin quitar el aislamiento. \"Secure isolation tunnel\" es una redacción libre del banco para ese canal. La explicación original pertenecía a otra pregunta."
+ },
+ "BM50-Q50": {
+  "opts_es": {
+   "A": "dataset = xdr_data | filter event_type = ENUM.PROCESS and action_process_image_name = \"wmiprvse.exe\"",
+   "B": "dataset = panw_ngfw_traffic_raw | filter port = 135",
+   "C": "dataset = pan_dss_raw | filter action = \"wmi_exec\"",
+   "D": "dataset = cloud_audit_logs | filter service = \"wmi\""
+  },
+  "why_es": {
+   "A": "Correcta: la ejecución remota por WMI se ve como eventos de proceso en xdr_data asociados a wmiprvse.exe.",
+   "B": "Incorrecta: el puerto 135 (RPC) solo muestra conexiones de red, no la ejecución de procesos por WMI.",
+   "C": "Incorrecta: pan_dss_raw contiene datos de directorio (usuarios/grupos), no ejecuciones WMI.",
+   "D": "Incorrecta: cloud_audit_logs es para auditoría de nube; no registra WMI de endpoints Windows."
+  },
+  "exp_es": "La ejecución remota vía WMI en Windows se materializa en el proceso wmiprvse.exe (WMI Provider Host), que lanza los comandos remotos. En XQL se busca en el dataset de endpoints `xdr_data` con `event_type = ENUM.PROCESS` y el nombre de imagen wmiprvse.exe (en la práctica, suele revisarse también como proceso padre/actor). La explicación original pertenecía a otra pregunta."
+ },
+ "BM60-Q06": {
+  "opts_es": {
+   "A": "No se configuraron playbook triggers para esas alertas.",
+   "B": "No se completó la instalación del content pack correspondiente.",
+   "C": "Ocurrió una mala configuración de la instancia del conector.",
+   "D": "No se configuró el clasificador de playbooks para el tipo de alerta."
+  },
+  "why_es": {
+   "A": "Correcta: XSIAM sugiere recommended playbook triggers; si no se crean los triggers, los playbooks no se ejecutan automáticamente.",
+   "B": "Incorrecta: si XSIAM puede sugerir los playbooks, el content pack ya está instalado.",
+   "C": "Incorrecta: un problema del conector afectaría la ingesta de alertas, no la ejecución de playbooks.",
+   "D": "Incorrecta: no existe un \"playbook classifier\" en XSIAM; la asignación se hace con playbook triggers."
+  },
+  "exp_es": "XSIAM muestra recommended playbook triggers (p. ej. del pack Core - Investigation and Response) para ciertos tipos de alerta. Si no se crean esos playbook triggers, los playbooks sugeridos no corren solos. Que XSIAM pueda sugerir un playbook implica que su content pack ya está instalado, por lo que B (clave original) no aplica. Es la misma pregunta que BM50-Q20."
+ },
+ "BM60-Q10": {
+  "opts_es": {
+   "A": "Revocar el acceso del usuario y realizar una auditoría de usuarios.",
+   "B": "Agregar los procesos a una allow list para reducir el ruido de alertas.",
+   "C": "Iniciar la acción de aislamiento del endpoint (isolate) para contener la amenaza.",
+   "D": "Priorizar el bloqueo de la IP de origen para evitar nuevos intentos de login."
+  },
+  "why_es": {
+   "A": "Incorrecta: revocar accesos y auditar es útil después, pero no contiene de inmediato la amenaza en el host.",
+   "B": "Incorrecta: agregar a allow list ignoraría una posible amenaza real (persistencia o movimiento lateral).",
+   "C": "Correcta: una tarea programada remota indica movimiento lateral/persistencia; aislar el endpoint contiene la amenaza.",
+   "D": "Incorrecta: bloquear una IP es parcial; el atacante puede usar otro origen y el host sigue comprometido."
+  },
+  "exp_es": null
+ },
+ "BM60-Q12": {
+  "opts_es": {
+   "A": "Threat Intel Management --> Sample Analysis (análisis de muestras)",
+   "B": "Attack Surface --> Threat Response Center",
+   "C": "Attack Surface --> Attack Surface Rules",
+   "D": "Threat Intel Management --> Indicator (indicadores)"
+  },
+  "why_es": {
+   "A": "Incorrecta: Sample Analysis analiza archivos/muestras, no amenazas emergentes ni su impacto en el entorno.",
+   "B": "Correcta: Threat Response Center muestra amenazas/CVE emergentes de Unit 42 y los activos del cliente expuestos.",
+   "C": "Incorrecta: Attack Surface Rules definen detecciones de exposición, no son fuente de inteligencia sobre un zero-day.",
+   "D": "Incorrecta: Indicators gestiona IOCs, no el contexto de una vulnerabilidad ni el impacto en el entorno."
+  },
+  "exp_es": null
+ },
+ "BM60-Q14": {
+  "opts_es": {
+   "A": "Crear un playbook con los comandos y ejecutarlo desde el War Room.",
+   "B": "Ejecutar los comandos core escribiéndolos directamente en el CLI del Playground.",
+   "C": "Ejecutar los comandos core directamente desde el menú Commands and Scripts dentro del Playground.",
+   "D": "Ejecutar los comandos core directamente desde el Playground e invitar a otros colaboradores."
+  },
+  "why_es": {
+   "A": "Incorrecta: ejecutar desde el War Room de un incidente deja registro en ese incidente, alterando su auditoría.",
+   "B": "Correcta: el Playground es un entorno aislado; los comandos escritos en su CLI no afectan ningún incidente.",
+   "C": "Correcta: el menú Commands and Scripts del Playground permite ejecutar comandos sin tocar el incidente.",
+   "D": "Incorrecta: invitar colaboradores no es parte de la forma de probar comandos y no aporta al objetivo."
+  },
+  "exp_es": null
+ },
+ "BM60-Q15": {
+  "opts_es": {
+   "A": "El agente del endpoint generó tres alertas en total.",
+   "B": "El módulo del malware profile del agente Cortex XDR aplicado está configurado en modo \"Report\".",
+   "C": "Malware.pdf.exe es responsable de toda la cadena de ejecución que resultó en las alertas.",
+   "D": "El proceso cmd.exe es responsable de toda la cadena de ejecución que resultó en las alertas."
+  },
+  "why_es": {
+   "A": "Incorrecta: (no verificable) depende de la imagen ausente; el banco no la marca.",
+   "B": "Correcta: (según el banco, no verificable) sin bloqueo visible del binario, el malware profile estaría en modo Report.",
+   "C": "Incorrecta: (no verificable) según el banco, Malware.pdf.exe no es la raíz (CGO) de la cadena.",
+   "D": "Correcta: (según el banco, no verificable) cmd.exe sería el CGO (Causality Group Owner) que inició la cadena."
+  },
+  "exp_es": null
+ },
+ "BM60-Q18": {
+  "opts_es": {
+   "A": "Login Attempts (intentos de inicio de sesión)",
+   "B": "ACTUAL ACTIVITY (actividad real)",
+   "C": "Latest Authentication Attempts (últimos intentos de autenticación)",
+   "D": "Common Locations (ubicaciones habituales)"
+  },
+  "why_es": {
+   "A": "Incorrecta: muestra intentos de login, no el país desde el que el usuario se conecta habitualmente.",
+   "B": "Incorrecta: muestra actividad reciente del usuario, no sus ubicaciones habituales en semanas.",
+   "C": "Incorrecta: lista autenticaciones recientes, no un perfil de ubicaciones habituales.",
+   "D": "Correcta: Common Locations muestra los países/ubicaciones habituales de login según las últimas semanas de datos."
+  },
+  "exp_es": null
+ },
+ "BM60-Q28": {
+  "opts_es": {
+   "A": "Filtrar y seleccionar indicadores de archivo, dirección IP y dominio.",
+   "B": "Filtrar y seleccionar indicadores de cualquier tipo.",
+   "C": "Seleccionar perfiles para prevención. Filtrar y seleccionar uno o más indicadores de archivo, dirección IP y dominio.",
+   "D": "Seleccionar perfiles para prevención. Filtrar y seleccionar uno o más indicadores SHA256 y MD5."
+  },
+  "why_es": {
+   "A": "Incorrecta: omite el paso de seleccionar los perfiles de prevención donde se aplicará la regla.",
+   "B": "Incorrecta: no se admiten indicadores de cualquier tipo, solo archivo, IP y dominio; y falta elegir perfiles.",
+   "C": "Correcta: se seleccionan los perfiles de prevención y uno o más indicadores de tipo archivo, IP o dominio.",
+   "D": "Incorrecta: no se limita a hashes SHA256/MD5; también admite indicadores de IP y dominio."
+  },
+  "exp_es": null
+ },
+ "BM60-Q38": {
+  "opts_es": {
+   "A": "Bloquear 192.168.1.199.",
+   "B": "Reiniciar el equipo.",
+   "C": "Aislar la estación de trabajo afectada.",
+   "D": "Conectarse por Live Terminal a la estación para verificar."
+  },
+  "why_es": {
+   "A": "Correcta: (según el banco, no verificable) bloquear la IP atacante de la imagen es plausible, pero la imagen falta.",
+   "B": "Incorrecta: reiniciar destruye evidencia en memoria y no contiene al atacante.",
+   "C": "Correcta: aislar la estación comprometida es la medida de contención clara.",
+   "D": "Incorrecta: verificar con Live Terminal es investigación, no un paso para asegurar (contener) el endpoint."
+  },
+  "exp_es": null
+ },
+ "BM60-Q42": {
+  "opts_es": {
+   "A": "Se devuelven los campos por defecto de dataset=xdr_data.",
+   "B": "La consulta da error y no se ejecuta.",
+   "C": "No se devuelve ningún campo por defecto.",
+   "D": "Se devuelve por defecto el fieldset xdm_core."
+  },
+  "why_es": {
+   "A": "Incorrecta: datamodel consulta el modelo XDM, no los campos crudos de xdr_data.",
+   "B": "Incorrecta: omitir fields no genera error; la consulta se ejecuta.",
+   "C": "Incorrecta: sí se devuelven campos; se aplica un fieldset por defecto.",
+   "D": "Correcta: sin etapa fields, una consulta datamodel devuelve el fieldset xdm_core."
+  },
+  "exp_es": null
+ },
+ "BM60-Q44": {
+  "opts_es": {
+   "A": "Block IP Address: impedir futuras conexiones de la estación hacia la IP.",
+   "B": "Terminate Process: detener los procesos sospechosos identificados.",
+   "C": "Isolate Endpoint: impedir que el endpoint se comunique con la red.",
+   "D": "Remove Malicious File: eliminar el archivo malicioso detectado."
+  },
+  "why_es": {
+   "A": "Incorrecta: bloquear una IP es parcial; el atacante puede moverse lateralmente desde otros orígenes.",
+   "B": "Incorrecta: terminar procesos ayuda, pero no impide que el atacante siga usando la red.",
+   "C": "Correcta: aislar el endpoint corta su comunicación de red y reduce la movilidad lateral del atacante.",
+   "D": "Incorrecta: borrar un archivo es remediación posterior; no limita de inmediato la movilidad del atacante."
+  },
+  "exp_es": null
+ },
+ "BM60-Q45": {
+  "opts_es": {
+   "A": "Network Data (datos de red)",
+   "B": "Process Execution (ejecución de procesos)",
+   "C": "Command History (historial de comandos)",
+   "D": "Remote Access (acceso remoto)"
+  },
+  "why_es": {
+   "A": "Incorrecta: datos de red muestran conexiones, no los mecanismos de persistencia en cada sistema.",
+   "B": "Incorrecta: muestra procesos ejecutados, no específicamente la persistencia establecida.",
+   "C": "Incorrecta: muestra comandos ejecutados; puede dar pistas, pero no identifica la persistencia de forma directa.",
+   "D": "Correcta: (ambigua) la categoría ideal sería Persistence, que no está en las opciones; Remote Access es la menos mala."
+  },
+  "exp_es": null
+ },
+ "BM60-Q46": {
+  "opts_es": {
+   "A": "Shell history (historial de shell)",
+   "B": "User access logging (registro de acceso de usuarios)",
+   "C": "PSReadline",
+   "D": "WordWheelQuery"
+  },
+  "why_es": {
+   "A": "Incorrecta: muestra comandos ejecutados, no los términos que el atacante buscaba.",
+   "B": "Incorrecta: User Access Logging registra accesos a roles/servicios del servidor, no búsquedas.",
+   "C": "Incorrecta: PSReadline guarda el historial de comandos de PowerShell, no búsquedas en el Explorador.",
+   "D": "Correcta: WordWheelQuery guarda los términos buscados en el Explorador de Windows, es decir, lo que buscaba el atacante."
+  },
+  "exp_es": "WordWheelQuery es una clave de registro (NTUSER.DAT) que almacena los términos que un usuario escribió en la búsqueda del Explorador de Windows; por eso revela qué buscaban los atacantes en la fase de descubrimiento. Shell history y PSReadline muestran comandos ejecutados, no búsquedas, y User Access Logging registra accesos a servicios. La clave original (A/C) no es la correcta."
+ },
+ "BM60-Q47": {
+  "opts_es": {
+   "A": "Operating System Exploit Protection",
+   "B": "Browser Exploits Protection",
+   "C": "Logical Exploits Protection",
+   "D": "Known Vulnerable Process Protection"
+  },
+  "why_es": {
+   "A": "Correcta: (ambigua) de las opciones del perfil Exploit es la más cercana; en rigor Mimikatz se bloquea con Password Theft Protection.",
+   "B": "Incorrecta: protege navegadores frente a exploits web; no aplica al robo de credenciales con Mimikatz.",
+   "C": "Incorrecta: protege contra exploits lógicos (p. ej. DLL hijacking), no contra robo de credenciales.",
+   "D": "Incorrecta: protege procesos con vulnerabilidades conocidas frente a su explotación, no bloquea Mimikatz."
+  },
+  "exp_es": null
+ },
+ "BM60-Q50": {
+  "opts_es": {
+   "A": "`<campo> != null or <campo> != \"\"`",
+   "B": "`<campo> != null or <campo> != \"NA\"`",
+   "C": "`<campo> != empty or <campo> != \"\"`",
+   "D": "`<campo> != empty or <campo> != \"NA\"`"
+  },
+  "why_es": {
+   "A": "Correcta: (ambigua) es la que cubre null y cadena vacía (\"\"); lógicamente debería usar AND en vez de OR.",
+   "B": "Incorrecta: \"NA\" es una cadena de texto, no un valor vacío.",
+   "C": "Incorrecta: \"empty\" no es un literal válido en XQL.",
+   "D": "Incorrecta: \"empty\" no es un literal válido y \"NA\" no es un valor vacío."
+  },
+  "exp_es": "Para filtrar valores vacíos se debe descartar tanto null como la cadena vacía \"\". La opción A es la única que menciona ambos y es la clave del examen, aunque lógicamente lo correcto sería `<campo> != null and <campo> != \"\"` (con OR casi todo pasa el filtro). \"empty\" no es un literal de XQL y \"NA\" es texto. Compárala con BM50-Q34."
+ },
+ "BM60-Q51": {
+  "opts_es": {
+   "A": "Suspicious",
+   "B": "Benign",
+   "C": "Malicious",
+   "D": "Unknown"
+  },
+  "why_es": {
+   "A": "Incorrecta: XSIAM no promedia veredictos en conflicto; aplica el peor de ellos.",
+   "B": "Incorrecta: ante confiabilidad igual, el veredicto Benign no prevalece sobre Malicious.",
+   "C": "Correcta: con igual reliability y veredictos distintos, Cortex XSIAM aplica el peor (Malicious).",
+   "D": "Incorrecta: el indicador sí tiene veredictos de las fuentes; no queda como Unknown."
+  },
+  "exp_es": null
+ },
+ "BM60-Q52": {
+  "opts_es": {
+   "A": "Hacer que el playbook continúe por la ruta de error si la tarea anterior falla a pesar de los reintentos.",
+   "B": "Hacer que el analista sepa que hay demasiados errores en el playbook.",
+   "C": "Hacer que el playbook continúe por la ruta de error aunque no se hayan configurado reintentos en la tarea anterior.",
+   "D": "Hacer que el playbook continúe por la ruta de error si la tarea anterior falla por demasiados reintentos."
+  },
+  "why_es": {
+   "A": "Correcta: si la tarea sigue fallando tras agotar los reintentos configurados, el flujo sigue por la ruta de error.",
+   "B": "Incorrecta: la ruta de error es un control de flujo, no un indicador de cantidad de errores.",
+   "C": "Correcta: la ruta de error funciona también cuando la tarea no tiene reintentos configurados.",
+   "D": "Incorrecta: \"fallar por demasiados reintentos\" no es la condición; la ruta se toma cuando la tarea falla."
+  },
+  "exp_es": null
+ },
+ "BM60-Q53": {
+  "opts_es": {
+   "A": "Un empleado usa un computador de trabajo para iniciar sesión y revisar una billetera cripto personal.",
+   "B": "Un usuario inicia sesión en un computador de trabajo después de seis semanas de vacaciones.",
+   "C": "Un empleado crea una regla en Microsoft Exchange para reenviar correos a una cuenta personal de Gmail.",
+   "D": "Un escáner de vulnerabilidades ha corrido durante 45 días y luego se cambia su programación de domingo a sábado."
+  },
+  "why_es": {
+   "A": "Incorrecta: revisar una billetera cripto personal es un riesgo real de política/seguridad, no un falso positivo.",
+   "B": "Correcta: tras 6 semanas fuera, su actividad excede la ventana de perfilado y parece nueva, generando un falso positivo.",
+   "C": "Incorrecta: reenviar correo corporativo a Gmail es un riesgo real de exfiltración (verdadero positivo).",
+   "D": "Incorrecta: un cambio de día dentro de un patrón ya perfilado difícilmente genera una alerta de Analytics."
+  },
+  "exp_es": null
+ },
+ "BM60-Q54": {
+  "opts_es": {
+   "A": "El puntaje de severidad de la vulnerabilidad se basa en el framework MITRE ATT&CK.",
+   "B": "La vulnerabilidad está confirmada y no inferida.",
+   "C": "La vulnerabilidad no tiene debilidades conocidas.",
+   "D": "Es poco probable que la vulnerabilidad sea explotada in the wild (en ataques reales)."
+  },
+  "why_es": {
+   "A": "Incorrecta: la severidad de vulnerabilidades se basa en CVSS, no en MITRE ATT&CK.",
+   "B": "Incorrecta: (no verificable) depende de la imagen ausente; el banco no la marca.",
+   "C": "Incorrecta: toda vulnerabilidad implica al menos una debilidad (CWE); afirmación contradictoria.",
+   "D": "Correcta: (según el banco, no verificable) la imagen mostraría baja probabilidad de explotación (p. ej. EPSS bajo)."
+  },
+  "exp_es": null
+ },
+ "BM60-Q55": {
+  "opts_es": {
+   "A": "Script que se está usando",
+   "B": "Dueño del playbook",
+   "C": "Disponibilidad de la integración",
+   "D": "Configuración de timers (temporizadores)"
+  },
+  "why_es": {
+   "A": "Incorrecta: un section header no ejecuta scripts, así que no muestra uno.",
+   "B": "Incorrecta: los section headers no muestran el dueño del playbook.",
+   "C": "Incorrecta: la disponibilidad de integración se ve en tareas que usan comandos, no en section headers.",
+   "D": "Correcta: los section headers pueden iniciar, pausar o detener timers (pestaña Timers), útiles para SLA."
+  },
+  "exp_es": "Un section header es una tarea que agrupa visualmente secciones del playbook; no ejecuta scripts ni comandos. Su configuración incluye una pestaña Timers, desde donde puede iniciar, pausar o detener timers (por ejemplo para medir SLA de una fase). Por eso lo que permite ver es la configuración de timers. La explicación original (scripts/integraciones) describe tareas estándar."
+ },
+ "BM60-Q56": {
+  "opts_es": {
+   "A": "La opción \"download source\" usa valores por defecto.",
+   "B": "La opción \"automatically upload alert data dump file\" está deshabilitada en la sección Alerts Data.",
+   "C": "La opción \"alert data dump file size\" está en \"Small\" en la sección Alerts Data.",
+   "D": "La opción \"XDR Pro Endpoints Capabilities\" está en \"Disabled\"."
+  },
+  "why_es": {
+   "A": "Incorrecta: download source define de dónde se descargan actualizaciones del agente, no qué telemetría recolecta.",
+   "B": "Incorrecta: afecta la subida de dumps de alertas, no la recolección de PID padre ni firmas.",
+   "C": "Incorrecta: el tamaño del dump de alertas no controla la telemetría EDR del endpoint.",
+   "D": "Correcta: sin XDR Pro Endpoint Capabilities el agente no recolecta telemetría EDR detallada (PID padre, firmantes)."
+  },
+  "exp_es": null
+ },
+ "BM60-Q57": {
+  "opts_es": {
+   "A": "Detection rule (regla de detección)",
+   "B": "Action Center",
+   "C": "Indicator query (consulta de indicadores)",
+   "D": "Alert (alerta)"
+  },
+  "why_es": {
+   "A": "Correcta: (ambigua) clave del banco; las reglas de detección generan alertas que disparan playbooks, pero es discutible.",
+   "B": "Incorrecta: Action Center gestiona acciones de respuesta sobre endpoints; no dispara playbooks.",
+   "C": "Incorrecta: (ambigua) no es un disparador en el sentido del banco, aunque hay playbooks de indicadores (TIM).",
+   "D": "Correcta: los playbook triggers se configuran sobre alertas para ejecutar playbooks automáticamente."
+  },
+  "exp_es": null
+ },
+ "BM60-Q58": {
+  "opts_es": {
+   "A": "Query Results (resultados)",
+   "B": "XQL Helper",
+   "C": "Query Library",
+   "D": "Schema"
+  },
+  "why_es": {
+   "A": "Incorrecta: muestra los resultados de la consulta, no los tipos de datos de los campos.",
+   "B": "Incorrecta: XQL Helper muestra sintaxis, etapas y funciones de XQL con ejemplos, no tipos de campos.",
+   "C": "Incorrecta: Query Library guarda consultas para reutilizar; no describe tipos de datos.",
+   "D": "Correcta: la pestaña Schema muestra los campos del dataset y su tipo de dato."
+  },
+  "exp_es": null
+ },
+ "BM60-Q59": {
+  "opts_es": {
+   "A": "Stitching",
+   "B": "BIOC",
+   "C": "Alert grouping (agrupación de alertas)",
+   "D": "Correlation (correlación)"
+  },
+  "why_es": {
+   "A": "Correcta: stitching une datos de distintas fuentes (firewall + endpoint) durante la ingesta en una misma historia.",
+   "B": "Incorrecta: BIOC es una regla de detección de comportamiento, no la combinación de datos en la ingesta.",
+   "C": "Incorrecta: alert grouping agrupa alertas en incidentes; no combina logs de red y endpoint.",
+   "D": "Incorrecta: las correlation rules generan alertas a partir de consultas; no unen los datos al ingerirlos."
+  },
+  "exp_es": null
+ },
+ "BM60-Q60": {
+  "opts_es": {
+   "A": "Usar varias consultas de texto libre, pero en periodos de tiempo muy cortos.",
+   "B": "Usar \"=\" en lugar de \"contains\".",
+   "C": "Usar la plantilla de Query Builder en lugar de consultas XQL.",
+   "D": "Al final de la consulta, limitar la cantidad de campos a mostrar."
+  },
+  "why_es": {
+   "A": "Incorrecta: la búsqueda de texto libre es costosa; varias consultas así no son eficientes.",
+   "B": "Correcta: la comparación exacta con \"=\" es más eficiente que buscar subcadenas con contains.",
+   "C": "Incorrecta: Query Builder genera XQL igualmente; no hace la consulta más eficiente.",
+   "D": "Correcta: limitar campos con la etapa fields reduce el volumen de datos devuelto."
+  },
+  "exp_es": null
+ },
+ "Simulacro_01-Q01": {
+  "opts_es": {
+   "A": "Módulo Threat Intelligence Management (TIM)",
+   "B": "Ingestion Filter Parser",
+   "C": "Playbook Engine Worker",
+   "D": "Action Center Dispatcher"
+  },
+  "why_es": {
+   "A": "Correcta: TIM gestiona indicadores y feeds de inteligencia; es la única opción real, aunque la pregunta está inventada.",
+   "B": "Incorrecta: \"Ingestion Filter Parser\" no es un componente real de XSIAM.",
+   "C": "Incorrecta: \"Playbook Engine Worker\" es un nombre inventado.",
+   "D": "Incorrecta: \"Action Center Dispatcher\" es inventado; Action Center gestiona acciones de respuesta en endpoints."
+  },
+  "exp_es": "Pregunta de simulacro con distractores inventados (\"Ingestion Filter Parser\", \"Playbook Engine Worker\", \"Action Center Dispatcher\") y un concepto difuso (\"threat feed signature profile\"). Lo que sí es cierto: Threat Intelligence Management (TIM) es el módulo de XSIAM que gestiona indicadores, feeds, veredictos y reputación. Aporta poco valor de examen."
+ },
+ "Simulacro_01-Q02": {
+  "opts_es": {
+   "A": "Integration Instance Maps",
+   "B": "Static Signature Matches (coincidencias de firmas estáticas)",
+   "C": "Ingestion Parsing Rules",
+   "D": "Analytics BIOC Rules"
+  },
+  "why_es": {
+   "A": "Incorrecta: no es una capacidad de detección; nombre sin relación con comportamiento de scripts.",
+   "B": "Incorrecta: las firmas estáticas no detectan comportamiento malicioso de scripts en herramientas legítimas.",
+   "C": "Incorrecta: las Parsing Rules transforman datos en la ingesta; no detectan comportamiento.",
+   "D": "Correcta: las reglas BIOC/Analytics BIOC detectan comportamiento sospechoso, como abuso de PowerShell o cmd."
+  },
+  "exp_es": null
+ },
+ "Simulacro_01-Q03": {
+  "opts_es": {
+   "A": "Integration Studio",
+   "B": "Work Plan Manager",
+   "C": "System Settings (configuración del sistema)",
+   "D": "Installed Content Packs (content packs instalados)"
+  },
+  "why_es": {
+   "A": "Incorrecta: no es la sección del Marketplace para actualizar contenido instalado.",
+   "B": "Incorrecta: el Work Plan es la vista de ejecución de playbooks de un incidente, no del Marketplace.",
+   "C": "Incorrecta: la configuración general no es donde se actualizan los content packs.",
+   "D": "Correcta: Marketplace > Installed Content Packs muestra los packs instalados y sus actualizaciones disponibles."
+  },
+  "exp_es": null
+ },
+ "Simulacro_01-Q04": {
+  "opts_es": {
+   "A": "NetFlow Collector",
+   "B": "Syslog Collector",
+   "C": "API Gateway Proxy",
+   "D": "Database Synchronizer"
+  },
+  "why_es": {
+   "A": "Correcta: el applet NetFlow Collector de la Broker VM recibe registros NetFlow/IPFIX de routers y switches.",
+   "B": "Incorrecta: Syslog Collector recibe mensajes syslog, no registros NetFlow.",
+   "C": "Incorrecta: no es un applet real de la Broker VM.",
+   "D": "Incorrecta: no es un applet real de la Broker VM; existe un Database Collector, pero no aplica a NetFlow."
+  },
+  "exp_es": null
+ },
+ "Simulacro_01-Q05": {
+  "opts_es": {
+   "A": "Reduce los límites de licencia de ingesta del sistema",
+   "B": "Permite construir flujos de automatización modulares y reutilizables para tareas específicas como el enriquecimiento de hosts",
+   "C": "Reemplaza el layout del playbook principal",
+   "D": "Se ejecuta solo cuando el playbook principal falla"
+  },
+  "why_es": {
+   "A": "Incorrecta: los sub-playbooks no tienen relación con licencias de ingesta.",
+   "B": "Correcta: los sub-playbooks aportan modularidad y reutilización (p. ej. enriquecimiento, aislamiento, notificación).",
+   "C": "Incorrecta: un sub-playbook se invoca como tarea dentro del principal; no reemplaza nada.",
+   "D": "Incorrecta: se ejecuta cuando el flujo llega a su tarea, no solo ante fallas."
+  },
+  "exp_es": null
+ },
+ "Simulacro_01-Q06": {
+  "opts_es": {
+   "A": "Manual Task (tarea manual)",
+   "B": "Section Loop",
+   "C": "Sleep / Wait for REST Task",
+   "D": "Conditional Branch (rama condicional)"
+  },
+  "why_es": {
+   "A": "Incorrecta: una tarea manual espera acción humana, no la respuesta de un webhook externo.",
+   "B": "Incorrecta: \"Section Loop\" no es un tipo de tarea real.",
+   "C": "Correcta: (según el banco, inventada) no existe ese tipo de tarea; en la práctica se usa polling (GenericPolling) o Data Collection.",
+   "D": "Incorrecta: una rama condicional evalúa una condición; no pausa esperando una respuesta externa."
+  },
+  "exp_es": "Pregunta inventada: \"Sleep / Wait for REST Task\" no es un tipo de tarea de playbook en Cortex XSIAM/XSOAR. Los tipos reales son Standard, Conditional, Data Collection, Section Header y sub-playbook. Para esperar una respuesta externa se usa polling (p. ej. GenericPolling o comandos con polling), tareas de Data Collection (Ask) o tareas manuales. No estudies esta versión."
+ },
+ "Simulacro_01-Q07": {
+  "opts_es": {
+   "A": "HTTP estándar sin cifrar",
+   "B": "Túnel SSH cifrado en el puerto 22",
+   "C": "Flujos TCP en puertos personalizados",
+   "D": "HTTPS (puerto 443)"
+  },
+  "why_es": {
+   "A": "Incorrecta: la Broker VM nunca envía datos a la nube sin cifrar.",
+   "B": "Incorrecta: no usa SSH para enviar datos a la nube; SSH es opcional para administración local.",
+   "C": "Incorrecta: no usa puertos personalizados hacia la nube; usa HTTPS estándar.",
+   "D": "Correcta: la Broker VM se comunica con el tenant mediante HTTPS/TLS por el puerto 443."
+  },
+  "exp_es": null
+ },
+ "Simulacro_01-Q08": {
+  "opts_es": {
+   "A": "Motor de Local Machine Learning (análisis estático) / Local Analysis",
+   "B": "WildFire Cloud Cache",
+   "C": "Cloud Identity Engine",
+   "D": "Behavioral Threat Protection"
+  },
+  "why_es": {
+   "A": "Correcta: Local Analysis (ML estático) evalúa los atributos de un ejecutable desconocido antes de que se ejecute.",
+   "B": "Incorrecta: WildFire es un servicio en la nube que da veredictos por hash; no hace análisis local estructural.",
+   "C": "Incorrecta: Cloud Identity Engine entrega información de identidades (AD/IdP); no analiza ejecutables.",
+   "D": "Incorrecta: Behavioral Threat Protection actúa durante la ejecución, analizando comportamiento."
+  },
+  "exp_es": null
+ },
+ "Simulacro_01-Q09": {
+  "opts_es": {
+   "A": "CIE Directory Mapping",
+   "B": "Threat Hunting View",
+   "C": "Asset Discovery (descubrimiento de activos)",
+   "D": "Agentless Probe Policy"
+  },
+  "why_es": {
+   "A": "Incorrecta: Cloud Identity Engine sincroniza directorios de identidades; no descubre dispositivos.",
+   "B": "Incorrecta: no es una vista real de descubrimiento de dispositivos.",
+   "C": "Correcta: (según el banco, premisa inventada) XSIAM no dibuja mapas físicos; descubre no gestionados vía escaneo del agente y Asset Inventory.",
+   "D": "Incorrecta: \"Agentless Probe Policy\" es un nombre inventado."
+  },
+  "exp_es": "Pregunta con premisa inventada: Cortex XSIAM no genera \"mapas de topología física\" de la red. Lo que sí existe es el descubrimiento de dispositivos no gestionados (incluidas impresoras) mediante el escaneo de red distribuido de los agentes (Distributed Network Scan / Network Mapper) y su visualización en Asset Inventory. La opción C es la más cercana, pero no estudies esta versión."
+ },
+ "Simulacro_01-Q10": {
+  "opts_es": {
+   "A": "Gauge Metric (indicador de aguja)",
+   "B": "Single Value Block (valor único)",
+   "C": "Line Chart (gráfico de líneas)",
+   "D": "Bar Chart (gráfico de barras)"
+  },
+  "why_es": {
+   "A": "Incorrecta: un gauge muestra un único valor contra un rango, no un ranking.",
+   "B": "Incorrecta: muestra un solo número, no una lista de los 10 principales.",
+   "C": "Incorrecta: un gráfico de líneas muestra tendencias en el tiempo, no rankings por categoría.",
+   "D": "Correcta: un gráfico de barras compara categorías ordenadas, ideal para un Top 10 de hostnames."
+  },
+  "exp_es": null
+ },
+ "Simulacro_01-Q11": {
+  "opts_es": {
+   "A": "Engine Analytics Board",
+   "B": "System Audit Logs Panel",
+   "C": "Asset Configuration View",
+   "D": "Configuración de la instancia de integración del pack en Marketplace"
+  },
+  "why_es": {
+   "A": "Incorrecta: \"Engine Analytics Board\" no es una sección real de XSIAM.",
+   "B": "Incorrecta: los audit logs registran acciones, no configuran feeds.",
+   "C": "Incorrecta: la configuración de activos no gestiona feeds de inteligencia.",
+   "D": "Correcta: la frecuencia de fetch de un feed se define en la instancia de su integración (instalada desde Marketplace)."
+  },
+  "exp_es": null
+ },
+ "Simulacro_01-Q12": {
+  "opts_es": {
+   "A": "Response Waiting Interval",
+   "B": "Playbook Pause Overhead",
+   "C": "Mean Time to Acknowledge (MTTA)",
+   "D": "Human Response Duration"
+  },
+  "why_es": {
+   "A": "Incorrecta: no es una métrica real de XSIAM.",
+   "B": "Incorrecta: no es una métrica real de XSIAM.",
+   "C": "Incorrecta: MTTA es una métrica real de SOC, pero mide el tiempo hasta reconocer un incidente, no una aprobación.",
+   "D": "Correcta: (según el banco, inventada) no es una métrica real; ese tiempo se mediría con timers/SLA en el playbook."
+  },
+  "exp_es": "Pregunta inventada: \"Human Response Duration\" no es una métrica real de Cortex XSIAM, y tampoco lo son \"Response Waiting Interval\" ni \"Playbook Pause Overhead\". Para medir cuánto tarda un aprobador en responder se usarían timers/campos SLA en el playbook (iniciados y detenidos por tareas o section headers) o los datos de la tarea Data Collection. No estudies esta versión."
+ },
+ "Simulacro_01-Q13": {
+  "opts_es": {
+   "A": "Para programar reinicios de endpoints",
+   "B": "Para eliminar logs locales de los endpoints",
+   "C": "Para eliminar automáticamente de las listas de detección activas los indicadores obsoletos o que ya no son peligrosos",
+   "D": "Para reiniciar contadores de la interfaz del analista"
+  },
+  "why_es": {
+   "A": "Incorrecta: la expiración de indicadores no tiene relación con reinicios de endpoints.",
+   "B": "Incorrecta: no borra logs de los endpoints; actúa sobre los indicadores.",
+   "C": "Correcta: la expiración saca de detección los indicadores obsoletos (IPs y dominios rotan rápido), reduciendo falsos positivos.",
+   "D": "Incorrecta: no afecta contadores de la interfaz."
+  },
+  "exp_es": null
+ }
+}

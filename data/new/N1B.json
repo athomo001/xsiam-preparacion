@@ -1,0 +1,425 @@
+[
+{
+"id": "N1B-001", "domain": 1, "sub": "1.3", "difficulty": 1,
+"qES": "Un incidente tiene SmartScore 40 y un score basado en reglas (Rule Based Score) de 70. Un analista abre Manage Incident Score y asigna manualmente 20. ¿Qué score muestra el incidente?",
+"qEN": "An incident has a SmartScore of 40 and a rule-based score of 70. An analyst opens Manage Incident Score and manually sets the score to 20. Which score does the incident display?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "70, because rule-based scores always override manual and SmartScore values"},
+{"letter": "B", "text": "40, because SmartScore is the machine-learning score and takes priority"},
+{"letter": "C", "text": "20, because a manual score takes precedence over rule-based scores and SmartScore"},
+{"letter": "D", "text": "130, because the platform adds the manual, rule-based, and SmartScore values"}
+],
+"optionsES": {"A": "70, porque el score basado en reglas siempre prevalece sobre el manual y SmartScore", "B": "40, porque SmartScore es el score de machine learning y tiene prioridad", "C": "20, porque el score manual prevalece sobre el score basado en reglas y SmartScore", "D": "130, porque la plataforma suma el score manual, el de reglas y SmartScore"},
+"answer": ["C"], "choose": 1,
+"whyES": {"A": "Incorrecta: el score por reglas prevalece sobre SmartScore, pero no sobre el score manual.", "B": "Incorrecta: SmartScore es el de menor prioridad; solo se usa si no hay score manual ni por reglas.", "C": "Correcta: el orden es Manual > Rule Based > SmartScore; el manual sobrescribe los demás.", "D": "Incorrecta: los tipos de score no se suman; se aplica uno según el orden de precedencia."},
+"expES": "XSIAM asigna el score del incidente con un orden de prioridad: Manual Score prevalece sobre Rule Based Score y SmartScore, y Rule Based Score prevalece sobre SmartScore. Los incidentes sin score reciben SmartScore si hay datos suficientes. Al fijar 20 manualmente, ese es el valor mostrado.",
+"hint": "Piensa en qué decisión pesa más: la de un humano, la de una regla o la del modelo.",
+"note": "Memoriza la precedencia: Manual > Rule Based > SmartScore.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.2.5 Manage Incident Scoring (Set Your Incident Scores)"
+},
+{
+"id": "N1B-002", "domain": 1, "sub": "1.3", "difficulty": 3,
+"qES": "Revisa las reglas de scoring y las alertas del incidente 4410 en el exhibit. ¿Cuál es el score total basado en reglas del incidente?",
+"qEN": "Review the scoring rules and the alerts of incident 4410 in the exhibit. What is the incident's total rule-based score?",
+"exhibit": "SCORING RULES\nR1  (Root)        Host in group 'Finance'        Score 20  First alert only: Yes\nR1.1 (Sub of R1)  Category = Credential Access   Score 30  First alert only: Yes\nR2  (Root)        Alert Source = XDR BIOC        Score 10  First alert only: No\n\nINCIDENT 4410 ALERTS (in order)\nA1  XDR BIOC     FIN-PC01 (Finance)  Credential Access\nA2  XDR BIOC     FIN-PC02 (Finance)  Credential Access\nA3  Correlation  HR-PC05  (HR)       Credential Access",
+"options": [
+{"letter": "A", "text": "60"},
+{"letter": "B", "text": "150"},
+{"letter": "C", "text": "90"},
+{"letter": "D", "text": "70"}
+],
+"optionsES": {"A": "60", "B": "150", "C": "90", "D": "70"},
+"answer": ["D"], "choose": 1,
+"whyES": {"A": "Incorrecta: solo cuenta A1 (20+30+10); olvida que R2 no es 'first alert only' y también puntúa A2.", "B": "Incorrecta: ignora 'first alert only' y aplica la sub-regla a A3 aunque su regla padre no coincide.", "C": "Incorrecta: suma R1.1 para A3, pero una sub-regla solo aplica si la regla de nivel superior coincidió.", "D": "Correcta: A1 = 20+30+10, A2 = 10 (solo R2), A3 = 0. Total 70."},
+"expES": "Cada alerta se compara con las reglas. A1 coincide con R1 (20), su sub-regla R1.1 (30) y R2 (10) = 60. A2 coincide con R1 y R1.1, pero ambas aplican solo a la primera alerta que coincide, así que solo suma R2 (10). A3 no está en Finance: R1 no coincide, y la sub-regla R1.1 solo se aplica si coincide la regla padre; además no es XDR BIOC. El incidente agrega los scores de sus alertas: 70.",
+"hint": "Revisa dos cosas: la opción 'first alert only' y la condición que necesita una sub-regla para aplicarse.",
+"note": "Sub-regla = solo si la regla padre coincide. Por defecto el score se aplica solo a la primera alerta que coincide. El incidente suma los scores de sus alertas.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.2.5 Manage Incident Scoring (Scoring Rules, sub-rules)"
+},
+{
+"id": "N1B-003", "domain": 1, "sub": "1.3", "difficulty": 1,
+"qES": "Con Cortex XSIAM Analytics habilitado, un administrador activa SmartScore por primera vez. Una hora después, los analistas no ven SmartScore en los incidentes nuevos. ¿Cuál es la explicación más probable?",
+"qEN": "With Cortex XSIAM Analytics enabled, an administrator turns on SmartScore for the first time. One hour later, analysts do not see a SmartScore on new incidents. What is the most likely explanation?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "On first activation, SmartScore can take up to 48 hours to calculate and display scores"},
+{"letter": "B", "text": "SmartScore is only calculated for incidents that contain Critical severity alerts"},
+{"letter": "C", "text": "SmartScore requires at least one scoring rule to be created before it calculates"},
+{"letter": "D", "text": "SmartScore is only displayed on incidents that an analyst has starred"}
+],
+"optionsES": {"A": "En la primera activación, SmartScore puede tardar hasta 48 horas en calcular y mostrar scores", "B": "SmartScore solo se calcula para incidentes con alertas de severidad Critical", "C": "SmartScore requiere crear al menos una scoring rule antes de calcular", "D": "SmartScore solo se muestra en incidentes que un analista marcó con estrella"},
+"answer": ["A"], "choose": 1,
+"whyES": {"A": "Correcta: la documentación indica que en la primera activación SmartScore puede tardar hasta 48 horas.", "B": "Incorrecta: SmartScore no depende de la severidad; usa ML, estadística y atributos del incidente.", "C": "Incorrecta: SmartScore es automático y no necesita scoring rules; estas generan otro tipo de score.", "D": "Incorrecta: el starring es independiente del scoring; no condiciona que SmartScore se muestre."},
+"expES": "SmartScore se basa en machine learning, análisis estadístico, atributos del incidente e información de múltiples clientes. Requiere Cortex XSIAM Analytics habilitado y, en su primera activación, puede tardar hasta 48 horas en calcular y mostrar el score. No depende de scoring rules ni del starring.",
+"hint": "El modelo necesita tiempo después de activarse por primera vez.",
+"note": "SmartScore: requiere Analytics, primera activación hasta 48 h, independiente de las scoring rules.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.2.5 Manage Incident Scoring (Enable Cortex XSIAM SmartScore)"
+},
+{
+"id": "N1B-004", "domain": 1, "sub": "1.3", "difficulty": 2,
+"qES": "El SOC crea una configuración de starring cuyo criterio es Alert Name contiene 'Ransomware'. ¿Qué dos resultados se obtienen para las nuevas alertas que coinciden? (Elige dos.)",
+"qEN": "The SOC creates an incident starring configuration whose match criteria is Alert Name contains 'Ransomware'. Which two outcomes result for new matching alerts? (Choose two.)",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "The incident severity is automatically raised to Critical"},
+{"letter": "B", "text": "Matching alerts are starred, and incidents that contain them display a purple star"},
+{"letter": "C", "text": "The incident score is increased by the value defined in the starring configuration"},
+{"letter": "D", "text": "Matching alerts are removed from alert grouping and placed in their own incident"},
+{"letter": "E", "text": "Analysts can filter the Incidents and Alerts tables, and the Incidents Dashboard, for starred items"}
+],
+"optionsES": {"A": "La severidad del incidente sube automáticamente a Critical", "B": "Las alertas que coinciden quedan con estrella y los incidentes que las contienen muestran una estrella púrpura", "C": "El score del incidente aumenta en el valor definido en la configuración de starring", "D": "Las alertas que coinciden salen del agrupamiento y quedan en su propio incidente", "E": "Los analistas pueden filtrar por elementos con estrella en las tablas Incidents y Alerts, y en el Incidents Dashboard"},
+"answer": ["B", "E"], "choose": 2,
+"whyES": {"A": "Incorrecta: el starring no cambia la severidad; esta se basa en la alerta de mayor severidad o en un cambio manual.", "B": "Correcta: XSIAM marca las alertas que coinciden y agrega la estrella púrpura al incidente que las contiene.", "C": "Incorrecta: el starring no tiene valor de score; para eso existen las Scoring Rules.", "D": "Incorrecta: el starring no altera la lógica de agrupamiento de alertas en incidentes.", "E": "Correcta: se puede filtrar por STARRED en ambas tablas y mostrar solo incidentes con estrella en el dashboard."},
+"expES": "Una configuración de starring marca automáticamente las alertas que cumplen el criterio y agrega una estrella púrpura a los incidentes que las contienen. Luego se pueden ordenar o filtrar las tablas Incidents y Alerts por elementos con estrella, y elegir mostrar solo incidentes con estrella en el Incidents Dashboard. No modifica severidad, score ni agrupamiento.",
+"hint": "El starring sirve para destacar y filtrar, no para recalcular nada.",
+"note": "Starring = destacar (estrella púrpura) + filtrar. Scoring = número. Featured fields = bandera en alertas.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.2.4 Manage Incident Starring"
+},
+{
+"id": "N1B-005", "domain": 1, "sub": "1.3", "difficulty": 2,
+"qES": "El SOC creó un dominio de incidentes personalizado 'OT' para alertas de planta. Los incidentes del dominio Security muestran SmartScore, pero los del dominio OT nunca lo muestran. ¿Por qué?",
+"qEN": "The SOC created a custom incident domain named 'OT' for plant alerts. Incidents in the Security domain show a SmartScore, but incidents in the OT domain never do. Why?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "SmartScore needs a new 48-hour learning period every time a domain is created"},
+{"letter": "B", "text": "SmartScore is currently supported for the Security domain only"},
+{"letter": "C", "text": "Creating a custom domain disables SmartScore until the scoring rules are reordered"},
+{"letter": "D", "text": "Incidents in custom domains must be starred before SmartScore is calculated"}
+],
+"optionsES": {"A": "SmartScore necesita un nuevo período de aprendizaje de 48 horas cada vez que se crea un dominio", "B": "Actualmente SmartScore solo está soportado para el dominio Security", "C": "Crear un dominio personalizado deshabilita SmartScore hasta reordenar las scoring rules", "D": "Los incidentes de dominios personalizados deben tener estrella antes de calcular SmartScore"},
+"answer": ["B"], "choose": 1,
+"whyES": {"A": "Incorrecta: las 48 h aplican a la primera activación de SmartScore, no a cada dominio nuevo.", "B": "Correcta: SmartScore (y el agrupamiento de alertas) solo está soportado para el dominio Security.", "C": "Incorrecta: el orden de las scoring rules no habilita ni deshabilita SmartScore.", "D": "Incorrecta: el starring no es requisito para SmartScore en ningún dominio."},
+"expES": "La documentación de dominios indica que SmartScore actualmente solo se soporta en el dominio Security, y que el agrupamiento de alertas y SmartScore no aplican a dominios personalizados. Por eso Palo Alto recomienda usar los dominios integrados cuando sea posible. En otros dominios se puede priorizar con scoring rules o score manual.",
+"hint": "No todas las capacidades de priorización funcionan en todos los dominios.",
+"note": "Dominios: SmartScore y alert grouping solo en Security. Un dominio personalizado no se puede borrar ni renombrar.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, Incident and alert domains / Create an incident domain"
+},
+{
+"id": "N1B-006", "domain": 1, "sub": "1.3", "difficulty": 3,
+"qES": "El incidente 210 (destino, Rule Based Score 50, asignado a Ana) y el incidente 215 (origen, Rule Based Score 30, asignado a Luis) pertenecen al dominio Security. El analista fusiona el 215 en el 210. ¿Qué resultado se obtiene?",
+"qEN": "Incident 210 (target, rule-based score 50, assigned to Ana) and incident 215 (source, rule-based score 30, assigned to Luis) are both in the Security domain. The analyst merges 215 into 210. What is the result?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "The rule-based score is recalculated to include the merged incident's scores, and the incident stays assigned to Ana"},
+{"letter": "B", "text": "The score stays at 50 because only the target incident's alerts are scored, and the assignee changes to Luis"},
+{"letter": "C", "text": "The score is replaced by SmartScore, and the merged incident becomes unassigned"},
+{"letter": "D", "text": "The higher of the two scores is kept, and the incident is assigned to the source incident's assignee"}
+],
+"optionsES": {"A": "El score basado en reglas se recalcula para incluir los scores del incidente fusionado y sigue asignado a Ana", "B": "El score queda en 50 porque solo se puntúan las alertas del destino, y la asignación pasa a Luis", "C": "El score se reemplaza por SmartScore y el incidente fusionado queda sin asignar", "D": "Se conserva el mayor de los dos scores y se asigna al responsable del incidente origen"},
+"answer": ["A"], "choose": 1,
+"whyES": {"A": "Correcta: el Rule Based Score se recalcula con los scores fusionados y, si ambos estaban asignados, queda el responsable del destino.", "B": "Incorrecta: las alertas del origen sí se incluyen en el recálculo y, con ambos asignados, se mantiene el responsable del destino.", "C": "Incorrecta: fusionar no reemplaza el score por SmartScore ni elimina la asignación existente.", "D": "Incorrecta: no se conserva el mayor; se recalcula. Con ambos asignados queda el responsable del destino."},
+"expES": "Al fusionar incidentes, el Rule Based Score se recalcula para incluir los scores del incidente fusionado; si hay un Manual Score, este puede sobrescribirlo. Para la asignación: si ambos incidentes estaban asignados, el resultado toma el responsable del incidente destino. Además, los datos de contexto del origen se pierden. Solo se pueden fusionar incidentes del mismo dominio.",
+"hint": "En una fusión, el incidente destino manda en la asignación; el score por reglas no se congela.",
+"note": "Merge: score por reglas recalculado; ambos asignados → responsable del destino; se pierde el contexto del origen; no se fusionan dominios distintos.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.2.8 Manage Incidents (Merge incidents)"
+},
+{
+"id": "N1B-007", "domain": 1, "sub": "1.3", "difficulty": 2,
+"qES": "Un analista hace clic en el score del incidente 3388 para entender cómo se calculó. En el exhibit, ¿qué explica el valor N/A de la regla 15?",
+"qEN": "An analyst clicks the score of incident 3388 to understand how it was calculated. Based on the exhibit, what explains the N/A value for rule 15?",
+"exhibit": "Manage Incident Score - Incident 3388 (Rule based score: 90)\nRULE ID  RULE NAME           ALERT IDS     TOTAL ADDED SCORE\n12       Finance hosts       5531          20\n15       N/A                 5531, 5540    40\n18       Domain Admin user   5540          30",
+"options": [
+{"letter": "A", "text": "Rule 15 is currently disabled, so its name is hidden but its score still counts"},
+{"letter": "B", "text": "Rule 15 represents the SmartScore part of the total"},
+{"letter": "C", "text": "Rule 15 was deleted after it scored these alerts, and its contribution remains in the total"},
+{"letter": "D", "text": "Rule 15 belongs to an incident domain that the analyst is not scoped to"}
+],
+"optionsES": {"A": "La regla 15 está deshabilitada, así que su nombre se oculta pero su score sigue contando", "B": "La regla 15 representa la parte de SmartScore del total", "C": "La regla 15 se eliminó después de puntuar estas alertas y su aporte sigue en el total", "D": "La regla 15 pertenece a un dominio al que el analista no tiene alcance"},
+"answer": ["C"], "choose": 1,
+"whyES": {"A": "Incorrecta: las reglas deshabilitadas aparecen en gris en la tabla Scoring Rules; la documentación no las muestra como N/A.", "B": "Incorrecta: SmartScore es un tipo de score aparte; no aparece como una fila de regla en esta tabla.", "C": "Correcta: la tabla muestra todas las reglas que aportaron al total, incluso las eliminadas, que aparecen como N/A.", "D": "Incorrecta: con SBAC, un usuario sin permisos ve un candado en la regla, no el valor N/A."},
+"expES": "Al hacer clic en el Incident Score se abre Manage Incident Score con Rule ID, Rule Name, Description, Alert IDs y Total Added Score. La tabla muestra todas las reglas que aportaron al score total, incluso las que luego se eliminaron; estas aparecen como N/A. Desde el mismo diálogo se puede sobrescribir con Set score manually.",
+"hint": "La tabla conserva el historial de lo que sumó, aunque la regla ya no exista.",
+"note": "Manage Incident Score muestra qué reglas sumaron puntos y a qué alertas. Regla eliminada = N/A.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.2.8 Manage Incidents (Update the incident score)"
+},
+{
+"id": "N1B-008", "domain": 1, "sub": "1.3", "difficulty": 2,
+"qES": "Una scoring rule suma 15 puntos a alertas de categoría Lateral Movement. Un incidente con cinco alertas de ese tipo solo recibió 15 puntos de esa regla. El SOC quiere que cada alerta que coincida sume puntos. ¿Qué debe cambiar?",
+"qEN": "A scoring rule adds 15 points to Lateral Movement category alerts. An incident with five such alerts received only 15 points from that rule. The SOC wants every matching alert to add points. What should be changed?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "Add a sub-rule with the same criteria under the existing rule"},
+{"letter": "B", "text": "Enable SmartScore so that each alert is scored individually"},
+{"letter": "C", "text": "Set a manual score on each incident that contains lateral movement"},
+{"letter": "D", "text": "Clear the 'Apply score only to first alert of incident' option on the rule"}
+],
+"optionsES": {"A": "Agregar una sub-regla con el mismo criterio bajo la regla existente", "B": "Habilitar SmartScore para que cada alerta se puntúe por separado", "C": "Asignar un score manual en cada incidente con movimiento lateral", "D": "Desmarcar la opción 'Apply score only to first alert of incident' en la regla"},
+"answer": ["D"], "choose": 1,
+"whyES": {"A": "Incorrecta: una sub-regla también se aplica por defecto solo a la primera alerta y solo si la regla padre coincide.", "B": "Incorrecta: SmartScore es un score de ML y tiene menos prioridad que el score por reglas; no cambia el conteo por alerta.", "C": "Incorrecta: el score manual sobrescribe todo y no escala; no resuelve el comportamiento de la regla.", "D": "Correcta: por defecto la regla puntúa solo la primera alerta que coincide; al desmarcar la opción, puntúa cada alerta."},
+"expES": "Por defecto, una scoring rule aplica su score solo a la primera alerta del incidente que coincide con la regla o sub-regla. La opción 'Apply score only to first alert of incident' controla este comportamiento. Si se desmarca, cada alerta que coincida suma el score de la regla, y el incidente agrega todos esos valores.",
+"hint": "El comportamiento por defecto de una scoring rule evita contar varias veces la misma condición.",
+"note": "Por defecto: score solo a la primera alerta que coincide. Recuerda esta opción para preguntas con cálculo de score.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.2.5 Manage Incident Scoring (Define Scoring Rules)"
+},
+{
+"id": "N1B-009", "domain": 1, "sub": "1.3", "difficulty": 2,
+"qES": "La jefatura del SOC quiere que cualquier incidente con alertas del servidor de pagos SRV-PAY01 muestre una estrella púrpura y se pueda filtrar en la tabla Incidents, sin cambiar el score ni la severidad. ¿Qué debe configurar el analista?",
+"qEN": "SOC management wants any incident that contains alerts from payment server SRV-PAY01 to show a purple star and be filterable in the Incidents table, without changing its score or severity. What should the analyst configure?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "A featured alert field for the host name SRV-PAY01"},
+{"letter": "B", "text": "An incident starring configuration that matches alerts with host SRV-PAY01"},
+{"letter": "C", "text": "A scoring rule that adds 50 points to alerts from SRV-PAY01"},
+{"letter": "D", "text": "A custom incident domain named 'Payments' for SRV-PAY01 alerts"}
+],
+"optionsES": {"A": "Un featured alert field para el host SRV-PAY01", "B": "Una configuración de incident starring que coincida con alertas del host SRV-PAY01", "C": "Una scoring rule que sume 50 puntos a las alertas de SRV-PAY01", "D": "Un dominio de incidentes personalizado 'Payments' para las alertas de SRV-PAY01"},
+"answer": ["B"], "choose": 1,
+"whyES": {"A": "Incorrecta: los featured fields marcan alertas con una bandera y se filtran con 'Contains featured host'; no ponen estrella al incidente.", "B": "Correcta: el starring marca la alerta y pone una estrella púrpura en su incidente, que luego se puede filtrar.", "C": "Incorrecta: una scoring rule sí cambia el score, justo lo que el requisito no permite.", "D": "Incorrecta: un dominio separa flujos de trabajo y no muestra estrellas; además, SmartScore y el agrupamiento solo funcionan en Security."},
+"expES": "Hay tres mecanismos parecidos. Starring: estrella púrpura en alertas e incidentes, con filtro STARRED. Featured alert fields: bandera en alertas con hosts, usuarios, IPs o grupos de AD destacados, con filtros 'Contains featured...'. Scoring rules: cambian el score numérico. Solo el starring cumple el requisito sin tocar score ni severidad.",
+"hint": "Separa estrella, bandera y número: cada mecanismo tiene su propio indicador visual.",
+"note": "Estrella púrpura = starring. Bandera = featured field. Número = scoring.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.2.4 Manage Incident Starring; Alert field descriptions (CONTAINS FEATURED HOST)"
+},
+{
+"id": "N1B-010", "domain": 1, "sub": "1.4", "difficulty": 2,
+"qES": "En un incidente en estado New, todas las alertas vienen del escáner de vulnerabilidades autorizado. El analista usa Create Exclusion desde el incidente, con un criterio que coincide con todas esas alertas, y la aplica también a resultados históricos. ¿Qué dos resultados son correctos? (Elige dos.)",
+"qEN": "An incident in New status contains only alerts from the authorized vulnerability scanner. The analyst uses Create Exclusion from the incident with criteria that match all of these alerts, and also applies it to historic results. Which two outcomes are correct? (Choose two.)",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "The incident status changes to Resolved - Auto Resolve with an Auto-resolved comment"},
+{"letter": "B", "text": "If the rule is later disabled, the historically excluded alerts become visible again"},
+{"letter": "C", "text": "The matching alerts are converted into low-severity insights in the incident"},
+{"letter": "D", "text": "Future matching alerts are hidden and are not added to incidents"},
+{"letter": "E", "text": "A matching IOC/BIOC rule exception is automatically created for the scanner"}
+],
+"optionsES": {"A": "El estado del incidente cambia a Resolved - Auto Resolve con el comentario Auto-resolved", "B": "Si luego se deshabilita la regla, las alertas excluidas históricamente vuelven a ser visibles", "C": "Las alertas que coinciden se convierten en insights de baja severidad dentro del incidente", "D": "Las futuras alertas que coincidan se ocultan y no se agregan a incidentes", "E": "Se crea automáticamente una excepción IOC/BIOC equivalente para el escáner"},
+"answer": ["A", "D"], "choose": 2,
+"whyES": {"A": "Correcta: si un incidente solo tiene alertas excluidas, pasa de New a Resolved - Auto Resolve.", "B": "Incorrecta: la acción es irreversible; lo excluido históricamente sigue excluido aunque se deshabilite o elimine la regla.", "C": "Incorrecta: los insights son alertas de severidad baja e informativa del motor; la exclusión no convierte alertas en insights.", "D": "Correcta: una alert exclusion oculta las futuras alertas que coinciden y las excluye de incidentes y consultas.", "E": "Incorrecta: las excepciones IOC/BIOC son un objeto distinto en Exception Configuration; no se crean automáticamente."},
+"expES": "Una alert exclusion oculta las futuras alertas que cumplen el criterio y las excluye de incidentes y de los resultados de búsqueda. Si se aplica a resultados históricos, las alertas existentes quedan en gris. Si un incidente queda solo con alertas excluidas, cambia de New a Resolved - Auto Resolve. Es irreversible: lo excluido históricamente sigue excluido aunque se deshabilite o elimine la regla.",
+"hint": "Piensa qué pasa con un incidente que se queda sin alertas válidas y si el efecto histórico se puede revertir.",
+"note": "Alert exclusion: oculta alertas futuras, puede aplicarse al historial (en gris), es irreversible y resuelve automáticamente incidentes que solo tienen alertas excluidas.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, Add an Alert Exclusion Rule (Build an Alert Exclusion Policy from Alerts in an Incident)"
+},
+{
+"id": "N1B-011", "domain": 1, "sub": "1.4", "difficulty": 2,
+"qES": "Un analista intenta guardar la consulta del exhibit como regla BIOC, pero la plataforma no la acepta. ¿Cuál es la causa y la alternativa correcta?",
+"qEN": "An analyst tries to save the query in the exhibit as a BIOC rule, but the platform does not accept it. What is the cause and the correct alternative?",
+"exhibit": "dataset = xdr_data\n| filter event_type = ENUM.PROCESS and action_process_image_name = \"rundll32.exe\"\n| comp count() as hits by agent_hostname\n| filter hits > 50",
+"options": [
+{"letter": "A", "text": "BIOC rules only run on cloud_audit_log; change the dataset and save it again"},
+{"letter": "B", "text": "BIOC rules require config case_sensitive = true; add it as the first stage"},
+{"letter": "C", "text": "BIOC rules support only filter and alter stages without aggregations; build it as a Correlation rule"},
+{"letter": "D", "text": "BIOC rules cannot filter on event_type; remove that condition and keep the comp stage"}
+],
+"optionsES": {"A": "Las reglas BIOC solo corren sobre cloud_audit_log; cambiar el dataset y guardar de nuevo", "B": "Las reglas BIOC requieren config case_sensitive = true; agregarlo como primera etapa", "C": "Las reglas BIOC solo soportan etapas filter y alter sin agregaciones; construirla como Correlation rule", "D": "Las reglas BIOC no pueden filtrar por event_type; quitar esa condición y mantener comp"},
+"answer": ["C"], "choose": 1,
+"whyES": {"A": "Incorrecta: las BIOC admiten xdr_data y cloud_audit_log; el dataset no es el problema.", "B": "Incorrecta: en las BIOC los valores se evalúan sin distinguir mayúsculas; no hace falta ese config.", "C": "Correcta: comp es una agregación; las BIOC solo admiten filter, alter y funciones sin agregación.", "D": "Incorrecta: es al revés: la consulta debe filtrar por event_type como mínimo para ser una BIOC válida."},
+"expES": "Una regla BIOC se define con XQL sobre xdr_data o cloud_audit_log. Debe filtrar al menos por event_type y solo admite las etapas filter y alter con funciones sin agregación. No se puede crear sobre datasets personalizados. Contar eventos por host (comp count) es lógica de agregación, que corresponde a una Correlation rule programada.",
+"hint": "Las BIOC evalúan eventos uno por uno; contar eventos es otra cosa.",
+"note": "BIOC: event_type obligatorio, solo filter/alter, sin agregaciones, solo xdr_data o cloud_audit_log. Si hay que contar o agrupar, usa una Correlation rule.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.1.2 Create a BIOC Rule"
+},
+{
+"id": "N1B-012", "domain": 1, "sub": "1.4", "difficulty": 3,
+"qES": "Los logs de Okta se ingieren en el dataset de terceros okta_sso_raw. El SOC quiere una alerta en cuanto se ingiera un solo evento de desactivación de MFA, sin esperar un ciclo programado. Un analista intentó crear una BIOC y no pudo. ¿Qué debe usar?",
+"qEN": "Okta logs are ingested into the third-party dataset okta_sso_raw. The SOC wants an alert as soon as a single MFA deactivation event is ingested, without waiting for a scheduled cycle. An analyst tried to create a BIOC and could not. What should be used?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "A BIOC rule on xdr_data with event_type = EVENT_LOG that matches the MFA event name"},
+{"letter": "B", "text": "A Scheduled Correlation rule with a custom cron expression that runs every minute"},
+{"letter": "C", "text": "An Analytics BIOC rule edited to use the Okta MFA field as its condition"},
+{"letter": "D", "text": "A Real Time Correlation rule with a filter stage on the Okta dataset"}
+],
+"optionsES": {"A": "Una regla BIOC sobre xdr_data con event_type = EVENT_LOG que coincida con el nombre del evento de MFA", "B": "Una Correlation rule programada con expresión cron personalizada que corra cada minuto", "C": "Una regla Analytics BIOC editada para usar el campo de MFA de Okta como condición", "D": "Una Correlation rule en tiempo real (Real Time) con una etapa filter sobre el dataset de Okta"},
+"answer": ["D"], "choose": 1,
+"whyES": {"A": "Incorrecta: EVENT_LOG cubre logs de Windows y autenticación de Linux del agente; los eventos de Okta no están en xdr_data.", "B": "Incorrecta: la frecuencia mínima de una correlación programada es cada 10 minutos.", "C": "Incorrecta: las reglas Analytics BIOC solo se pueden habilitar o deshabilitar; no se editan.", "D": "Correcta: las correlaciones Real Time analizan los datos al ingerirse, admiten datasets de terceros y requieren una etapa filter."},
+"expES": "Las BIOC no se pueden crear sobre datasets personalizados o de terceros; solo sobre xdr_data o cloud_audit_log. Una Correlation rule Real Time analiza los datos a medida que se ingieren y puede correr sobre alertas, cloud audit logs, datasets de terceros y data models. Debe incluir filter y solo admite dataset, datamodel, filter, alter, fields y config case_sensitive. Una programada corre como mínimo cada 10 minutos.",
+"hint": "Primero revisa en qué datasets se pueden crear BIOC; luego, qué tipo de correlación analiza los datos al ingerirse.",
+"note": "Datos de terceros + detección inmediata de un solo evento = Correlation Real Time. Correlación programada: cada 10 minutos como mínimo.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.1.2 Create a BIOC Rule; §4.1.3.2 Create a Correlation Rule (step 4 Real Time)"
+},
+{
+"id": "N1B-013", "domain": 1, "sub": "1.4", "difficulty": 1,
+"qES": "Un informe de inteligencia entrega varios artefactos. ¿Cuáles dos se pueden configurar directamente como reglas IOC en Cortex XSIAM? (Elige dos.)",
+"qEN": "A threat intelligence report provides several artifacts. Which two can be configured directly as IOC rules in Cortex XSIAM? (Choose two.)",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "A registry key path used for persistence"},
+{"letter": "B", "text": "Process command-line arguments used by the malware"},
+{"letter": "C", "text": "A domain contacted by the malware"},
+{"letter": "D", "text": "A parent-child process relationship (winword.exe spawning powershell.exe)"},
+{"letter": "E", "text": "The SHA256 hash of the dropped payload"}
+],
+"optionsES": {"A": "La ruta de una clave de registro usada para persistencia", "B": "Los argumentos de línea de comandos usados por el malware", "C": "Un dominio contactado por el malware", "D": "Una relación de procesos padre-hijo (winword.exe que lanza powershell.exe)", "E": "El hash SHA256 del payload descargado"},
+"answer": ["C", "E"], "choose": 2,
+"whyES": {"A": "Incorrecta: las claves de registro se detectan con una BIOC (event_type REGISTRY); no es un tipo de IOC.", "B": "Incorrecta: la línea de comandos es comportamiento de proceso; se detecta con una BIOC.", "C": "Correcta: Domain es uno de los tipos de IOC soportados.", "D": "Incorrecta: las relaciones entre procesos son comportamiento (TTP) y corresponden a una BIOC.", "E": "Correcta: SHA256 (y MD5) son tipos de IOC soportados."},
+"expES": "Los IOC son artefactos estáticos conocidos. Los tipos soportados son Full path, File name, Domain, Destination IP, MD5 y SHA256. Comportamientos como claves de registro, líneas de comandos o relaciones entre procesos se detectan con reglas BIOC, que se definen en XQL sobre event_type (PROCESS, REGISTRY, FILE, NETWORK, etc.).",
+"hint": "IOC = un valor estático conocido; BIOC = un comportamiento.",
+"note": "Tipos de IOC: Full path, File name, Domain, Destination IP, MD5, SHA256. Máximo 4.000.000 IOC; carga por archivo de hasta 20.000.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.2 Working with IOCs; §4.1.2.2 Create an IOC Rule"
+},
+{
+"id": "N1B-014", "domain": 1, "sub": "1.4", "difficulty": 2,
+"qES": "Se creó una regla IOC de tipo File name para 'svc_update.exe' a partir de un informe. Un software legítimo usa el mismo nombre y la regla se activa en 130 endpoints en 60 horas (400 hits en total). ¿Qué hace Cortex XSIAM automáticamente?",
+"qEN": "An IOC rule of type File name was created for 'svc_update.exe' from a report. Legitimate software uses the same name, and the rule hits 130 endpoints within 60 hours (400 hits total). What does Cortex XSIAM do automatically?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "Creates a rule exception based on the PROCESS SHA256 field for that IOC rule"},
+{"letter": "B", "text": "Disables the IOC rule because it exceeded the anti-flooding hit threshold"},
+{"letter": "C", "text": "Sets a 7-day expiration on the IOC so that it is removed automatically"},
+{"letter": "D", "text": "Lowers the IOC severity to Informational so the alerts become insights"}
+],
+"optionsES": {"A": "Crea una excepción de regla basada en el campo PROCESS SHA256 para esa regla IOC", "B": "Deshabilita la regla IOC por superar el umbral de hits anti-flooding", "C": "Fija una expiración de 7 días al IOC para que se elimine automáticamente", "D": "Baja la severidad del IOC a Informational para que las alertas pasen a ser insights"},
+"answer": ["A"], "choose": 1,
+"whyES": {"A": "Correcta: si una regla IOC afecta a más de 100 endpoints en 72 horas, XSIAM crea una excepción por PROCESS SHA256.", "B": "Incorrecta: la deshabilitación automática ocurre con 5000 o más hits en 24 horas; aquí son 400.", "C": "Incorrecta: la expiración la define el usuario o la Default Rule Expiration; por defecto no hay expiración.", "D": "Incorrecta: XSIAM no cambia automáticamente la severidad del IOC."},
+"expES": "Para que las reglas IOC no saturen la tabla de alertas, XSIAM tiene dos protecciones automáticas: deshabilita las reglas IOC con 5000 o más hits en 24 horas, y crea una Rule Exception basada en PROCESS SHA256 para reglas IOC que afectan a más de 100 endpoints en 72 horas. Aquí solo se cumple la segunda condición.",
+"hint": "Compara las cifras del escenario con los dos umbrales de protección automática.",
+"note": "IOC: más de 100 endpoints en 72 h → excepción por SHA256. 5000 hits en 24 h → regla deshabilitada (también aplica a BIOC y Correlation).",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.2.2 Create an IOC Rule (NOTE)"
+},
+{
+"id": "N1B-015", "domain": 1, "sub": "1.4", "difficulty": 3,
+"qES": "Una BIOC propia se agregó como custom prevention rule a un Restrictions profile en modo Block, sin Auto-disable en el perfil. Tras un despliegue, la regla llega a 5000 hits en 24 horas y el mecanismo anti-flooding del servidor la deshabilita. ¿Qué ocurre?",
+"qEN": "A user-defined BIOC was added as a custom prevention rule to a Restrictions profile in Block mode, with no Auto-disable set in the profile. After a rollout, the rule reaches 5,000 hits in 24 hours and the server anti-flooding mechanism disables it. What happens?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "Both server detection and agent prevention stop until the rule is re-enabled"},
+{"letter": "B", "text": "Server-side BIOC detection stops, but prevention on the agent keeps working as before"},
+{"letter": "C", "text": "The Restrictions profile action mode switches from Block to Report"},
+{"letter": "D", "text": "The rule is removed from the Restrictions profile and must be added again"}
+],
+"optionsES": {"A": "Se detienen la detección en el servidor y la prevención en el agente hasta rehabilitar la regla", "B": "Se detiene la detección BIOC en el servidor, pero la prevención en el agente sigue funcionando igual", "C": "El modo de acción del Restrictions profile cambia de Block a Report", "D": "La regla se quita del Restrictions profile y hay que volver a agregarla"},
+"answer": ["B"], "choose": 1,
+"whyES": {"A": "Incorrecta: eso ocurre con el Auto-disable del perfil, que apaga ambas. Con anti-flooding del servidor, el agente sigue previniendo.", "B": "Correcta: cuando XSIAM deshabilita automáticamente una BIOC (anti-flooding), la prevención en el agente funciona igual que antes.", "C": "Incorrecta: el anti-flooding no modifica el modo de acción del perfil.", "D": "Incorrecta: la regla no se quita del perfil; solo cambia su estado de detección en el servidor."},
+"expES": "Una BIOC propia puede ser una custom prevention rule en un Restrictions profile. Hay que distinguir dos mecanismos. Si XSIAM la deshabilita por anti-flooding (5000 hits en 24 h), la prevención en el agente sigue igual. Si el Auto-disable del perfil se activa, apaga la detección y la prevención. También se puede deshabilitar de forma parcial, solo en el agente o solo en el servidor.",
+"hint": "Distingue el anti-flooding del servidor del Auto-disable configurado en el perfil.",
+"note": "Estados BIOC: Enabled, Partially Enabled (Agent Disabled / Server Disabled), Disabled. Anti-flooding del servidor = el agente sigue previniendo.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.5 Manage Existing Indicators (Partially Disable or Re-enable a BIOC Rule); §4.1.1.2 Configure a Custom Prevention Rule"
+},
+{
+"id": "N1B-016", "domain": 1, "sub": "1.4", "difficulty": 3,
+"qES": "Una BIOC propia de tipo PROCESS se aplicó como custom prevention rule a un Restrictions profile en modo Block. Un endpoint ejecuta el proceso que coincide. ¿Qué dos alertas debe esperar el analista? (Elige dos.)",
+"qEN": "A user-defined PROCESS BIOC was applied as a custom prevention rule to a Restrictions profile in Block mode. An endpoint runs the matching process. Which two alerts should the analyst expect? (Choose two.)",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "A detection alert with Alert Source XDR BIOC, named after the BIOC rule"},
+{"letter": "B", "text": "An alert with Alert Source XDR Analytics BIOC for the same behavior"},
+{"letter": "C", "text": "A Correlation alert generated by the BIOC on its next scheduled run"},
+{"letter": "D", "text": "An XDR Agent alert named Behavioral Threat with a prevention action, showing the rule name in its description"},
+{"letter": "E", "text": "An XDR IOC alert for the SHA256 hash of the blocked process"}
+],
+"optionsES": {"A": "Una alerta de detección con Alert Source XDR BIOC y el nombre de la regla BIOC", "B": "Una alerta con Alert Source XDR Analytics BIOC por el mismo comportamiento", "C": "Una alerta Correlation generada por la BIOC en su próxima ejecución programada", "D": "Una alerta XDR Agent llamada Behavioral Threat, con acción de prevención y el nombre de la regla en la descripción", "E": "Una alerta XDR IOC por el hash SHA256 del proceso bloqueado"},
+"answer": ["A", "D"], "choose": 2,
+"whyES": {"A": "Correcta: la BIOC sigue generando su alerta de detección habitual (XDR BIOC).", "B": "Incorrecta: las Analytics BIOC son detecciones de Palo Alto basadas en perfiles de comportamiento, no en reglas propias.", "C": "Incorrecta: las BIOC no son reglas programadas ni generan alertas de tipo Correlation.", "D": "Correcta: el agente bloquea y genera una alerta de prevención de comportamiento (Behavioral Threat) con el nombre de la regla en la descripción.", "E": "Incorrecta: no existe una regla IOC para ese hash; un bloqueo de BIOC no crea alertas IOC."},
+"expES": "Una custom prevention rule termina la cadena de causalidad según el modo de acción del Restrictions profile. Además de la alerta de detección BIOC (Alert Source XDR BIOC), genera una alerta de prevención del agente. Para verla, filtra Alert Source: XDR Agent, Action: Prevention (modo del perfil) y Alert Name: Behavioral Threat; la descripción muestra la regla.",
+"hint": "Una regla, dos motores: el servidor detecta y el agente previene.",
+"note": "Prevención BIOC = alerta XDR BIOC + alerta XDR Agent 'Behavioral Threat'. Requiere agente 7.2 o superior y un Restrictions profile propio (no el Default).",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.1.2 Create a BIOC Rule (Configure a Custom Prevention Rule)"
+},
+{
+"id": "N1B-017", "domain": 1, "sub": "1.4", "difficulty": 1,
+"qES": "Tras un threat hunt, un analista crea una BIOC para una técnica que el atacante usó hace tres semanas. ¿Qué hace Cortex XSIAM al guardar la regla?",
+"qEN": "After a threat hunt, an analyst creates a BIOC for a technique the attacker used three weeks ago. What does Cortex XSIAM do when the rule is saved?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "It evaluates only new events, so the earlier activity never raises an alert"},
+{"letter": "B", "text": "It raises alerts on historical data only if the analyst runs Test BIOC after saving"},
+{"letter": "C", "text": "It searches historical data for the first 10,000 matches and raises alerts, then keeps evaluating new data"},
+{"letter": "D", "text": "It searches only the last 24 hours of data, then switches to real-time evaluation"}
+],
+"optionsES": {"A": "Solo evalúa eventos nuevos, así que la actividad anterior nunca genera alertas", "B": "Genera alertas sobre datos históricos solo si el analista ejecuta Test BIOC después de guardar", "C": "Busca las primeras 10.000 coincidencias en los datos históricos, genera alertas y luego sigue evaluando los datos nuevos", "D": "Busca solo en las últimas 24 horas y luego pasa a evaluar en tiempo real"},
+"answer": ["C"], "choose": 1,
+"whyES": {"A": "Incorrecta: las BIOC también analizan los datos históricos del tenant al crearse o habilitarse.", "B": "Incorrecta: Test BIOC es una vista previa antes de guardar; no genera alertas.", "C": "Correcta: hace un backwards scan de hasta 10.000 coincidencias y luego sigue con los datos nuevos.", "D": "Incorrecta: no hay un límite de 24 horas; el límite es de 10.000 coincidencias."},
+"expES": "Al crear o habilitar una BIOC, el tenant busca las primeras 10.000 coincidencias en los datos históricos (backwards scan) y genera alertas, y luego alerta sobre cada coincidencia nueva. La tabla de BIOC muestra BACKWARDS SCAN STATUS (Done, Failed, Pending, Queued). Las IOC también evalúan datos pasados y futuros.",
+"hint": "Las reglas de indicadores no solo miran hacia adelante.",
+"note": "BIOC: backwards scan de hasta 10.000 coincidencias. Test BIOC es solo una vista previa. Se deshabilita con 5000 hits en 24 h.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.1.1 BIOC Rule Details; §4.1.1.2 Create a BIOC Rule"
+},
+{
+"id": "N1B-018", "domain": 1, "sub": "1.4", "difficulty": 3,
+"qES": "Una BIOC global de Palo Alto Networks genera falsos positivos solo cuando el proceso CGO es C:\\Backup\\agent.exe Y el usuario es svc_backup. El SOC quiere suprimir solo esa combinación y mantener la detección para todo lo demás. ¿Qué debe hacer el analista?",
+"qEN": "A Palo Alto Networks global BIOC generates false positives only when the CGO process is C:\\Backup\\agent.exe AND the user is svc_backup. The SOC wants to suppress only that combination and keep detection for everything else. What should the analyst do?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "Create an IOC/BIOC rule exception that combines the CGO path and user name attributes"},
+{"letter": "B", "text": "Edit the global BIOC rule to add a NOT condition for the backup agent and user"},
+{"letter": "C", "text": "Disable the global BIOC rule on the server and keep it enabled on the agent"},
+{"letter": "D", "text": "Create an alert exclusion rule that matches both the CGO path and the user name"}
+],
+"optionsES": {"A": "Crear una excepción de regla IOC/BIOC que combine la ruta del CGO y el nombre de usuario", "B": "Editar la BIOC global para agregar una condición NOT para el agente de respaldo y el usuario", "C": "Deshabilitar la BIOC global en el servidor y mantenerla habilitada en el agente", "D": "Crear una alert exclusion que coincida con la ruta del CGO y con el nombre de usuario"},
+"answer": ["D"], "choose": 1,
+"whyES": {"A": "Incorrecta: las excepciones IOC/BIOC solo admiten un atributo; la documentación remite a alert exclusions para criterios avanzados.", "B": "Incorrecta: las BIOC globales no se pueden modificar ni eliminar; solo copiar (Save as New), deshabilitar o exceptuar.", "C": "Incorrecta: deshabilitarla en el servidor elimina la detección para todos, no solo para esa combinación.", "D": "Correcta: una alert exclusion admite varios criterios de filtro y suprime solo las alertas que cumplen ambos."},
+"expES": "Las BIOC globales llegan con content updates y no se pueden editar ni eliminar: se pueden deshabilitar, copiar con Save as New o exceptuar. Una excepción IOC/BIOC (IOC/BIOC Suppression Rules) admite un solo atributo, como SHA256, ruta, usuario, ruta del CGO o línea de comandos. Para combinar condiciones, la documentación indica crear una alert exclusion basada en filtros.",
+"hint": "Revisa cuántos atributos admite cada tipo de excepción y qué se puede hacer con una regla global.",
+"note": "Excepción IOC/BIOC = 1 atributo, por regla o global. Alert exclusion = varios filtros. BIOC global: no se edita ni elimina.",
+"ref": "https://docs-cortex.paloaltonetworks.com/r/Cortex-XSIAM/Cortex-XSIAM-Documentation/Add-an-IOC-or-BIOC-rule-exception ; Admin Guide §3.9.2 y §4.1.1.3 Manage Global BIOC Rules"
+},
+{
+"id": "N1B-019", "domain": 1, "sub": "1.4", "difficulty": 2,
+"qES": "Revisa la configuración de la Correlation rule del exhibit. Entre 09:00 y 09:59, cada ejecución devuelve filas para 4 usuarios distintos. ¿Cuántas alertas genera la regla en ese período?",
+"qEN": "Review the Correlation rule settings in the exhibit. Between 09:00 and 09:59, every run returns rows for 4 different users. How many alerts does the rule generate in that period?",
+"exhibit": "Correlation Rule: Excessive VPN Failures\nType: Scheduled   Time Schedule: Every 10 Minutes   Query time frame: 10 Minutes\nAction: Generate alert   Severity: Medium\nAlert Suppression:\n  Enable alert suppression: Yes\n  Duration time: 1 Hour\n  Fields: (none selected)",
+"options": [
+{"letter": "A", "text": "1"},
+{"letter": "B", "text": "4"},
+{"letter": "C", "text": "24"},
+{"letter": "D", "text": "6"}
+],
+"optionsES": {"A": "1", "B": "4", "C": "24", "D": "6"},
+"answer": ["A"], "choose": 1,
+"whyES": {"A": "Correcta: con la supresión habilitada y sin campos, solo se genera 1 alerta durante el período de supresión.", "B": "Incorrecta: serían 4 si la supresión usara el campo de usuario; sin campos no se distingue por usuario.", "C": "Incorrecta: 4 usuarios × 6 ejecuciones es lo que ocurriría sin supresión.", "D": "Incorrecta: la supresión no genera una alerta por ejecución; ignora las coincidencias durante 1 hora."},
+"expES": "La supresión de alertas de una Correlation rule ignora, durante el tiempo configurado (por defecto 1 hora, máximo 1 día), los eventos que cumplen el criterio de supresión. Si no se eligen campos, solo se genera 1 alerta en el período. Si se eligen campos (por ejemplo, el usuario), se genera una alerta por cada combinación distinta de valores.",
+"hint": "Sin campos de supresión, la regla no distingue entre usuarios ni entre ejecuciones.",
+"note": "Supresión: duración por defecto 1 h, máximo 1 día. Sin campos = 1 alerta por período. Con campos = 1 alerta por combinación de valores.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.3.2 Create a Correlation Rule (step 6 Alert Suppression)"
+},
+{
+"id": "N1B-020", "domain": 1, "sub": "1.4", "difficulty": 2,
+"qES": "Un analista elige el modo Real Time en vez de Scheduled al crear una Correlation rule. ¿Qué dos afirmaciones sobre las Correlation rules Real Time son correctas? (Elige dos.)",
+"qEN": "An analyst selects Real Time instead of Scheduled when creating a Correlation rule. Which two statements about Real Time Correlation rules are correct? (Choose two.)",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "They can use comp aggregations if the query time frame is one hour or less"},
+{"letter": "B", "text": "Generate alert is the only resulting action available"},
+{"letter": "C", "text": "They still run on a schedule of at least every 10 minutes"},
+{"letter": "D", "text": "They can add the matching data to a lookup dataset"},
+{"letter": "E", "text": "They can run on third-party datasets and data models and must include a filter stage"}
+],
+"optionsES": {"A": "Pueden usar agregaciones comp si el período de la consulta es de una hora o menos", "B": "Generate alert es la única acción resultante disponible", "C": "Igual corren con una programación de al menos cada 10 minutos", "D": "Pueden agregar los datos que coinciden a un lookup dataset", "E": "Pueden correr sobre datasets de terceros y data models, y deben incluir una etapa filter"},
+"answer": ["B", "E"], "choose": 2,
+"whyES": {"A": "Incorrecta: solo admiten las etapas dataset, datamodel, filter, alter, fields y config case_sensitive; comp no está permitido.", "B": "Correcta: en Real Time solo se puede elegir Generate alert; las demás acciones quedan deshabilitadas.", "C": "Incorrecta: analizan los datos al ingerirse; la columna LAST EXECUTION muestra Real-time.", "D": "Incorrecta: Add to lookup, Remove from lookup y Save to dataset solo existen en correlaciones programadas.", "E": "Correcta: corren sobre alertas, cloud audit logs, datasets de terceros y data models, y requieren filter."},
+"expES": "Las Correlation rules Real Time analizan los datos a medida que se ingieren. Solo admiten las etapas dataset, datamodel, filter, alter, fields y config case_sensitive, y deben incluir filter. Su única acción resultante es Generate alert. Las acciones Save to dataset, Add to lookup y Remove from lookup son de las correlaciones programadas.",
+"hint": "Real Time significa evaluar evento por evento a medida que llegan, con un conjunto limitado de etapas.",
+"note": "Real Time: sin agregaciones, filter obligatorio, solo Generate alert. Scheduled: cada 10 minutos como mínimo, time frame de hasta 7 días y más acciones.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.3.2 Create a Correlation Rule"
+},
+{
+"id": "N1B-021", "domain": 1, "sub": "1.4", "difficulty": 1,
+"qES": "Un analista nota que las alertas de una BIOC propia muestran vacías las columnas MITRE ATT&CK TACTIC y TECHNIQUE. ¿Qué explica esto?",
+"qEN": "An analyst notices that alerts from a user-defined BIOC show empty MITRE ATT&CK TACTIC and TECHNIQUE columns. What explains this?",
+"exhibit": null,
+"options": [
+{"letter": "A", "text": "MITRE mapping is derived automatically from the BIOC TYPE, and this TYPE has no mapping"},
+{"letter": "B", "text": "MITRE mapping is optional when creating the BIOC; the creator can select up to 3 tactics and techniques"},
+{"letter": "C", "text": "Only Correlation rules support MITRE ATT&CK mapping; BIOC alerts never show it"},
+{"letter": "D", "text": "MITRE values are added by SmartScore after the incident is scored"}
+],
+"optionsES": {"A": "El mapeo MITRE se deriva automáticamente del TYPE de la BIOC, y este TYPE no tiene mapeo", "B": "El mapeo MITRE es opcional al crear la BIOC; quien la crea puede elegir hasta 3 tácticas y técnicas", "C": "Solo las Correlation rules soportan mapeo MITRE ATT&CK; las alertas BIOC nunca lo muestran", "D": "SmartScore agrega los valores MITRE después de puntuar el incidente"},
+"answer": ["B"], "choose": 1,
+"whyES": {"A": "Incorrecta: el TYPE (por ejemplo, Persistence) es una categoría aparte; el MITRE se elige manualmente.", "B": "Correcta: al guardar la BIOC, el MITRE es opcional; si no se elige, las alertas quedan sin táctica ni técnica.", "C": "Incorrecta: las BIOC tienen las columnas MITRE ATT&CK TACTIC y TECHNIQUE, igual que las Correlation rules.", "D": "Incorrecta: SmartScore calcula un score; no asigna tácticas ni técnicas MITRE."},
+"expES": "Al guardar una BIOC se definen Name, Type, Severity y, de forma opcional, MITRE Technique y Tactic: hasta 3 técnicas o subtécnicas y tácticas. Si no se eligen, las alertas no muestran MITRE. Las Correlation rules también permiten elegir tácticas y técnicas en la matriz MITRE. Ese mapeo alimenta el widget MITRE del Overview del incidente.",
+"hint": "Lo que muestra la alerta depende de lo que se configuró al crear la regla.",
+"note": "El MITRE de las BIOC y Correlation propias lo elige quien crea la regla y es opcional. Sin MITRE, el widget del incidente pierde contexto.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, §4.1.1.2 Create a BIOC Rule (step 4d)"
+},
+{
+"id": "N1B-022", "domain": 1, "sub": "1.4", "difficulty": 2,
+"qES": "Revisa las alertas del exhibit. ¿Cuál corresponde a un archivo que se permitió ejecutar y que WildFire luego determinó como malware, en cuya Causality View el analista también puede usar Terminate process by hash?",
+"qEN": "Review the alerts in the exhibit. Which one represents a file that was allowed to run and was later determined by WildFire to be malware, and whose Causality View also offers Terminate process by hash?",
+"exhibit": "ALERT ID  ALERT SOURCE  ALERT NAME          ACTION\n3101      XDR Agent     WildFire Malware    Prevented (Blocked)\n3102      XDR Agent     WildFire Malware    Detected (Post Detected)\n3103      XDR Agent     Behavioral Threat   Detected (Reported)\n3104      XDR BIOC      Suspicious LOLBin   Detected",
+"options": [
+{"letter": "A", "text": "3101"},
+{"letter": "B", "text": "3104"},
+{"letter": "C", "text": "3102"},
+{"letter": "D", "text": "3103"}
+],
+"optionsES": {"A": "3101", "B": "3104", "C": "3102", "D": "3103"},
+"answer": ["C"], "choose": 1,
+"whyES": {"A": "Incorrecta: Prevented (Blocked) significa que el agente bloqueó el archivo; no llegó a ejecutarse.", "B": "Incorrecta: es una detección de una regla BIOC del servidor, no un veredicto retroactivo de WildFire.", "C": "Correcta: Post Detected indica un archivo permitido antes que luego se determinó como malware.", "D": "Incorrecta: Detected (Reported) indica un módulo en modo Report que solo informó y no bloqueó."},
+"expES": "El campo ACTION muestra Detected o Prevented con el estado entre paréntesis: Detected (Reported), Detected (Post Detected), Prevented (Blocked), entre otros. WildFire Post-Detection identifica un archivo que se permitió ejecutar y que ahora se considera malware. En la Causality View de una alerta Post Detected también está la acción Terminate process by hash.",
+"hint": "Busca el estado que indica que el veredicto llegó después de la ejecución.",
+"note": "Post Detected = veredicto retroactivo de WildFire. Reported = modo Report. Blocked = prevención en el endpoint.",
+"ref": "02_Documentacion_Oficial/02_PaloAlto_XSIAM_Admin_Guide.md, Causality View (Detection (Post Detected)); Malware profile WildFire Post-Detection; 05_PaloAlto_Cortex_XDR_Admin_Guide.md alert_action_status"
+}
+]

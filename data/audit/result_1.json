@@ -1,0 +1,1048 @@
+[
+ {
+  "id": "BM50-Q01",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "FIXED",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: !extractIndicators text=... auto-extract=inline valida si la regex extrae el indicador. \"checkIndicatorExtraction\" no existe. Tip: extractIndicators = probar extracción.",
+  "hint_es": "¿Qué comando real del CLI extrae (sin crear) indicadores de un texto para validar la regex?"
+ },
+ {
+  "id": "BM50-Q02",
+  "domain": 6,
+  "sub": "6.7",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Threat Response Center (Attack Surface) muestra amenazas emergentes/CVE de Unit 42 y los activos expuestos. Tip: zero-day + impacto en mi entorno = TRC.",
+  "hint_es": "Busca el módulo de ASM que cruza amenazas emergentes con tu superficie expuesta."
+ },
+ {
+  "id": "BM50-Q03",
+  "domain": 6,
+  "sub": "6.8",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Los datos de escaneo externo de ASM (Xpanse) que alimentan las Attack Surface Rules se actualizan diariamente. Tip: recuerda \"daily\" para ASM.",
+  "hint_es": "Piensa en la cadencia típica con que Xpanse refresca los hallazgos de Internet."
+ },
+ {
+  "id": "BM50-Q04",
+  "domain": 6,
+  "sub": "6.4",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Un veredicto fijado manualmente prevalece sobre resultados de reputación automáticos. Tip: manual override > enriquecimiento.",
+  "hint_es": "¿Qué tiene prioridad: una decisión humana o un script de reputación?"
+ },
+ {
+  "id": "BM50-Q05",
+  "domain": 6,
+  "sub": "6.5",
+  "status": "OK",
+  "answer": [
+   "B",
+   "D"
+  ],
+  "choose": 2,
+  "note_es": "Elimina la relación obsoleta URL-IP antigua y re-enriquece la URL para obtener su resolución actual. Tip: relaciones de indicadores se editan/eliminan.",
+  "hint_es": "Una relación caducada genera falsa correlación; ¿qué limpias y qué actualizas?"
+ },
+ {
+  "id": "BM50-Q06",
+  "domain": 6,
+  "sub": "6.6",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Clave C plausible (O= del certificado es texto libre), pero B (NS con dominio de la empresa) también es evidencia débil; la doc no publica ranking. Tip: registro/manual = alta confianza.",
+  "hint_es": "Compara qué evidencia es verificable por terceros y cuál es texto arbitrario."
+ },
+ {
+  "id": "BM50-Q07",
+  "domain": 6,
+  "sub": "6.3",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "C",
+   "D"
+  ],
+  "choose": 2,
+  "note_es": "Opciones corruptas: B y D son idénticas. Correcto real: seleccionar perfiles + filtrar 1+ indicadores file/IP/domain (ver BM60-Q28). Tip: prevention rule = perfiles + indicadores.",
+  "hint_es": "Una regla de prevención necesita a qué indicadores aplica y en qué perfiles se aplica."
+ },
+ {
+  "id": "BM50-Q08",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "FIXED",
+  "answer": [
+   "B",
+   "D"
+  ],
+  "choose": 2,
+  "note_es": "Clave corregida: IOC admite expiración (Never/7/30/90/180 días) y carga vía REST API. Registry key es BIOC, no IOC; las alertas IOC sí admiten exclusiones.",
+  "hint_es": "IOC = hash, IP, dominio, nombre, ruta. ¿Qué duración máxima y qué vía de carga masiva existen?"
+ },
+ {
+  "id": "BM50-Q09",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "OK",
+  "answer": [
+   "A",
+   "B"
+  ],
+  "choose": 2,
+  "note_es": "El mapeo de indicadores se configura en la instancia del feed (mapper) y en Classification & Mapping. Tip: feed + C&M.",
+  "hint_es": "¿Dónde se normalizan los campos del proveedor hacia campos de indicador?"
+ },
+ {
+  "id": "BM50-Q10",
+  "domain": 2,
+  "sub": "2.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Alertas Low/Informational (insights) no crean incidentes; la primera Medium+ (WildFire 10:24:20) lo crea. La explicación original (primera cronológica) es errónea.",
+  "hint_es": "¿Qué severidad mínima necesita una alerta para crear un incidente?"
+ },
+ {
+  "id": "BM50-Q11",
+  "domain": 1,
+  "sub": "1.3",
+  "status": "FIXED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: Scoring Rules (rule-based, definidas por el usuario sobre atributos y assets) fijan el puntaje. \"Risk scoring policy\" no existe; SmartScore es ML.",
+  "hint_es": "¿Qué mecanismo determinista, definido por el usuario, asigna puntaje a alertas?"
+ },
+ {
+  "id": "BM50-Q12",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "FIXED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: los triggers solo aplican a alertas agrupadas en incidentes; la mayoría de Low/Info no ejecuta playbook automático, pero puede correrse manualmente.",
+  "hint_es": "Recuerda la relación entre severidad baja, incidentes y ejecución automática."
+ },
+ {
+  "id": "BM50-Q13",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "En un sub-playbook en loop, Input Results muestra los datos usados en cada iteración (Inputs solo muestra la definición). Confianza media.",
+  "hint_es": "Distingue la definición de entradas de lo que realmente recibió cada iteración."
+ },
+ {
+  "id": "BM50-Q14",
+  "domain": 2,
+  "sub": "2.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Al fusionar se pierde el contexto de origen en el incidente destino; XSIAM no tiene \"unmerge\". Lo defendible es revisar el incidente de origen. Clave original B no es real.",
+  "hint_es": "Tras un merge, ¿dónde siguen existiendo los datos del incidente que se fusionó?"
+ },
+ {
+  "id": "BM50-Q15",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Las tareas Conditional crean ramas (árbol de decisión). Tip: Standard ejecuta, Conditional bifurca.",
+  "hint_es": "¿Qué tipo de tarea genera múltiples ramas de salida?"
+ },
+ {
+  "id": "BM50-Q16",
+  "domain": 2,
+  "sub": "2.1",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Alertas Low/Informational no generan incidentes; una correlación con severidad baja no abrirá incidente. Tip: Medium+ crea incidente.",
+  "hint_es": "Revisa qué atributo de la alerta decide si nace un incidente."
+ },
+ {
+  "id": "BM50-Q17",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "El starring no es retroactivo: se aplica a alertas nuevas y luego se marca el incidente. Tip: configuraciones de starring/scoring aplican hacia adelante.",
+  "hint_es": "¿Las políticas nuevas se aplican al pasado o solo a lo que llega después?"
+ },
+ {
+  "id": "BM50-Q18",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "En el Work Plan se puede re-ejecutar la tarea fallida (timeout) sin editar el playbook. Tip: errores transitorios = Run again.",
+  "hint_es": "Un timeout suele ser transitorio; ¿qué harías con esa tarea concreta?"
+ },
+ {
+  "id": "BM50-Q19",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Dominio Hunting incluye evaluaciones de vulnerabilidad y monitoreo proactivo. Dominios built-in: Security, Health, IT, Hunting.",
+  "hint_es": "¿Qué dominio cubre actividades proactivas antes de que haya daño?"
+ },
+ {
+  "id": "BM50-Q20",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "FIXED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: XSIAM muestra recommended playbook triggers; si no se agregaron triggers no corre nada. \"loggers\" es typo de \"triggers\". El content pack ya está (por eso se sugiere).",
+  "hint_es": "Si XSIAM ya sugiere el playbook, el contenido existe; ¿qué falta para que se dispare solo?"
+ },
+ {
+  "id": "BM50-Q21",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "FIXED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: Featured Fields destacan alertas por hostnames, usuarios, IPs y grupos AD. Asset roles clasifican pero no son el mecanismo de \"highlight\".",
+  "hint_es": "¿Qué función sirve justamente para resaltar alertas con hosts/usuarios clave?"
+ },
+ {
+  "id": "BM50-Q22",
+  "domain": 2,
+  "sub": "2.6",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "${parentIncidentContext} referencia el contexto del incidente padre desde alerta; ${parentIncidentFields} es para campos. Tip: Context vs Fields.",
+  "hint_es": "Distingue entre contexto del incidente y campos del incidente."
+ },
+ {
+  "id": "BM50-Q23",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Timeline: secuencia de eventos, alertas, reglas y acciones durante la vida del incidente. B describe Causality View, C el War Room.",
+  "hint_es": "Asocia cada vista: grafo, colaboración, cronología."
+ },
+ {
+  "id": "BM50-Q24",
+  "domain": 1,
+  "sub": "1.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Featured fields: hostnames, user names, IP addresses y Active Directory (grupos). Tip: memoriza los 4 tipos.",
+  "hint_es": "Son los identificadores típicos de activos e identidades en un dominio Windows."
+ },
+ {
+  "id": "BM50-Q25",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Sin etapa fields, datamodel devuelve el fieldset xdm_core (doc oficial). Tip: datamodel sin fields = xdm_core.",
+  "hint_es": "Existe un conjunto de campos XDM \"núcleo\" por defecto."
+ },
+ {
+  "id": "BM50-Q26",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Dataset real: panw_ngfw_traffic_raw (con guiones bajos); la opción C es la única cercana. Otros: panw_ngfw_threat_raw, panw_ngfw_url_raw.",
+  "hint_es": "Los datasets de NGFW siguen el patrón vendor_producto_tipo_raw."
+ },
+ {
+  "id": "BM50-Q27",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "alter crea/modifica campos calculados solo en tiempo de consulta; XQL no modifica el Data Lake.",
+  "hint_es": "XQL es solo lectura; ¿qué hace alter con los resultados?"
+ },
+ {
+  "id": "BM50-Q28",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "OK",
+  "answer": [
+   "A",
+   "B"
+  ],
+  "choose": 2,
+  "note_es": "Doc: solo Account Administrator o Instance Administrator acceden a Parsing Rules. Fuera de blueprint Analyst (más de Engineer).",
+  "hint_es": "Las reglas de parsing afectan toda la ingesta; piensa en roles administrativos."
+ },
+ {
+  "id": "BM50-Q29",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "FABRICATED",
+  "answer": [
+   "A",
+   "C"
+  ],
+  "choose": 2,
+  "note_es": "Premisa falsa: las Parsing Rules se ejecutan en el tenant (flujo de ingesta en la nube); Broker VM y XDR Collector solo recolectan/reenvían. No estudiar.",
+  "hint_es": "¿Dónde ocurre realmente el flujo de ingesta con Parsing Rules?"
+ },
+ {
+  "id": "BM50-Q30",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Con escalada de privilegios, el usuario efectivo de la causalidad refleja el contexto real; D (action_process_username) también defendible. Confianza baja.",
+  "hint_es": "Piensa en el token \"efectivo\" vs el nombre del usuario del proceso."
+ },
+ {
+  "id": "BM50-Q31",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "datamodel dataset=* | fields fieldset.xdm_network | filter xdm.source.ipv4 = IP. A/B tienen sintaxis inválida; D usa preset sin XDM. Tip: source = tráfico entrante desde la IP.",
+  "hint_es": "Tráfico entrante desde una IP: ¿ella es source o target en XDM?"
+ },
+ {
+  "id": "BM50-Q32",
+  "domain": 4,
+  "sub": "4.5",
+  "status": "FIXED",
+  "answer": [
+   "A",
+   "C"
+  ],
+  "choose": 2,
+  "note_es": "Clave corregida: desde Query Center (clic derecho > Save query to library) y desde XQL Search (Save as > Query to Library). XQL Search no tiene menú contextual de filas.",
+  "hint_es": "Una vía es por menú contextual sobre consultas ejecutadas, otra por Save as."
+ },
+ {
+  "id": "BM50-Q33",
+  "domain": 4,
+  "sub": "4.5",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Scheduled queries corren en intervalos o en un momento definido (reportes, widgets). Tip: no ejecutan acciones de respuesta.",
+  "hint_es": "¿Qué controla una programación: datos o acciones?"
+ },
+ {
+  "id": "BM50-Q34",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Para excluir null y la cadena \"NA\" se requiere AND; con OR la condición casi siempre es verdadera. Tip: dos negaciones = AND.",
+  "hint_es": "Aplica lógica booleana: dos condiciones de exclusión deben cumplirse a la vez."
+ },
+ {
+  "id": "BM50-Q36",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Clave de bancos B (scan no genera alertas vinculadas), pero la doc dice que el agente reporta el malware a XSIAM. Verificar en tenant. Tip: resultados en Action Center.",
+  "hint_es": "¿Los hallazgos de un escaneo on-demand se muestran como alertas o como resultados de la acción?"
+ },
+ {
+  "id": "BM50-Q37",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "FIXED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: el aislamiento mantiene canal con Cortex, así que acciones/playbooks remotos funcionan. \"Generate Support File\" son logs para TAC, no forense.",
+  "hint_es": "Un host aislado sigue hablando con la nube de Cortex; aprovecha ese canal."
+ },
+ {
+  "id": "BM50-Q38",
+  "domain": 5,
+  "sub": "5.2",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Pausa de protección: cytool security disable/enable (o runtime stop/start all en macOS). \"protect\" gestiona tamper protection de componentes. Clave original D dudosa.",
+  "hint_es": "Distingue tamper protection del agente vs módulos de seguridad pausados."
+ },
+ {
+  "id": "BM50-Q39",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "View Actions lista acciones sobre el endpoint, incluidas sesiones de Live Terminal y quién las inició.",
+  "hint_es": "¿Dónde queda el historial de acciones de respuesta por endpoint?"
+ },
+ {
+  "id": "BM50-Q40",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Live Terminal permite matar procesos interactivamente. Restriction/Exclusion son perfiles, no acciones.",
+  "hint_es": "¿Qué herramienta da control interactivo sobre procesos del endpoint?"
+ },
+ {
+  "id": "BM50-Q41",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "FIXED",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: File Retrieval admite máx. 20 archivos, 500 MB totales y 10 endpoints por solicitud. \"File retrieval policy\" no existe.",
+  "hint_es": "Revisa los límites de una solicitud de recuperación de archivos."
+ },
+ {
+  "id": "BM50-Q42",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "FABRICATED",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Opciones inventadas: el comando real es \"cytool enum\" (lista procesos protegidos/inyectados), ausente en opciones. No estudiar esta versión.",
+  "hint_es": "Recuerda el comando cytool que enumera procesos protegidos."
+ },
+ {
+  "id": "BM50-Q43",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Exploit prevention inyecta EPMs en procesos protegidos al iniciar. Distractores absurdos.",
+  "hint_es": "¿Qué módulos inyecta el agente para frenar técnicas de explotación?"
+ },
+ {
+  "id": "BM50-Q44",
+  "domain": 1,
+  "sub": "1.1",
+  "status": "FIXED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: Activation Period = tiempo mínimo de logs antes de que el detector pueda alertar. Training = datos para el baseline; Test = ventana evaluada; Dedup = supresión.",
+  "hint_es": "Diferencia los 4 periodos de un detector analítico; uno define cuándo puede empezar a alertar."
+ },
+ {
+  "id": "BM50-Q45",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "OK",
+  "answer": [
+   "C",
+   "D"
+  ],
+  "choose": 2,
+  "note_es": "Reducir FP de BIOC: alert exclusion y excepción de regla BIOC. Global exception del perfil es prevención; \"BIOC bypass\" no existe.",
+  "hint_es": "¿Qué mecanismos actúan sobre alertas/reglas de detección, no sobre prevención?"
+ },
+ {
+  "id": "BM50-Q46",
+  "domain": 1,
+  "sub": "1.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Depende de imagen ausente; no verificable. Clave original D. Tip: conoce tipos Analytics vs Analytics BIOC.",
+  "hint_es": "Sin la imagen, piensa en detecciones por desviación de baseline."
+ },
+ {
+  "id": "BM50-Q47",
+  "domain": 6,
+  "sub": "6.2",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Depende de imagen ausente (iconografía de veredicto); no verificable. Clave original B.",
+  "hint_es": "Revisa la iconografía de veredictos WildFire en la vista de artefactos."
+ },
+ {
+  "id": "BM50-Q48",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "causality_actor_* identifica al CGO (Causality Group Owner), iniciador de la cadena. Explicación original no corresponde a la pregunta.",
+  "hint_es": "¿Qué prefijo de campo XDR representa al dueño de toda la cadena?"
+ },
+ {
+  "id": "BM50-Q49",
+  "domain": 5,
+  "sub": "5.4",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Live Terminal funciona sobre el canal con Cortex aun con el endpoint aislado. \"Secure isolation tunnel\" es redacción libre. Explicación original no corresponde.",
+  "hint_es": "¿Qué herramienta remota sigue funcionando con el host aislado?"
+ },
+ {
+  "id": "BM50-Q50",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "WMI remoto: procesos lanzados por wmiprvse.exe en xdr_data con event_type=ENUM.PROCESS. Explicación original no corresponde.",
+  "hint_es": "¿Qué proceso Windows hospeda la ejecución WMI remota?"
+ },
+ {
+  "id": "BM60-Q06",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "FIXED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: XSIAM sugiere recommended playbook triggers (Core - Investigation and Response); si no se configuran triggers no se ejecutan. Si sugiere, el pack existe.",
+  "hint_es": "Si XSIAM ya sugiere el playbook, ¿qué configuración falta para la ejecución automática?"
+ },
+ {
+  "id": "BM60-Q10",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Tarea programada remota indica movimiento lateral/persistencia; aislar contiene la amenaza.",
+  "hint_es": "¿Qué acción corta de inmediato el control del atacante sobre el host?"
+ },
+ {
+  "id": "BM60-Q12",
+  "domain": 6,
+  "sub": "6.7",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Duplicado de BM50-Q02. Threat Response Center = amenazas emergentes + activos afectados.",
+  "hint_es": "Módulo ASM que vincula amenazas globales con tu exposición."
+ },
+ {
+  "id": "BM60-Q14",
+  "domain": 3,
+  "sub": "3.3",
+  "status": "OK",
+  "answer": [
+   "B",
+   "C"
+  ],
+  "choose": 2,
+  "note_es": "Playground permite ejecutar comandos por CLI o desde el menú Commands & Scripts sin tocar el incidente. Tip: probar sin alterar auditoría = Playground.",
+  "hint_es": "¿Qué espacio aislado sirve para probar comandos sin tocar incidentes?"
+ },
+ {
+  "id": "BM60-Q15",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "B",
+   "D"
+  ],
+  "choose": 2,
+  "note_es": "Depende de imagen ausente; clave original B,D no verificable.",
+  "hint_es": "Identifica el CGO y el modo del perfil (Report vs Block) en la imagen."
+ },
+ {
+  "id": "BM60-Q18",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "User Risk View: panel Common Locations muestra países/ubicaciones habituales de login (ITDR).",
+  "hint_es": "¿Qué panel resume dónde suele autenticarse un usuario?"
+ },
+ {
+  "id": "BM60-Q28",
+  "domain": 6,
+  "sub": "6.3",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Regla de prevención de indicadores: seleccionar perfiles + filtrar 1+ indicadores file/IP/domain.",
+  "hint_es": "Necesitas perfiles destino e indicadores soportados (no solo hashes)."
+ },
+ {
+  "id": "BM60-Q38",
+  "domain": 2,
+  "sub": "2.3",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A",
+   "C"
+  ],
+  "choose": 2,
+  "note_es": "Depende de imagen ausente; aislar es claro, bloquear IP plausible. No verificable.",
+  "hint_es": "Contención: aislar host y cortar el destino malicioso."
+ },
+ {
+  "id": "BM60-Q42",
+  "domain": 4,
+  "sub": "4.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Duplicado de BM50-Q25: sin fields se devuelve el fieldset xdm_core.",
+  "hint_es": "Existe un fieldset XDM por defecto."
+ },
+ {
+  "id": "BM60-Q44",
+  "domain": 2,
+  "sub": "2.4",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Isolate Endpoint reduce la movilidad lateral del atacante; es la acción inicial de contención.",
+  "hint_es": "¿Qué acción limita toda comunicación de red del host?"
+ },
+ {
+  "id": "BM60-Q45",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Categorías hunt reales: Process Execution, File Access, Persistence, Command History, Network, Remote Access. \"Persistence\" no está en opciones; D es la menos mala.",
+  "hint_es": "Revisa las categorías reales de hunt collection del add-on Forensics."
+ },
+ {
+  "id": "BM60-Q46",
+  "domain": 2,
+  "sub": "2.2",
+  "status": "FIXED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: WordWheelQuery guarda términos buscados en el Explorador de Windows = qué buscaba el atacante. Shell history/PSReadline muestran comandos.",
+  "hint_es": "¿Qué artefacto registra búsquedas del usuario en el Explorador?"
+ },
+ {
+  "id": "BM60-Q47",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Mimikatz se bloquea con Password Theft Protection (perfil Malware). En perfil Exploit, OS Exploit Protection (escalada de privilegios) es lo más cercano.",
+  "hint_es": "¿Qué módulo de exploit protege mecanismos del sistema operativo?"
+ },
+ {
+  "id": "BM60-Q50",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Versión de examen: A (null y \"\"), aunque lógicamente debería ser AND. Ver BM50-Q34. Tip: elige la que cubre null y cadena vacía.",
+  "hint_es": "Vacío = null o cadena vacía; elige la opción que cubre ambos."
+ },
+ {
+  "id": "BM60-Q51",
+  "domain": 6,
+  "sub": "6.2",
+  "status": "OK",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "Doc: misma confiabilidad con veredictos distintos => se aplica el peor (Malicious). Tip: mayor reliability gana; empate = peor veredicto.",
+  "hint_es": "En empate de confiabilidad, ¿XSIAM es conservador u optimista?"
+ },
+ {
+  "id": "BM60-Q52",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "OK",
+  "answer": [
+   "A",
+   "C"
+  ],
+  "choose": 2,
+  "note_es": "La ruta de error continúa cuando la tarea falla, haya o no reintentos configurados (tras agotarlos).",
+  "hint_es": "¿Cuándo toma el flujo el camino de error?"
+ },
+ {
+  "id": "BM60-Q53",
+  "domain": 1,
+  "sub": "1.1",
+  "status": "OK",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Un usuario que vuelve tras 6 semanas excede la ventana de perfilado; su actividad parece nueva = FP. A y C son riesgos reales.",
+  "hint_es": "¿Qué pasa con el baseline de un usuario ausente más de un mes?"
+ },
+ {
+  "id": "BM60-Q54",
+  "domain": 6,
+  "sub": "6.8",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Depende de imagen ausente (regla de Attack Surface Testing); no verificable.",
+  "hint_es": "Fíjate en indicadores de explotabilidad (EPSS/KEV) en la imagen."
+ },
+ {
+  "id": "BM60-Q55",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "FIXED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Clave corregida: section headers pueden iniciar/pausar/detener timers (pestaña Timers). No muestran scripts ni disponibilidad de integración.",
+  "hint_es": "¿Qué configuración tienen en común tareas y encabezados de sección?"
+ },
+ {
+  "id": "BM60-Q56",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Sin XDR Pro Endpoint Capabilities el agente no recolecta telemetría EDR detallada (PID padre, firmantes).",
+  "hint_es": "¿Qué capacidad del perfil habilita telemetría EDR completa?"
+ },
+ {
+  "id": "BM60-Q57",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "AMBIGUOUS",
+  "answer": [
+   "A",
+   "D"
+  ],
+  "choose": 2,
+  "note_es": "Playbooks se disparan por alertas (playbook triggers); \"Detection rule\" es discutible y jobs/indicadores también pueden. Clave original A,D.",
+  "hint_es": "Piensa en qué objetos inician automáticamente un playbook."
+ },
+ {
+  "id": "BM60-Q58",
+  "domain": 4,
+  "sub": "4.4",
+  "status": "OK",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "La pestaña Schema muestra campos y tipos de datos del dataset.",
+  "hint_es": "¿Dónde ves los tipos de cada campo del dataset?"
+ },
+ {
+  "id": "BM60-Q59",
+  "domain": 2,
+  "sub": "2.7",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Stitching une logs de distintas fuentes (FW + endpoint) en la ingesta; alert grouping agrupa alertas en incidentes.",
+  "hint_es": "Diferencia combinar eventos crudos vs agrupar alertas."
+ },
+ {
+  "id": "BM60-Q60",
+  "domain": 4,
+  "sub": "4.5",
+  "status": "OK",
+  "answer": [
+   "B",
+   "D"
+  ],
+  "choose": 2,
+  "note_es": "Usar \"=\" en vez de contains y limitar campos con fields mejora eficiencia de queries programadas.",
+  "hint_es": "¿Qué operadores y proyecciones reducen el costo de una consulta?"
+ },
+ {
+  "id": "Simulacro_01-Q01",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "FABRICATED",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Distractores inventados (\"Playbook Engine Worker\", \"Action Center Dispatcher\"). TIM gestiona indicadores, pero la pregunta no aporta valor de examen.",
+  "hint_es": "¿Qué módulo central gestiona indicadores y feeds?"
+ },
+ {
+  "id": "Simulacro_01-Q02",
+  "domain": 1,
+  "sub": "1.4",
+  "status": "TRIVIAL",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "BIOC/Analytics BIOC detectan comportamientos sospechosos (p. ej. PowerShell). Distractores irrelevantes.",
+  "hint_es": "¿Qué regla detecta comportamientos, no firmas?"
+ },
+ {
+  "id": "Simulacro_01-Q03",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "TRIVIAL",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Marketplace > Installed Content Packs muestra actualizaciones de packs instalados.",
+  "hint_es": "¿Dónde ves los paquetes que ya instalaste?"
+ },
+ {
+  "id": "Simulacro_01-Q04",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Broker VM tiene applet NetFlow Collector. Tema de ingesta, fuera del blueprint Analyst.",
+  "hint_es": "Cada tipo de dato tiene su applet en Broker VM."
+ },
+ {
+  "id": "Simulacro_01-Q05",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "TRIVIAL",
+  "answer": [
+   "B"
+  ],
+  "choose": 1,
+  "note_es": "Sub-playbooks aportan modularidad y reutilización.",
+  "hint_es": "¿Para qué encapsular tareas en un playbook hijo?"
+ },
+ {
+  "id": "Simulacro_01-Q06",
+  "domain": 3,
+  "sub": "3.2",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "\"Sleep / Wait for REST Task\" no es un tipo de tarea real; se usan tareas de Data Collection/Ask, polling (GenericPolling) o manuales.",
+  "hint_es": "Revisa los tipos reales: Standard, Conditional, Section header, Data collection, Sub-playbook."
+ },
+ {
+  "id": "Simulacro_01-Q07",
+  "domain": 4,
+  "sub": "4.3",
+  "status": "TRIVIAL",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Broker VM comunica con la nube por HTTPS/TLS 443. Fuera del blueprint Analyst.",
+  "hint_es": "¿Qué puerto cifrado estándar sale a Internet?"
+ },
+ {
+  "id": "Simulacro_01-Q08",
+  "domain": 5,
+  "sub": "5.1",
+  "status": "OK",
+  "answer": [
+   "A"
+  ],
+  "choose": 1,
+  "note_es": "Local Analysis (ML estático) evalúa ejecutables desconocidos antes de ejecutarse. BTP actúa en ejecución.",
+  "hint_es": "¿Qué motor decide antes de ejecución sin conexión a la nube?"
+ },
+ {
+  "id": "Simulacro_01-Q09",
+  "domain": 6,
+  "sub": "6.6",
+  "status": "FABRICATED",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "\"Topology maps físicos\" no existen. XSIAM descubre no gestionados vía Distributed Network Scan del agente e Asset Inventory.",
+  "hint_es": "¿Cómo descubre XSIAM dispositivos no gestionados en la red?"
+ },
+ {
+  "id": "Simulacro_01-Q10",
+  "domain": 4,
+  "sub": "4.5",
+  "status": "TRIVIAL",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "Top N se representa con gráfico de barras. Fuera del blueprint Analyst.",
+  "hint_es": "¿Qué gráfico compara categorías ordenadas?"
+ },
+ {
+  "id": "Simulacro_01-Q11",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "TRIVIAL",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "La frecuencia de fetch de un feed se define en la instancia de la integración (Marketplace).",
+  "hint_es": "¿Dónde se configuran parámetros de una integración de feed?"
+ },
+ {
+  "id": "Simulacro_01-Q12",
+  "domain": 3,
+  "sub": "3.1",
+  "status": "FABRICATED",
+  "answer": [
+   "D"
+  ],
+  "choose": 1,
+  "note_es": "\"Human Response Duration\" no es una métrica real de XSIAM; se usarían timers/SLA en playbooks.",
+  "hint_es": "¿Cómo medirías tiempos en XSIAM? Piensa en timers y SLA."
+ },
+ {
+  "id": "Simulacro_01-Q13",
+  "domain": 6,
+  "sub": "6.1",
+  "status": "TRIVIAL",
+  "answer": [
+   "C"
+  ],
+  "choose": 1,
+  "note_es": "La expiración elimina indicadores obsoletos de detección (IPs/dominios rotan rápido).",
+  "hint_es": "¿Por qué un IP malicioso hoy puede ser legítimo mañana?"
+ }
+]
